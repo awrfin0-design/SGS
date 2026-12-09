@@ -15,3 +15,4 @@ Blue notes are the annotation layer; toggle them with **Annotations** in the top
 - `build_site.py`: generates the pages. Run `python3 build_site.py` after edits.
 - `website/assets/art.js`: draws the illustrated scenes, portraits and partner plaques (stand-ins until photography arrives).
 - Text is limited to navigation, titles, buttons and form labels; copy areas show as faint lines until copywriting is supplied.
+- `website/SGS-website.html`: the whole site in ONE self-contained file (all pages, styles, scripts, illustrations). Rebuild with `python3 build_site.py && python3 bundle_site.py`.

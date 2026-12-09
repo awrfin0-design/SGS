@@ -270,7 +270,7 @@ def home():
 
 def get_involved():
     sub = [("vote", "Vote", "vote"), ("join", "Audition", "mask"), ("join", "Work", "work"), ("join", "Volunteer", "hands"),
-           ("donate", "Donate", "heart"), ("meetups", "Meet-ups", "users"), ("tickets", "Tickets", "ticket")]
+           ("donate", "Donate", "heart"), ("meetups", "Meet-ups", "users"), ("gi-tickets", "Tickets", "ticket")]
     subnav = "".join(f'<a href="#{i}"' + (f' data-tab="{l.lower()}"' if i == "join" else "") + f'>{ico(ic)}{l}</a>' for i, l, ic in sub)
     votes = "".join(f'''<label class="vote"><input type="radio" name="prod" value="{k}" aria-label="Production {k.upper()}">
   <div class="card"><span class="tick">{ico("check")}</span>{art("poster", "dusk", 70 + n, "", "aspect-ratio:3/4")}<div class="bd">{gk(2)}<div class="bar"><b></b></div></div></div></label>'''
@@ -324,7 +324,7 @@ def get_involved():
 <section class="band birch" id="meetups"><div class="wrap split top">
   <div>{h2("Meet-ups")}{gk(3)}</div><div>{events}</div></div></section>
 
-<section id="tickets">{cta_band("stage", "dusk", 95, TICKETS())}</section>
+<section id="gi-tickets">{cta_band("stage", "dusk", 95, TICKETS())}</section>
 '''
     page("get-involved.html", "Get Involved", body,
          "SGS Get Involved page: vote for upcoming productions, audition, job and volunteer applications with resume upload, donate, and community meet-ups, in a warm wooden park theme.")
@@ -410,9 +410,9 @@ def contact():
          "SGS Contact Us page: inquiry form with topic routing, validation and spam check, beside a wooden panel with email, phone, address and social links.")
 
 
-def legal(fname, title, heads, seed):
-    toc = "".join(f'<li><a href="#s{n}">{escape(h)}</a></li>' for n, h in enumerate(heads))
-    secs = "".join(f'<section id="s{n}"><h2>{escape(h)}</h2>{gk(5)}{gk(3)}</section>' for n, h in enumerate(heads))
+def legal(fname, title, heads, seed, pre="s"):
+    toc = "".join(f'<li><a href="#{pre}{n}">{escape(h)}</a></li>' for n, h in enumerate(heads))
+    secs = "".join(f'<section id="{pre}{n}"><h2>{escape(h)}</h2>{gk(5)}{gk(3)}</section>' for n, h in enumerate(heads))
     body = f'''{page_title(title, None, "meadow", "day", seed)}
 <section class="band birch"><div class="wrap legal"><nav class="toc" aria-label="Contents"><ol>{toc}</ol></nav><div>{secs}</div></div></section>'''
     page(fname, title, body, f"SGS {title} page: long-form legal text with a sticky numbered contents panel, in a warm wooden park theme.")
@@ -424,7 +424,7 @@ def privacy():
 
 def terms():
     legal("terms.html", "Terms of Service", ["Acceptance", "Use of the site", "Tickets & purchases", "Submissions & uploads",
-          "Intellectual property", "External links", "Disclaimers", "Liability", "Governing law", "Changes", "Contact"], 170)
+          "Intellectual property", "External links", "Disclaimers", "Liability", "Governing law", "Changes", "Contact"], 170, "t")
 
 def not_found():
     body = f'''<section class="lost">{art("lost", "night", 180)}<div class="wrap">
