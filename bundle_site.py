@@ -29,7 +29,7 @@ head = index[:index.index("<link rel=\"stylesheet\" href=\"assets/site.css\">")]
 head = re.sub(r"<title>.*?</title>", "<title>SGS</title>", head)
 chrome_top = index[index.index('<a class="skip"'):index.index("<main")]
 chrome_top = chrome_top.replace(' aria-current="page"', "")
-chrome_bot = index[index.index("</main>") + len("</main>"):index.index('<script src="assets/art.js">')]
+chrome_bot = index[index.index("</main>") + len("</main>"):index.index('<script src="assets/site.js">')]
 
 views = []
 for p in PAGES:
@@ -39,7 +39,8 @@ for p in PAGES:
     views.append(f'<div class="pg" data-pg="{NAME(p)}"{hid}>{inner}</div>')
 
 css = (SRC / "assets/site.css").read_text()
-art = (SRC / "assets/art.js").read_text()
+art_file = SRC / "assets/art.js"
+art = art_file.read_text() if art_file.exists() else ""
 site = (SRC / "assets/site.js").read_text()
 
 router = """

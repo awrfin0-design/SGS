@@ -10,7 +10,7 @@ from html import escape
 
 OUT = Path(__file__).parent / "website"
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Zilla+Slab:wght@500;600;700&display=swap">')
+         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">')
 
 # --------------------------------------------------------------- icons
 _I = {
@@ -68,10 +68,11 @@ def gk(n=3, cls=""):
     return f'<div class="gk {cls}" aria-hidden="true">' + "<i></i>" * n + "</div>"
 
 def edge(fill):
+    return ''
     return f'<div class="edge" data-art="edge" data-fill="{fill}" data-seed="{sum(map(ord, fill)) % 97}"></div>'
 
 def h2(text, cls=""):
-    return f'<h2 class="sh {cls}">{LEAF}<span>{escape(text)}</span></h2>'
+    return f'<h2 class="sh {cls}"><span>{escape(text)}</span></h2>'
 
 def btn(label, href="#", cls="", icon=None, ext=False, attrs=""):
     t = ' target="_blank" rel="noopener"' if ext else ""
@@ -146,7 +147,7 @@ def footer():
                   for i, n in [("ig", "Instagram"), ("fb", "Facebook"), ("yt", "YouTube"), ("tt", "TikTok")])
     return f'''<footer class="ftr forest">{edge("#16241b")}
   <div class="wrap top">
-    <div><h2 class="sh">{LEAF}<span>Newsletter</span></h2>{gk(2)}
+    <div><h2 class="sh"><span>Newsletter</span></h2>{gk(2)}
       <form class="inline" aria-label="Newsletter signup"><label class="sr" for="nl-ft">Email address</label>
         <input type="email" id="nl-ft" autocomplete="email" required placeholder="Email address">
         <button class="btn" type="submit"><span>Sign up</span></button>
@@ -189,7 +190,6 @@ def page(fname, title, body, desc, footer_gap=True):
 {body}
 </main>
 {footer()}
-<script src="assets/art.js"></script>
 <script src="assets/site.js"></script>
 </body></html>
 '''
@@ -207,7 +207,7 @@ def cta_band(kind, pal, seed, buttons):
 def home():
     ann = "".join(f'''<a class="card" href="#">{art(k, p, s)}<div class="bd"><span class="pill">{ico(i)}</span>{gk(3)}<span class="btn sm timber" aria-hidden="true"><span>Read more</span></span></div></a>'''
                   for k, p, s, i in [("stage", "dusk", 21, "mask"), ("poster", "dusk", 22, "vote"), ("meadow", "golden", 23, "users"),
-                                     ("forest", "night", 24, "leaf"), ("dining", "golden", 25, "cal"), ("trail", "day", 26, "pin")])
+                                     ("forest", "night", 24, "ar"), ("dining", "golden", 25, "cal"), ("trail", "day", 26, "pin")])
     wins = ""
     for label, href, k, p, s in [("Performances", None, "stage", "night", 31), ("Dining", None, "dining", "golden", 32),
                                  ("Get Involved", "get-involved.html", "meadow", "day", 33), ("About Us", "vision-mission.html", "forest", "dusk", 34)]:
@@ -262,7 +262,7 @@ def home():
 
 <section class="band" id="gallery" hidden></section>
 
-{cta_band("dining", "dusk", 61, TICKETS() + btn("Get Involved", "get-involved.html", "timber", "leaf"))}
+{cta_band("dining", "dusk", 61, TICKETS() + btn("Get Involved", "get-involved.html", "timber", "ar"))}
 '''
     page("index.html", "Home", body,
          "Homepage of SGS, an outdoor theatre and storytelling company: illustrated forest scenes, a scroll-reveal opening, announcements carousel, dates strip, tickets, newsletter and arched explore links, in a warm wooden park theme.")
@@ -333,7 +333,7 @@ def get_involved():
 def partners():
     tiers = [("egt", "EGT", "xl", 3), ("egp", "EGP", "lg", 4), ("foeg", "FoEG", "md", 6), ("sponsors", "Sponsors", "md", 8),
              ("grants", "Grants", "md", 4), ("patrons", "Patrons", None, 12), ("donors", "Donors", None, 15)]
-    nav = "".join(f'<a href="#{i}">{ico("leaf")}{l}</a>' for i, l, _, _ in tiers)
+    nav = "".join(f'<a href="#{i}">{l}</a>' for i, l, _, _ in tiers)
     secs = ""
     for n, (i, l, size, cnt) in enumerate(tiers):
         surf = "birch" if n % 2 == 0 else "birch2"
@@ -356,10 +356,10 @@ def vision():
     body = f'''
 <section class="hero">{art("forest", "dusk", 130)}<div class="wrap">{crumbs("About", "Vision & Mission")}<h1>Vision &amp; Mission</h1></div></section>
 <section class="band birch"><div class="wrap split"><div class="framed tall fade">{art("trail", "day", 131)}</div><div>{h2("Vision")}{gk(5, "lg")}</div></div></section>
-<section class="band forest2">{edge("#203328")}<div class="wrap"><div class="center fade">{LEAF.replace('class="leaf"', 'class="leaf" style="width:54px;height:54px;color:#9bb45a;margin-bottom:20px"')}{gk(3, "lg c")}</div></div></section>
+<section class="band forest2">{edge("#203328")}<div class="wrap"><div class="center fade">{gk(3, "lg c")}</div></div></section>
 <section class="band birch2"><div class="wrap split rev"><div class="framed tall fade">{art("stage", "dusk", 132)}</div><div>{h2("Mission")}{gk(5, "lg")}</div></div></section>
-<section class="band birch"><div class="wrap"><div class="grid g3">{"".join(f'<div class="card fade">{art(k, p, s)}<div class="bd"><span class="pill">{ico(i)}</span>{gk(3)}</div></div>' for k, p, s, i in [("stage", "night", 133, "mask"), ("dining", "golden", 134, "users"), ("meadow", "day", 135, "leaf")])}</div></div></section>
-{cta_band("dining", "dusk", 136, btn("Get Involved", "get-involved.html", "", "leaf") + btn("Our Team", "team.html", "timber", "users"))}
+<section class="band birch"><div class="wrap"><div class="grid g3">{"".join(f'<div class="card fade">{art(k, p, s)}<div class="bd"><span class="pill">{ico(i)}</span>{gk(3)}</div></div>' for k, p, s, i in [("stage", "night", 133, "mask"), ("dining", "golden", 134, "users"), ("meadow", "day", 135, "ar")])}</div></div></section>
+{cta_band("dining", "dusk", 136, btn("Get Involved", "get-involved.html", "", "ar") + btn("Our Team", "team.html", "timber", "users"))}
 '''
     page("vision-mission.html", "Vision & Mission", body,
          "SGS Vision and Mission page: illustrated forest hero, alternating image and copy blocks for vision and mission, a statement band and three values cards.")
