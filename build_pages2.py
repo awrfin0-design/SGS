@@ -1,0 +1,259 @@
+# Remaining pages for the full sitemap. Executed inside build_site.py (shares its helpers).
+_I.update({
+    "play": '<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/>',
+    "dl": '<path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 19h16"/>',
+    "ext": '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+    "car": '<path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3zM7 19v1M17 19v1"/><circle cx="7.5" cy="13" r=".8"/><circle cx="16.5" cy="13" r=".8"/>',
+    "access": '<circle cx="12" cy="4.5" r="1.8"/><path d="M5 8l7 1.5L19 8M12 9.5V15l-3 6M12 15l3 6"/>',
+    "id": '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 16.5a3.5 3.5 0 0 1 7 0M14 10h4M14 13h3"/>',
+    "glass": '<path d="M7 3h10l-1 7a4 4 0 0 1-8 0z"/><path d="M12 14v6M8 21h8"/>',
+    "food": '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2 1-3 4-3 7h3"/>',
+    "quote": '<path d="M9 7H5v6h4l-2 4M19 7h-4v6h4l-2 4"/>',
+    "seat": '<path d="M6 4v9h12V4"/><path d="M4 13h16v3H4zM6 16v4M18 16v4"/>',
+    "doc": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+    "news": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h4M7 16h4M14 12h3v4h-3z"/>',
+    "map": '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+    "grid": '<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/>',
+    "family": '<circle cx="8" cy="6" r="2.5"/><circle cx="17" cy="9" r="2"/><path d="M4 21v-6a4 4 0 0 1 8 0v6M14 21v-4a3 3 0 0 1 6 0v4"/>',
+    "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
+})
+DAYS = ["Fri", "Sat", "Sun"]
+SOCIAL = [("ig", "Instagram"), ("fb", "Facebook"), ("yt", "YouTube"), ("tt", "TikTok")]
+
+def acc_items(titles, body=lambda: gk(4)):
+    return '<div class="acc">' + "".join(f'<details><summary><span class="q">{escape(t) if t else gk(1)}</span><span class="pm">{ico("plus")}</span></summary><div class="ans">{body()}</div></details>' for t in titles) + "</div>"
+
+def pdf_btn(label="Day PDF"):
+    return btn(label, "#", "sm timber", "dl", ext=True)
+
+def ext_note():
+    return ''
+
+# ------------------------------------------------------------ PLAN
+def schedule():
+    tabs = "".join(f'<button role="tab" id="t-d{i}" data-hash="day-{i+1}" aria-controls="p-d{i}" aria-selected="{str(i == 0).lower()}" tabindex="{0 if i == 0 else -1}"><b>{d}</b></button>' for i, d in enumerate(DAYS))
+    def day(i):
+        rows = "".join(f'<li class="tl-row fade"><time>{t}</time><span class="dot"></span><div class="tl-bd"><span class="pill">{ico(ic)}</span>{gk(2)}</div></li>'
+                       for t, ic in [("4:00", "sun"), ("5:00", "food"), ("6:00", "users"), ("7:00", "mask"), ("8:30", "mask"), ("10:00", "clock")])
+        return f'''<div role="tabpanel" id="p-d{i}" aria-labelledby="t-d{i}"{"" if i == 0 else " hidden"}><div class="split top">
+  <ol class="timeline">{rows}</ol>
+  <aside class="prog"><div class="framed wide">{art("map", "day", 400 + i)}</div><div class="bd">{h2("Program & Map")}{gk(2)}<div class="btns">{btn("Download PDF", "#", "", "dl", ext=True)}{btn("Save to phone", "#", "timber", "phone", ext=True)}</div></div></aside>
+</div></div>'''
+    body = f'''
+{page_title("Schedule / Calendar", "Plan", "stage", "dusk", 390)}
+<section class="band birch"><div class="wrap">
+  <div class="head">{h2("Season")}</div>
+  <div class="cal-strip fade">{"".join(f'<a class="cday" href="#day-{(k % 3) + 1}"><span>{d}</span><b></b>{gk(1, "sm")}</a>' for k, d in enumerate(DAYS * 3))}</div>
+</div></section>
+<section class="band birch2" id="days"><div class="wrap">
+  <div class="tabs" role="tablist" aria-label="Days">{tabs}</div>
+  {"".join(day(i) for i in range(3))}
+</div></section>
+{cta_band("stage", "dusk", 391, TICKETS() + btn("Getting There", "getting-there.html", "timber", "pin"))}
+'''
+    page("schedule.html", "Schedule / Calendar", body, "SGS schedule: season calendar strip, day tabs with a timed flow of events and a downloadable program-and-map PDF per day.")
+
+
+def getting_there():
+    body = f'''
+<section class="split-hero forest"><div class="copy">{crumbs("Plan", "Getting There & Location")}<h1>Getting There &amp; Location</h1>{gk(2)}
+  <div class="btns">{btn("Open in Google Maps", "#", "", "map", ext=True)}{btn("Directions", "#", "ghost", "ar", ext=True)}</div></div>
+  <div class="map">{art("map", "day", 410)}<span class="pinmk">{ico("pin")}</span></div></section>
+<nav class="subnav wood-d" aria-label="On this page"><div class="wrap"><a href="#address">{ico("pin")}Address</a><a href="#parking">{ico("car")}Parking</a><a href="#access">{ico("access")}Accessibility</a><a href="#site-map">{ico("map")}Site map</a></div></nav>
+<section class="band birch" id="address"><div class="wrap split">
+  <div>{h2("Address")}{gk(3)}<div class="info"><span class="ic">{ico("pin")}</span>{gk(2)}</div></div>
+  <div class="grid g2">{"".join(f'<div class="stat fade"><span class="ic">{ico(i)}</span><b class="n"></b>{gk(1, "sm")}</div>' for i in ["car", "users", "clock", "access"])}</div>
+</div></section>
+<section class="band birch2" id="parking"><div class="wrap split rev">
+  <div class="framed wide fade">{art("map", "day", 411)}</div>
+  <div>{h2("Parking")}{gk(4)}{acc_items(["Main lot", "Overflow", "Drop-off", "Rideshare & bikes"])}</div>
+</div></section>
+<section class="band wood-d" id="access"><div class="wrap">
+  <div class="head">{h2("Accessibility")}</div>
+  <div class="grid g4">{"".join(f'<div class="feat fade"><span class="ic">{ico(i)}</span>{gk(3)}</div>' for i in ["access", "car", "seat", "users"])}</div>
+  <div class="btns" style="margin-top:30px">{btn("Accessibility questions", "contact.html", "", "mail")}</div>
+</div></section>
+<section class="band birch" id="site-map"><div class="wrap">
+  <div class="head">{h2("Site map")}{pdf_btn("Map PDF")}</div>
+  <div class="framed" style="aspect-ratio:16/7">{art("map", "day", 412)}</div>
+</div></section>
+'''
+    page("getting-there.html", "Getting There & Location", body, "SGS getting there: map hero with Google Maps link, address, parking accordion, accessibility features and a downloadable site map.")
+
+
+def tickets():
+    tiers = "".join(f'''<div class="tier-card fade{' feat-card' if n == 1 else ''}"><span class="pill">{ico("seat")}<span>{t}</span></span><div class="price"><b></b></div>{gk(3)}{TICKETS("sm")}</div>'''
+                    for n, t in enumerate(["Lawn", "Reserved", "Premium", "Family"]))
+    body = f'''
+<section class="hero short">{art("stage", "dusk", 420)}<div class="wrap">{crumbs("Plan", "Seating / Tickets")}<h1>Seating / Tickets</h1></div></section>
+<section class="band birch"><div class="wrap split">
+  <div class="seatmap fade" role="img" aria-label="Seating chart">
+    <div class="stage-bar">Stage</div>
+    {"".join(f'<div class="zone z{k}"><span>{n}</span></div>' for k, n in enumerate(["Premium", "Reserved", "Lawn"]))}
+  </div>
+  <div>{h2("Seating tiers")}{gk(4)}<div class="legend">{"".join(f'<span><i class="sw{k}"></i>{n}</span>' for k, n in enumerate(["Premium", "Reserved", "Lawn"]))}</div></div>
+</div></section>
+<section class="band birch2"><div class="wrap">
+  <div class="head">{h2("Prices")}</div>
+  <div class="grid g4">{tiers}</div>
+</div></section>
+<section class="band birch" id="buy"><div class="wrap">
+  <div class="head">{h2("Buy Tickets")}<span class="pill">{ico("shield")}<span>Ticket platform — vendor TBD</span></span></div>
+  <div class="embed fade"><div class="embed-bar"><i></i><i></i><i></i></div><div class="embed-in">{ico("ticket")}{gk(2, "sm c")}<div class="btns" style="justify-content:center">{btn("Continue to checkout", "#", "", "ext", ext=True)}</div></div></div>
+</div></section>
+<section class="band birch2"><div class="wrap">{h2("Ticket FAQs")}{acc_items(["", "", "", ""])}<div class="btns" style="margin-top:24px">{btn("All FAQs", "faqs.html", "timber", "ar")}</div></div></section>
+'''
+    page("tickets.html", "Seating / Tickets", body, "SGS tickets landing page: seating chart and tiers, price cards, embedded ticket-vendor checkout area and ticket FAQs.")
+
+
+def dining():
+    vendors = "".join(f'<div class="card fade">{art("dining", "golden", 430 + k)}<div class="bd"><span class="pill">{ico("food")}</span>{gk(3)}<a class="btn sm timber" href="#" target="_blank" rel="noopener">{ico("ext")}<span>Menu</span></a></div></div>' for k in range(6))
+    body = f'''
+<section class="split-hero forest"><div class="copy">{crumbs("Plan", "Dining")}<h1>Dining</h1>{gk(3)}
+  <span class="pill big">{ico("users")}<span>Open to all park guests — no ticket needed</span></span></div>
+  {art("dining", "golden", 429)}</section>
+<section class="band birch"><div class="wrap">
+  <div class="head">{h2("Food vendors")}</div><div class="grid g3">{vendors}</div>
+</div></section>
+<section class="band wood-d"><div class="wrap split">
+  <div>{h2("Beverages & ID checks")}{gk(4)}</div>
+  <div class="grid g2">{"".join(f'<div class="feat fade"><span class="ic">{ico(i)}</span>{gk(3)}</div>' for i in ["glass", "id", "clock", "shield"])}</div>
+</div></section>
+<section class="band birch2"><div class="wrap">
+  <div class="head">{h2("Day PDFs")}</div>
+  <div class="grid g3">{"".join(f'<a class="dl-card fade" href="#" target="_blank" rel="noopener">{ico("doc")}<b>{d}</b>{gk(1, "sm")}<span class="go">{ico("dl")}</span></a>' for d in DAYS)}</div>
+</div></section>
+{cta_band("dining", "dusk", 439, TICKETS() + btn("Schedule", "schedule.html", "timber", "cal"))}
+'''
+    page("dining.html", "Dining", body, "SGS dining: open-to-all notice, food vendor cards with menus, alcohol and ID check information and links to the daily PDFs.")
+
+
+def faqs():
+    cats = [("event", "The event", 5), ("venue", "Venue", 4), ("tickets", "Tickets", 4), ("dining", "Dining", 3), ("access", "Accessibility", 3)]
+    link_ans = lambda: f'{gk(3)}<p class="inline-link"><a href="#">Link</a></p>'
+    body = f'''
+{page_title("FAQs", "Plan", "meadow", "day", 440)}
+<section class="band birch"><div class="wrap legal">
+  <nav class="toc" aria-label="Categories"><label class="srch"><span class="sr">Search FAQs</span>{ico("grid")}<input type="search" placeholder="Search" data-faq-search></label><ol>{"".join(f'<li><a href="#{i}">{l}</a></li>' for i, l, _ in cats)}</ol></nav>
+  <div>{"".join(f'<section id="{i}" class="faq-cat"><h2>{l}</h2>{acc_items([""] * n, link_ans)}</section>' for i, l, n in cats)}</div>
+</div></section>
+{cta_band("trail", "day", 441, btn("Contact Us", "contact.html", "", "mail"))}
+'''
+    page("faqs.html", "FAQs", body, "SGS FAQs: searchable, categorised collapsible questions with links in answers and a sticky category list.")
+
+# ------------------------------------------------------------ EXPLORE
+def performances():
+    crew = lambda n, seed: '<div class="grid g4 mini">' + "".join(f'<button class="person" type="button" aria-haspopup="dialog" aria-label="Open bio">{art("portrait", "dusk", seed + k)}{gk(2, "sm")}</button>' for k in range(n)) + "</div>"
+    def play(n, aud, ic):
+        groups = [("Directors", 2), ("Designers", 4), ("Cast", 8), ("Crew", 4)]
+        acc = "".join(f'<details><summary><span class="q">{g}</span><span class="pm">{ico("plus")}</span></summary><div class="ans">{crew(c, 500 + n * 40 + j * 10)}</div></details>' for j, (g, c) in enumerate(groups))
+        return f'''<article class="play band {'birch' if n % 2 == 0 else 'birch2'}" id="play-{n+1}"><div class="wrap">
+  <div class="split{' rev' if n % 2 else ''}"><div class="framed wide fade">{art("poster", "dusk", 450 + n)}</div>
+  <div><div class="btns"><span class="pill">{ico(ic)}<span>{aud}</span></span><span class="pill">{ico("cal")}</span></div><div class="bar-title"></div>{gk(4)}
+  <div class="btns">{TICKETS()}{btn("Schedule", "schedule.html", "timber", "cal")}</div></div></div>
+  <div class="acc" style="margin-top:40px">{acc}</div>
+</div></article>'''
+    plays = "".join(play(n, a, i) for n, (a, i) in enumerate([("Adult", "mask"), ("Family", "family"), ("Adult", "mask")]))
+    body = f'''
+<section class="hero">{art("stage", "night", 449)}<div class="wrap">{crumbs("Explore", "Performances")}<h1>Performances</h1></div></section>
+<nav class="subnav wood-d" aria-label="Productions"><div class="wrap">{"".join(f'<a href="#play-{k}">{ico("mask")}Play {k}</a>' for k in (1, 2, 3))}<a href="#storytellers">{ico("users")}Storytellers</a></div></nav>
+{plays}
+<section class="band wood-d" id="storytellers"><div class="wrap">
+  <div class="head">{h2("Storytelling Presenters")}</div>{crew(4, 600)}
+</div></section>
+{cta_band("stage", "dusk", 459, TICKETS())}
+<dialog class="bio" id="bio" aria-label="Bio"><button class="x" type="button" aria-label="Close">{ico("x")}</button>
+  <div class="bio-in"><div class="art"></div><div class="tx">{gk(1, "lg")}{gk(1, "sm")}{gk(6)}</div></div></dialog>
+'''
+    page("performances.html", "Performances", body, "SGS performances: each play with image, adult or family tag, plot blurb and collapsible directors, designers, cast and crew bios, plus storytelling presenters.")
+
+
+def gallery():
+    reel = "".join(f'<figure class="slide">{art("stage", "dusk", 470 + k)}{f"<span class=play-b>{ico(chr(112)+chr(108)+chr(97)+chr(121))}</span>" if k % 3 == 1 else ""}<figcaption>{gk(1)}{gk(1, "sm")}</figcaption></figure>' for k in range(8))
+    grid = "".join(f'<figure class="g-item fade{" v" if k % 4 == 2 else ""}">{art("forest", "dusk", 480 + k)}{f"<span class=play-b>{ico(chr(112)+chr(108)+chr(97)+chr(121))}</span>" if k % 4 == 2 else ""}<figcaption>{gk(1, "sm")}</figcaption></figure>' for k in range(12))
+    body = f'''
+{page_title("Gallery", "Explore", "stage", "dusk", 469)}
+<section class="band birch" data-car><div class="wrap">
+  <div class="head">{h2("Works")}<div class="arrows"><button type="button" data-prev aria-label="Previous">{ico("al")}</button><button type="button" data-next aria-label="Next">{ico("ar")}</button></div></div>
+</div><div class="car reel" tabindex="0" aria-label="Works">{reel}</div><div class="dots" aria-hidden="true"></div></section>
+<section class="band birch2"><div class="wrap">
+  <div class="head">{h2("Photos & Videos")}<div class="tabs filt" role="group" aria-label="Filter"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="p">Photos</button><button aria-pressed="false" data-f="v">Videos</button></div></div>
+  <div class="masonry">{grid}</div>
+</div></section>
+'''
+    page("gallery.html", "Gallery", body, "SGS gallery: horizontal Works-style carousel and a filterable photo and video grid with captions.")
+
+# ------------------------------------------------------------ EAST GOSHEN
+def about():
+    body = f'''
+<section class="hero">{art("forest", "day", 490)}<div class="wrap">{crumbs("East Goshen")}<h1>East Goshen</h1></div></section>
+<section class="band birch"><div class="wrap split"><div>{h2("East Goshen")}{gk(5, "lg")}</div><div class="framed tall fade">{art("trail", "day", 491)}</div></div></section>
+<section class="band wood-d"><div class="wrap"><div class="grid g4">{"".join(f'<div class="stat fade"><b class="n"></b>{gk(1, "sm")}</div>' for _ in range(4))}</div></div></section>
+<section class="band wood-d" id="amphitheater"><div class="wrap">
+  <div class="head">{h2("See our Amphitheater")}<div class="btns amp-views"><button class="btn sm" type="button" data-view="orbit" aria-pressed="true"><span>Orbit</span></button><button class="btn sm ghost" type="button" data-view="seat" aria-pressed="false"><span>From a seat</span></button><button class="btn sm ghost" type="button" data-view="top" aria-pressed="false"><span>Top</span></button></div></div>
+  <div class="amp" id="amp" role="img" aria-label="Interactive 3D model of the amphitheater: drag to rotate"><canvas></canvas><span class="amp-hint">Drag to rotate</span></div>
+</div></section>
+<section class="band birch2"><div class="wrap split rev"><div>{h2("The park")}{gk(5)}{btn("Getting There", "getting-there.html", "timber", "pin")}</div><div class="framed wide fade">{art("meadow", "day", 492)}</div></div></section>
+<section class="band birch" data-car><div class="wrap">
+  <div class="head">{h2("Voices")}<div class="arrows"><button type="button" data-prev aria-label="Previous">{ico("al")}</button><button type="button" data-next aria-label="Next">{ico("ar")}</button></div></div>
+  <div class="car" tabindex="0" aria-label="Testimonials">{"".join(f'<figure class="quote">{ico("quote")}{gk(3)}<figcaption><span class="av"></span>{gk(1, "sm")}</figcaption></figure>' for _ in range(5))}</div><div class="dots" aria-hidden="true"></div>
+</div></section>
+<section class="band birch2"><div class="wrap"><div class="grid g3">{"".join(f'<a class="card fade" href="{h}">{art("stage", "dusk", 493 + k)}<div class="bd"><h3>{t}</h3>{gk(2)}<span class="btn sm timber" aria-hidden="true"><span>Open</span></span></div></a>' for k, (t, h) in enumerate([("Vision & Mission", "vision-mission.html"), ("Our Team", "team.html"), ("Press", "press.html")]))}</div></div></section>
+{cta_band("forest", "dusk", 499, TICKETS() + btn("Contact Us", "contact.html", "timber", "mail"))}
+'''
+    page("about.html", "East Goshen", body, "SGS East Goshen page (About), with an interactive 3D amphitheater model: hero, East Goshen and park story blocks, statistics strip, testimonial slider and links to Vision, Team and Press.")
+
+
+def press():
+    items = "".join(f'''<article class="press-item fade">{art("stage", "dusk", 510 + k)}<div class="bd"><div class="pub"></div><time></time><div class="bar-title sm"></div>{gk(2)}
+  <div class="btns">{btn("Read article", "#", "sm", "ext", ext=True)}{btn("PDF", "#", "sm timber", "dl", ext=True)}</div></div></article>''' for k in range(6))
+    body = f'''
+{page_title("Press", "East Goshen", "stage", "dusk", 509)}
+<section class="band birch"><div class="wrap">
+  <article class="press-feature fade">{art("stage", "night", 508)}<div class="bd"><div class="pub"></div><div class="bar-title"></div>{gk(3)}<div class="btns">{btn("Read article", "#", "", "ext", ext=True)}{btn("PDF", "#", "timber", "dl", ext=True)}</div></div></article>
+</div></section>
+<section class="band birch2"><div class="wrap"><div class="logobar fade">{"".join('<span class="lg"></span>' for _ in range(6))}</div>
+  <div class="press-list">{items}</div>
+  <div class="btns" style="justify-content:center;margin-top:34px"><button class="btn timber" type="button"><span>Load more</span></button></div>
+</div></section>
+<section class="band birch"><div class="wrap split"><div>{h2("Media inquiries")}{gk(2)}</div><div class="btns">{btn("Contact Us", "contact.html", "", "mail")}{btn("Press kit", "#", "timber", "dl", ext=True)}</div></div></section>
+'''
+    page("press.html", "Press", body, "SGS press page: featured article, publication logo bar and a list of articles with images, teaser titles, links and archived PDFs.")
+
+
+def cookies():
+    rows = [("Strictly necessary", True), ("Analytics", False), ("Marketing", False)]
+    body = f'''
+{page_title("Cookie Preferences", None, "meadow", "day", 520)}
+<section class="band birch"><div class="wrap" style="max-width:860px">
+  {gk(3)}
+  <form class="form ck-page" aria-label="Cookie preferences">
+    {"".join(f'<div class="ck-row"><div><strong>{n}</strong>{gk(1, "sm")}</div><label class="sw"><input type="checkbox"{" checked disabled" if on else " data-opt"} aria-label="{n}"><span></span></label></div>' for n, on in rows)}
+    <div class="btns"><button class="btn" type="button" data-ck="save"><span>Save</span></button><button class="btn timber" type="button" data-ck="all"><span>Accept all</span></button><button class="btn timber" type="button" data-ck="none"><span>Reject all</span></button></div>
+  </form>
+  <div style="margin-top:40px">{h2("Cookies we use")}
+  <table class="tbl"><thead><tr><th>Name</th><th>Provider</th><th>Purpose</th><th>Expiry</th></tr></thead><tbody>{"".join("<tr>" + "<td><i></i></td>" * 4 + "</tr>" for _ in range(5))}</tbody></table></div>
+</div></section>'''
+    page("cookies.html", "Cookie Preferences", body, "SGS cookie preferences page: consent toggles for necessary, analytics and marketing cookies and a cookie table.")
+
+
+def modules():
+    body = f'''
+{page_title("Modules", None, "stage", "dusk", 530)}
+<section class="band birch"><div class="wrap"><div class="lbl-tag">Hero — full width</div></div></section>
+<section class="hero short">{art("forest", "dusk", 531)}<div class="wrap"><h1 style="font-size:clamp(40px,6vw,72px)">Hero</h1>{TICKETS()}</div></section>
+<section class="band birch"><div class="wrap"><div class="lbl-tag">Hero — split screen</div></div></section>
+<section class="split-hero forest"><div class="copy"><h1>Hero</h1>{gk(3)}</div>{art("meadow", "day", 532)}</section>
+<section class="band birch"><div class="wrap"><div class="lbl-tag">Hero — text only</div></div></section>
+<section class="page-title birch2"><div class="wrap"><h1>Hero</h1>{gk(2)}</div></section>
+<section class="band birch"><div class="wrap"><div class="lbl-tag">Feature grid</div><div class="grid g3">{"".join(f'<div class="feat fade"><span class="ic">{ico(i)}</span>{gk(3)}</div>' for i in ["mask", "food", "users"])}</div></div></section>
+<section class="band birch2" data-car><div class="wrap"><div class="head"><div class="lbl-tag">Testimonial slider</div><div class="arrows"><button type="button" data-prev aria-label="Previous">{ico("al")}</button><button type="button" data-next aria-label="Next">{ico("ar")}</button></div></div>
+  <div class="car" tabindex="0" aria-label="Testimonials">{"".join(f'<figure class="quote">{ico("quote")}{gk(3)}<figcaption><span class="av"></span>{gk(1, "sm")}</figcaption></figure>' for _ in range(4))}</div><div class="dots" aria-hidden="true"></div></div></section>
+<section class="band birch"><div class="wrap"><div class="lbl-tag">Logo bar</div><div class="logobar">{"".join('<span class="lg"></span>' for _ in range(6))}</div></div></section>
+<section class="band birch2"><div class="wrap"><div class="lbl-tag">Accordion FAQ</div>{acc_items(["", "", ""])}</div></section>
+<section class="band wood-d"><div class="wrap"><div class="lbl-tag">Statistics callouts</div><div class="grid g4">{"".join(f'<div class="stat fade"><b class="n"></b>{gk(1, "sm")}</div>' for _ in range(4))}</div></div></section>
+<section class="band birch"><div class="wrap"><div class="lbl-tag">Embedded video</div><div class="video fade">{art("stage", "night", 533)}<button class="play-b big" type="button" aria-label="Play video">{ico("play")}</button></div></div></section>
+'''
+    page("modules.html", "Modules", body, "SGS module library: full-width, split and text-only heroes, feature grid, testimonial slider, logo bar, accordion, stats and video block.")
+
+MORE = (schedule, getting_there, tickets, dining, faqs, performances, gallery, about, press, cookies, modules)

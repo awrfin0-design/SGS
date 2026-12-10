@@ -15,3 +15,10 @@ Blue notes are the annotation layer; toggle them with **Annotations** in the top
 - `build_site.py`: generates the pages. Run `python3 build_site.py` after edits.
 - Text is limited to navigation, titles, buttons and form labels; copy areas show as faint lines until copywriting is supplied.
 - `website/SGS-website.html`: the whole site in ONE self-contained file (all pages, styles, scripts, illustrations). Rebuild with `python3 build_site.py && python3 bundle_site.py`.
+
+## Full sitemap deliverables
+`python3 build_site.py && python3 make_deliverables.py` writes `deliverables/`:
+- `Classic Wireframes/`: one self-contained HTML file per page (20 pages) plus a zip.
+- `Scrolly Telling/`: the same pages, with the canvas scrollytelling homepage (`index.html`) and `storyboard.html`, plus a zip.
+Nav: Home · Plan · Explore · East Goshen (replaces About). Red (Phase 1) pages are live. Yellow (February) and green (post-launch) pages are built but locked in the menus.
+The 3D amphitheater prototype is on the East Goshen › About page.

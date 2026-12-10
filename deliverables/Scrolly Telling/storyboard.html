@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sycamore Grove — Scrollytelling Homepage Wireframe</title>
+<style>
+:root{--k:#0a0a0a;--w:#fff;--g1:#f2f2f2;--g2:#d9d9d9;--g3:#9a9a9a;--g4:#555;--e:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--k);background:var(--w)}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.skip{position:absolute;left:-999px;top:8px;background:var(--k);color:var(--w);padding:10px 14px;z-index:99;border-radius:8px}
+.skip:focus{left:8px}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto;height:72px;display:flex;align-items:center;gap:28px;padding:0 28px;z-index:20;transition:background .4s var(--e),color .4s var(--e),box-shadow .4s}
+.hdr.dark{color:var(--w)}
+.hdr.solid{background:var(--w);color:var(--k);box-shadow:0 1px 0 var(--g2)}
+.slot{width:44px;height:44px;border-radius:50%;border:1.5px dashed currentColor;opacity:.55;flex:none;position:relative}
+.hdr.solid .slot{border-style:solid;opacity:1}
+.hdr.solid .slot::before{content:"";position:absolute;inset:7px;border:5px solid currentColor;border-radius:50%}
+.hdr.solid .slot::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;background:currentColor;border-radius:50%}
+.nav{display:flex;gap:26px;margin-left:12px;font-weight:600;font-size:13px;letter-spacing:.08em}
+.nav span{position:relative;cursor:default}
+.nav .off{opacity:.4}
+.nav span::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--e)}
+.nav span:hover::after{transform:scaleX(1)}
+.hdr .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 22px;border-radius:999px;font-weight:600;font-size:14px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;transition:background .25s,color .25s,transform .25s var(--e)}
+.btn.fill{background:var(--k);color:var(--w);border-color:var(--k)}
+.dark .btn.fill,.hdr.dark .btn.fill{background:var(--w);color:var(--k);border-color:var(--w)}
+.hdr.solid .btn.fill{background:var(--k);color:var(--w);border-color:var(--k)}
+.btn:hover{transform:translateY(-2px)}
+.tog{height:32px;padding:0 12px;font-size:12px;opacity:.8}
+
+/* scrolly */
+#story{position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#141414}
+canvas#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ov{position:absolute;left:0;top:0;width:1240px;height:860px;transform-origin:0 0;pointer-events:none;color:var(--k)}
+.ov.dark{color:var(--w)}
+.b{position:absolute;opacity:0;will-change:opacity,transform}
+.b.on{pointer-events:auto}
+.c{transform:translate(-50%,-50%)}
+.h{font-weight:800;font-size:38px;letter-spacing:-.01em;line-height:1.1}
+.lbl{font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.bar{height:12px;border-radius:6px;background:currentColor;opacity:.22;margin:10px 0}
+.bar.t{height:26px;opacity:.85;border-radius:8px}
+.row{display:flex;gap:14px;align-items:center}
+.arrows .btn{width:44px;padding:0;justify-content:center}
+.inp{height:48px;border-radius:999px;border:1.5px solid currentColor;background:transparent;padding:0 20px;width:280px;color:inherit;opacity:.8}
+.lock{display:inline-block;width:10px;height:8px;border:1.5px solid currentColor;border-radius:2px;margin-left:6px;position:relative;top:-1px}
+.lock::before{content:"";position:absolute;left:1px;top:-6px;width:5px;height:6px;border:1.5px solid currentColor;border-bottom:0;border-radius:4px 4px 0 0}
+.dimt{opacity:.4}
+.cue{display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff}
+.cue i{width:1.5px;height:54px;background:linear-gradient(#fff,transparent);animation:cue 1.8s var(--e) infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{opacity:0}}
+
+/* scrubber + hud */
+.scrub{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:15;transition:opacity .3s}
+.scrub button{width:12px;height:12px;border-radius:50%;border:1.5px solid #888;background:transparent;cursor:pointer;padding:0;transition:transform .25s var(--e),background .25s}
+.scrub button.cur{background:#888;transform:scale(1.4)}
+.hud{position:fixed;left:22px;bottom:22px;width:330px;background:rgba(255,255,255,.94);color:var(--k);border:1.5px solid var(--k);border-radius:12px;padding:14px 16px;font-size:13px;z-index:15;transition:opacity .3s,transform .3s var(--e)}
+.hud b{display:block;font-size:11px;letter-spacing:.14em;color:var(--g4);margin-bottom:2px}
+.hud strong{font-size:16px}
+.hud p{margin-top:6px;color:#333}
+.hud .pr{height:3px;background:var(--g2);border-radius:2px;margin-top:10px;overflow:hidden}
+.hud .pr i{display:block;height:100%;background:var(--k);width:0}
+body.nospec .hud{opacity:0;transform:translateY(10px);pointer-events:none}
+.away .scrub,.away .hud{opacity:0;pointer-events:none}
+
+/* after */
+.after{padding:120px 6vw 80px;border-top:1px solid var(--g2)}
+.after .h{font-size:44px}
+.sb{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px;margin-top:40px}
+.fr{border:1.5px solid var(--k);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .3s var(--e),box-shadow .3s}
+.fr:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.12)}
+.fr canvas{display:block;width:100%;aspect-ratio:1240/760;background:#ddd}
+.fr div{padding:12px 14px;border-top:1.5px solid var(--k)}
+.fr b{font-size:11px;letter-spacing:.14em;color:var(--g4)}
+.fr strong{display:block;font-size:16px;margin:2px 0 4px}
+.fr p{font-size:13px;color:#333}
+.fr small{display:block;margin-top:6px;color:var(--g3);font-size:12px}
+.note{margin-top:34px;padding:16px 18px;border:1.5px dashed var(--g3);border-radius:12px;color:var(--g4);font-size:13px;max-width:760px}
+.ftr{background:var(--k);color:var(--w);padding:56px 6vw;display:flex;gap:40px;flex-wrap:wrap;align-items:center}
+.ftr .slot{opacity:.7}
+.ftr .bars{flex:1;min-width:240px}
+.ftr .bar{opacity:.25}
+@media (max-width:720px){.nav{display:none}.hud{width:auto;right:22px}.scrub{right:10px}}
+@media (prefers-reduced-motion:reduce){.cue i{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#after">Skip the story</a>
+
+<header class="hdr dark" id="hdr">
+  <a href="#top" class="slot" id="slot" aria-label="Home (logo)"></a>
+  <nav class="nav" aria-label="Main">
+    <span class="off" title="Phase 2">PLAN</span><span>EXPLORE</span><span>ABOUT</span><span>GET INVOLVED</span>
+  </nav>
+  <div class="sp"></div>
+  <button class="btn tog" id="specBtn" aria-pressed="true">Spec</button>
+  <a class="btn fill" href="#after">Buy Tickets</a>
+</header>
+
+<main id="top">
+<section id="story" aria-label="Homepage story">
+  <div class="stage">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="ov" id="ov">
+      <div class="b c" data-b="0" style="left:620px;top:760px"><div class="cue"><span class="lbl">Scroll</span><i></i></div></div>
+      <div class="b c" data-b="3" style="left:620px;top:600px"><div class="row"><a class="btn fill" href="#after">Buy Tickets</a><a class="btn" href="#after">Explore</a></div></div>
+      <div class="b" data-b="4" style="left:680px;top:300px;width:440px"><div class="bar t" style="width:96%"></div><div class="bar t" style="width:88%"></div><div class="bar t" style="width:60%"></div><div style="height:22px"></div><div class="bar" style="width:90%"></div><div class="bar" style="width:72%"></div><div style="height:16px"></div><a class="btn" href="#after">Vision &amp; Mission</a></div>
+      <div class="b" data-b="5" style="left:100px;top:200px;width:1040px"><div class="row" style="justify-content:space-between"><div class="h">Announcements</div><div class="row arrows"><button class="btn" aria-label="Previous">&larr;</button><button class="btn" aria-label="Next">&rarr;</button></div></div></div>
+      <div class="b" data-b="6" style="left:290px;top:540px;width:660px"><div class="row" style="justify-content:space-between;text-align:center"><div style="width:180px"><div class="lbl">Dates</div><div class="bar" style="margin:10px auto;width:70%"></div></div><div style="width:180px"><div class="lbl">Times</div><div class="bar" style="margin:10px auto;width:60%"></div></div><div style="width:180px"><div class="lbl">Location</div><div class="bar" style="margin:10px auto;width:75%"></div></div></div></div>
+      <div class="b" data-b="7" style="left:350px;top:340px;width:330px"><div class="lbl">Season 2027</div><div class="h" style="margin:8px 0 14px">Tickets</div><a class="btn fill" href="#after">Buy Tickets</a></div>
+      <div class="b c" data-b="8" style="left:620px;top:500px;text-align:center"><div class="h" style="margin-bottom:16px">Newsletter</div><form class="row" onsubmit="event.preventDefault();this.querySelector('button').textContent='✓';"><input class="inp" type="email" placeholder="Email" aria-label="Email"><button class="btn fill">Sign up</button></form></div>
+      <div class="b" data-b="9" style="left:160px;top:200px;width:920px"><div class="h">Explore</div></div>
+      <div class="b" data-b="9" style="left:160px;top:650px;width:920px"><div class="row" style="justify-content:space-between;text-align:center"><div class="lbl" style="width:200px">Get Involved</div><div class="lbl" style="width:200px">Our Team</div><div class="lbl dimt" style="width:200px">Performances<span class="lock"></span></div><div class="lbl dimt" style="width:200px">Dining<span class="lock"></span></div></div></div>
+      <div class="b c" data-b="10" style="left:620px;top:640px"><a class="btn fill" href="#after" style="height:72px;padding:0 54px;font-size:17px;border:0;background:transparent;color:#0a0a0a">Buy Tickets</a></div>
+    </div>
+  </div>
+</section>
+
+<aside class="scrub" id="scrub" aria-label="Story beats"></aside>
+<aside class="hud" id="hud" aria-live="polite"><b id="hn">BEAT 01 / 11</b><strong id="ht"></strong><p id="hs"></p><div class="pr"><i id="hp"></i></div></aside>
+
+<section class="after" id="after">
+  <div class="lbl" style="color:var(--g4)">Choreography</div>
+  <div class="h">Storyboard</div>
+  <div class="sb" id="sb"></div>
+  <div class="note">Wireframe only: black and white, no copy, no logo design. Every shape is a flat cutout on one pinned canvas; the logo mark shown is a placeholder ring. A portrait / phone choreography needs its own pass (fewer beats, stacked panels). Under reduced motion the scene follows the scrollbar without smoothing.</div>
+</section>
+</main>
+
+<footer class="ftr">
+  <span class="slot"></span>
+  <div class="bars"><div class="bar" style="width:40%"></div><div class="bar" style="width:28%"></div></div>
+  <div class="lbl" style="opacity:.6">Privacy · Terms · Cookies</div>
+</footer>
+
+<script>
+(()=>{
+const N=11, DW=1240, DH=860;
+const BEATS=[
+ ["Opening","Stage closed: black curtains, dark backdrop, scroll cue. Logo fragments hidden."],
+ ["Curtains part","Curtains slide apart; three hill cutouts rise with parallax; backdrop lightens; sun rises; logo fragments drift in."],
+ ["Logo develops","Eight fragments fly into a ring with a stagger, the outline draws around them and the centre dot pops."],
+ ["Logo docks","The assembled mark shrinks and travels into the header logo slot. Buy Tickets + Explore fade up."],
+ ["Brand identity","Camera pans right (hills parallax). An image cutout slides in left; statement lines + Vision & Mission link."],
+ ["Announcements","The image splits into four cards that rise in; the row drifts like a carousel with a fourth card peeking."],
+ ["Dates / Times / Location","Cards fold into three discs with calendar, clock and pin icons; the fourth tucks behind."],
+ ["Tickets","Discs merge into one ticket with side notches and a dashed stub. Buy Tickets inside."],
+ ["Newsletter","The ticket refolds into an envelope; the flap closes. Email field + Sign up."],
+ ["Explore","Dusk. The envelope opens into four arched windows; Phase 2 windows dimmed with a lock."],
+ ["Finale","Night. Windows gather into one Buy Tickets plate; curtains close to a spotlight; the mark returns centre stage."]
+];
+const lerp=(a,b,t)=>a+(b-a)*t, cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const back=t=>{const c=1.6;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+const ss=(a,b,x)=>{const t=cl((x-a)/(b-a));return t*t*(3-2*t)};
+
+/* ---------- beat states ---------- */
+const P=(o)=>Object.assign({x:620,y:1100,w:260,h:330,r:14,arch:0,notch:0,flap:0,a:0,g:.9,card:0,icon:0},o);
+const hid=(x)=>P({x,y:1100,a:0});
+const W0={l:.07,camx:0,hu:0,sunY:980,curt:0,fa:0,as:0,dock:0,lx:620,ly:380,lr:110};
+const S=[
+ {...W0, p:[hid(330),hid(520),hid(810),hid(1100)]},
+ {...W0,l:.55,hu:1,sunY:330,curt:1,fa:1, p:[hid(330),hid(520),hid(810),hid(1100)]},
+ {...W0,l:.93,hu:1,sunY:230,curt:1,fa:1,as:1, p:[hid(330),hid(520),hid(810),hid(1100)]},
+ {...W0,l:.95,hu:1,sunY:230,curt:1,fa:1,as:1,dock:1, p:[hid(330),hid(520),hid(810),hid(1100)]},
+ {...W0,l:.95,hu:1,camx:220,sunY:250,curt:1,fa:1,as:1,dock:1, p:[P({x:360,y:450,w:470,h:340,a:1,g:.82,card:.5}),P({x:360,y:450,w:470,h:340,a:0}),P({x:360,y:450,w:470,h:340,a:0}),P({x:360,y:450,w:470,h:340,a:0})]},
+ {...W0,l:.94,hu:1,camx:440,sunY:270,curt:1,fa:1,as:1,dock:1, p:[P({x:250,y:480,a:1,card:1}),P({x:540,y:480,a:1,card:1}),P({x:830,y:480,a:1,card:1}),P({x:1120,y:480,a:.6,card:1})]},
+ {...W0,l:.86,hu:1,camx:660,sunY:300,curt:1,fa:1,as:1,dock:1, p:[P({x:380,y:420,w:180,h:180,r:90,a:1,icon:1}),P({x:620,y:420,w:180,h:180,r:90,a:1,icon:1}),P({x:860,y:420,w:180,h:180,r:90,a:1,icon:1}),P({x:860,y:420,w:180,h:180,r:90,a:0})]},
+ {...W0,l:.72,hu:1,camx:880,sunY:360,curt:1,fa:1,as:1,dock:1, p:[P({x:620,y:440,w:680,h:270,r:18,notch:1,a:1,g:.96}),P({x:620,y:440,w:680,h:270,r:18,notch:1,a:0}),P({x:620,y:440,w:680,h:270,r:18,notch:1,a:0}),P({x:620,y:440,w:680,h:270,r:18,a:0})]},
+ {...W0,l:.5,hu:1,camx:1100,sunY:440,curt:1,fa:1,as:1,dock:1, p:[P({x:620,y:470,w:560,h:340,r:10,flap:1,a:1,g:.96}),P({x:620,y:470,w:560,h:340,r:10,a:0}),P({x:620,y:470,w:560,h:340,r:10,a:0}),P({x:620,y:470,w:560,h:340,r:10,a:0})]},
+ {...W0,l:.24,hu:1,camx:1320,sunY:620,curt:1,fa:1,as:1,dock:1, p:[P({x:260,y:450,w:200,h:300,arch:1,a:1,g:.9}),P({x:500,y:450,w:200,h:300,arch:1,a:1,g:.9}),P({x:740,y:450,w:200,h:300,arch:1,a:1,g:.42}),P({x:980,y:450,w:200,h:300,arch:1,a:1,g:.42})]},
+ {...W0,l:.07,hu:1,camx:1540,sunY:110,curt:.38,fa:1,as:1,dock:0,ly:345,lr:92, p:[P({x:620,y:640,w:300,h:72,r:36,a:1,g:.96}),P({x:620,y:640,w:300,h:72,r:36,a:0}),P({x:620,y:640,w:300,h:72,r:36,a:0}),P({x:620,y:640,w:300,h:72,r:36,a:0})]}
+];
+function mix(A,B,t){if(typeof A==="number")return lerp(A,B,t);if(Array.isArray(A))return A.map((v,i)=>mix(v,B[i],t));const o={};for(const k in A)o[k]=mix(A[k],B[k],t);return o}
+function stateAt(t){
+  t=cl(t,0,N-1e-6);const i=Math.floor(t),f=t-i;
+  const j=Math.min(i+1,N-1);const k=ease(cl((f-.45)/.55));
+  const st=mix(S[i],S[j],k);st.beat=i;st.f=f;
+  // per-beat micro motion
+  if(i===5&&f<.5){st.p.forEach(p=>p.x-=f*90)}
+  return st;
+}
+
+/* ---------- drawing ---------- */
+const gr=v=>{v=Math.round(cl(v)*255);return `rgb(${v},${v},${v})`};
+function rng(s){return()=>(s=(s*16807)%2147483647)/2147483647}
+const R=rng(7);const FR=[...Array(8)].map((_,k)=>({x:120+R()*1000,y:140+R()*520,rot:(R()-.5)*6,drift:R()*6.28}));
+const HILL=[{base:560,a1:46,f1:.0042,ph:1,a2:18,f2:.011,d:.25},{base:650,a1:38,f1:.0055,ph:3,a2:14,f2:.017,d:.55},{base:745,a1:30,f1:.007,ph:5,a2:10,f2:.023,d:1}];
+
+function shape(c,x,y,w,h,r,arch,notch){
+  const L=x-w/2,T=y-h/2,Rr=x+w/2,B=y+h/2,m=Math.min(w,h)/2;
+  const rb=Math.min(r,m),rt=Math.min(lerp(r,w/2,arch),m*(arch>0?2:1),w/2,h);
+  const nr=notch*Math.min(h*.12,26);
+  c.beginPath();c.moveTo(L+rt,T);c.lineTo(Rr-rt,T);c.arcTo(Rr,T,Rr,T+rt,rt);
+  if(nr>.5){c.lineTo(Rr,y-nr);c.arc(Rr,y,nr,-Math.PI/2,Math.PI/2,true)}
+  c.lineTo(Rr,B-rb);c.arcTo(Rr,B,Rr-rb,B,rb);c.lineTo(L+rb,B);c.arcTo(L,B,L,B-rb,rb);
+  if(nr>.5){c.lineTo(L,y+nr);c.arc(L,y,nr,Math.PI/2,-Math.PI/2,true)}
+  c.lineTo(L,T+rt);c.arcTo(L,T,L+rt,T,rt);c.closePath();
+}
+function icon(c,k,x,y,s,col){
+  c.save();c.strokeStyle=col;c.fillStyle=col;c.lineWidth=5;c.lineCap="round";c.translate(x,y);c.scale(s,s);
+  if(k===0){c.strokeRect(-26,-20,52,46);c.beginPath();c.moveTo(-26,-6);c.lineTo(26,-6);c.moveTo(-12,-30);c.lineTo(-12,-14);c.moveTo(12,-30);c.lineTo(12,-14);c.stroke()}
+  else if(k===1){c.beginPath();c.arc(0,0,28,0,7);c.moveTo(0,0);c.lineTo(0,-16);c.moveTo(0,0);c.lineTo(12,8);c.stroke()}
+  else{c.beginPath();c.moveTo(0,32);c.bezierCurveTo(-34,-6,-24,-34,0,-34);c.bezierCurveTo(24,-34,34,-6,0,32);c.stroke();c.beginPath();c.arc(0,-10,8,0,7);c.fill()}
+  c.restore();
+}
+function render(c,W,H,t,slot,time){
+  const s=Math.min(W/DW,H/DH),ox=(W-DW*s)/2,oy=(H-DH*s)/2,st=stateAt(t),l=st.l,ink=1-ss(.35,.65,l)*.93;
+  c.setTransform(1,0,0,1,0,0);c.fillStyle=gr(l);c.fillRect(0,0,W,H);
+  c.setTransform(s,0,0,s,ox,oy);
+  // sun / moon
+  c.fillStyle=gr(l>.5?l-.1:.8);c.beginPath();c.arc(860-st.camx*.08,st.sunY,70,0,7);c.fill();
+  // hills
+  HILL.forEach((h,k)=>{
+    const off=(1-st.hu)*(420+k*70),shift=-st.camx*h.d;
+    c.save();c.shadowColor="rgba(0,0,0,.28)";c.shadowBlur=22;c.shadowOffsetY=-3;
+    c.fillStyle=gr(l>.5?l-.08-.09*k:l+.06+.06*k);
+    c.beginPath();c.moveTo(-ox/s-40,DH+oy/s+40);
+    for(let x=-ox/s-40;x<=DW+ox/s+40;x+=24){const wx=x-shift;c.lineTo(x,h.base+off+Math.sin(wx*h.f1+h.ph)*h.a1+Math.sin(wx*h.f2)*h.a2)}
+    c.lineTo(DW+ox/s+40,DH+oy/s+40);c.closePath();c.fill();c.restore();
+  });
+  // panels
+  st.p.forEach((p,k)=>{
+    if(p.a<.01)return;
+    c.save();c.globalAlpha=p.a;c.shadowColor="rgba(0,0,0,.25)";c.shadowBlur=26;c.shadowOffsetY=10;
+    c.fillStyle=gr(p.g);shape(c,p.x,p.y,p.w,p.h,p.r,p.arch,p.notch);c.fill();c.restore();
+    c.save();c.globalAlpha=p.a;shape(c,p.x,p.y,p.w,p.h,p.r,p.arch,p.notch);c.clip();
+    const L=p.x-p.w/2,T=p.y-p.h/2;
+    if(p.card>.01){c.globalAlpha=p.a*p.card;c.fillStyle=gr(p.g-.2);c.fillRect(L,T,p.w,p.h*(p.card>.75?.55:1));
+      if(p.card>.75){c.fillStyle=gr(p.g-.35);c.globalAlpha=p.a*(p.card-.75)*4;[.66,.75,.84].forEach((v,i)=>{c.fillRect(L+20,T+p.h*v,(p.w-40)*(1-i*.22),10)})}}
+    if(p.arch>.5){c.globalAlpha=p.a*(p.arch-.5)*2;c.fillStyle=gr(p.g-.22);shape(c,p.x,p.y+8,p.w-28,p.h-30,p.r,p.arch,0);c.fill()}
+    c.restore();
+    const ic=p.icon*(1-p.card);
+    if(ic>.05&&k<3){c.save();c.globalAlpha=p.a*ic;icon(c,k,p.x,p.y,ic*.9*Math.min(1,p.w/180),"#222");c.restore()}
+    if(p.notch>.5&&k===0){c.save();c.globalAlpha=p.a*(p.notch-.5)*2;c.strokeStyle="#777";c.lineWidth=2.5;c.setLineDash([10,9]);const sx=p.x+p.w/2-p.w*.27;c.beginPath();c.moveTo(sx,p.y-p.h/2+18);c.lineTo(sx,p.y+p.h/2-18);c.stroke();
+      c.setLineDash([]);c.fillStyle="#aaa";c.fillRect(sx+30,p.y-50,p.w*.27-60,100);c.restore()}
+    if(p.flap>.02&&k===0){c.save();c.globalAlpha=p.a*p.flap;c.strokeStyle="#666";c.lineWidth=3;c.lineJoin="round";const T=p.y-p.h/2,L=p.x-p.w/2,Rr=p.x+p.w/2;
+      c.beginPath();c.moveTo(L+6,T+6);c.lineTo(p.x,T+p.h*.42*p.flap);c.lineTo(Rr-6,T+6);c.stroke();c.restore()}
+  });
+  // logo
+  const dk=ease(st.dock),cx=lerp(st.lx,slot.x,dk),cy=lerp(st.ly,slot.y,dk),rr=lerp(st.lr,slot.r,dk);
+  const col=gr(dk>.9?(slot.ink??ink):ink);
+  if(st.fa>.01){
+    c.save();c.strokeStyle=col;c.fillStyle=col;
+    FR.forEach((f,k)=>{
+      const pk=back(cl((st.as-k*.05)/.6)),a0=k*Math.PI/4+.06,a1=(k+1)*Math.PI/4-.06;
+      const fx=f.x+Math.sin(time*.0006+f.drift)*14,fy=f.y+Math.cos(time*.0005+f.drift)*10;
+      const tx=cx+Math.cos((a0+a1)/2)*rr*.78,ty=cy+Math.sin((a0+a1)/2)*rr*.78;
+      const x=lerp(fx,tx,pk),y=lerp(fy,ty,pk),rot=lerp(f.rot+Math.sin(time*.0004+k),0,pk),sc=lerp(.55,1,pk)*rr/110;
+      c.save();c.globalAlpha=st.fa;c.translate(x,y);c.rotate(rot);c.scale(sc,sc);
+      c.translate(-Math.cos((a0+a1)/2)*85.8,-Math.sin((a0+a1)/2)*85.8);
+      c.beginPath();c.arc(0,0,98,a0,a1);c.arc(0,0,74,a1,a0,true);c.closePath();c.fill();c.restore();
+    });
+    const dr=cl((st.as-.55)/.4);
+    if(dr>0){c.lineWidth=Math.max(1.5,rr*.035);c.beginPath();c.arc(cx,cy,rr*1.12,-Math.PI/2,-Math.PI/2+dr*Math.PI*2);c.stroke()}
+    const dp=back(cl((st.as-.8)/.2));
+    if(dp>0){c.beginPath();c.arc(cx,cy,Math.max(0,rr*.16*dp),0,7);c.fill()}
+    c.restore();
+  }
+  // curtains (screen space)
+  c.setTransform(1,0,0,1,0,0);
+  const cw=W/2*(1-ease(cl(st.curt)));
+  if(cw>1){c.fillStyle="#050505";c.fillRect(0,0,cw,H);c.fillRect(W-cw,0,cw,H);
+    c.fillStyle="rgba(255,255,255,.06)";for(let i=1;i<6;i++){c.fillRect(cw*i/6,0,2,H);c.fillRect(W-cw*i/6,0,2,H)}}
+  if(st.curt<.9&&st.beat>=9){const g=c.createRadialGradient(W/2,H*.45,40,W/2,H*.45,Math.max(W,H)*.55);g.addColorStop(0,"rgba(255,255,255,.12)");g.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=g;c.fillRect(0,0,W,H)}
+  return {s,ox,oy,st,ink};
+}
+
+/* ---------- live page ---------- */
+const cv=document.getElementById("cv"),cx=cv.getContext("2d"),story=document.getElementById("story"),ov=document.getElementById("ov"),hdr=document.getElementById("hdr"),slotEl=document.getElementById("slot");
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+story.style.height=(N*110+100)+"vh";
+const blocks=[...ov.querySelectorAll(".b")];
+let W=0,H=0,dpr=1,cur=0,target=0;
+function size(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr}
+addEventListener("resize",size);size();
+function prog(){const r=story.getBoundingClientRect(),span=story.offsetHeight-innerHeight;return cl(-r.top/span)*N}
+const scrub=document.getElementById("scrub");
+BEATS.forEach((b,i)=>{const d=document.createElement("button");d.title=`${i+1}. ${b[0]}`;d.setAttribute("aria-label",d.title);d.onclick=()=>go(i);scrub.appendChild(d)});
+function go(i){const span=story.offsetHeight-innerHeight;scrollTo({top:story.offsetTop+(i+.2)/N*span,behavior:RM?"auto":"smooth"})}
+const hn=document.getElementById("hn"),ht=document.getElementById("ht"),hs=document.getElementById("hs"),hp=document.getElementById("hp");
+let lastBeat=-1;
+function frame(time){
+  target=prog();cur=RM?target:lerp(cur,target,.12);if(Math.abs(cur-target)<1e-4)cur=target;
+  const sr=slotEl.getBoundingClientRect(),s0=Math.min(W/DW,H/DH),ox0=(W-DW*s0)/2,oy0=(H-DH*s0)/2;
+  const slot={x:(sr.left+sr.width/2-ox0)/s0,y:(sr.top+sr.height/2-oy0)/s0,r:sr.width*.42/s0};
+  const o=render(CW,W,H,cur,slot,time);
+  ov.style.transform=`translate(${o.ox}px,${o.oy}px) scale(${o.s})`;
+  const dark=o.st.l<.5;ov.classList.toggle("dark",dark);
+  const after=story.getBoundingClientRect().bottom<=72;
+  hdr.classList.toggle("solid",after);hdr.classList.toggle("dark",dark&&!after);
+  document.body.classList.toggle("away",after||story.getBoundingClientRect().top>10);
+  blocks.forEach(el=>{const i=+el.dataset.b;let v=cl((.42-Math.abs(cur-(i+.22)))/.16);if(i===N-1&&cur>i)v=1;if(i===0&&cur<.2)v=1;
+    el.style.opacity=v;el.style.transform=(el.classList.contains("c")?"translate(-50%,-50%) ":"")+`translateY(${(1-v)*24}px)`;el.classList.toggle("on",v>.5)});
+  const bi=Math.min(N-1,Math.floor(cur+.3));
+  if(bi!==lastBeat){lastBeat=bi;[...scrub.children].forEach((d,i)=>d.classList.toggle("cur",i===bi));hn.textContent=`BEAT ${String(bi+1).padStart(2,"0")} / ${N}`;ht.textContent=BEATS[bi][0];hs.textContent=BEATS[bi][1]}
+  hp.style.width=(cur/N*100)+"%";
+  requestAnimationFrame(frame);
+}
+// draw through a dpr-aware wrapper so render() can use setTransform in CSS px
+function ctxWrap(){return new Proxy(cx,{get(t,k){if(k==="setTransform")return(a,b,c2,d,e,f)=>t.setTransform(a*dpr,b*dpr,c2*dpr,d*dpr,e*dpr,f*dpr);const v=t[k];return typeof v==="function"?v.bind(t):v},set(t,k,v){t[k]=v;return true}})}
+const CW=ctxWrap();
+requestAnimationFrame(frame);
+
+document.getElementById("specBtn").onclick=e=>{const on=document.body.classList.toggle("nospec");e.currentTarget.setAttribute("aria-pressed",String(!on))};
+
+/* ---------- storyboard ---------- */
+const sb=document.getElementById("sb");
+BEATS.forEach((b,i)=>{
+  const fr=document.createElement("div");fr.className="fr";fr.tabIndex=0;fr.setAttribute("role","button");
+  const cvs=document.createElement("canvas");const tw=620,th=380;cvs.width=tw;cvs.height=th;
+  const pct=Math.round(i/N*100),pct2=Math.round((i+1)/N*100);
+  fr.innerHTML=`<div><b>BEAT ${String(i+1).padStart(2,"0")}</b><strong>${b[0]}</strong><p>${b[1]}</p><small>Scroll ${pct}–${pct2}%</small></div>`;
+  fr.prepend(cvs);sb.appendChild(fr);
+  render(cvs.getContext("2d"),tw,th,i+.22,{x:42,y:40,r:20,ink:.07},0);
+  fr.onclick=()=>go(i);fr.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go(i)}};
+});
+})();
+</script>
+</body>
+</html>

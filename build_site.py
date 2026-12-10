@@ -46,16 +46,17 @@ def ico(name, cls="ico"):
     return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{_I[name]}</svg>'
 
 LEAF = '<svg class="leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 4.6 4.8-1.4-1.6 4.8L22 12l-4.6 2 1.6 4.8-4.8-1.4L12 22l-2.2-4.6-4.8 1.4 1.6-4.8L2 12l4.6-2L5 5.2l4.8 1.4z" fill="currentColor"/></svg>'
-SOON = {2: "Coming February", 3: "Coming later this season"}
+SOON = {2: "Coming February", 3: "Coming after launch"}
+LOCKED = {"schedule.html", "getting-there.html", "dining.html", "faqs.html", "performances.html", "gallery.html", "press.html"}
 
 # --------------------------------------------------------------- nav
 NAV = [
-    ("Plan", [("Schedule / Calendar", None, 2), ("Getting There & Location", None, 2),
-              ("Seating / Tickets", None, 2), ("Dining", None, 2), ("FAQs", None, 2)], ("dining", "golden", 4)),
-    ("Explore", [("Performances", None, 2), ("Get Involved", "get-involved.html", 1),
-                 ("Partners & Supporters", "partners.html", 1), ("Gallery", None, 3)], ("stage", "dusk", 5)),
-    ("About", [("Vision & Mission", "vision-mission.html", 1), ("Our Team", "team.html", 1),
-               ("Contact Us", "contact.html", 1), ("East Goshen", None, 2), ("Press", None, 3),
+    ("Plan", [("Schedule / Calendar", "schedule.html", 2), ("Getting There & Location", "getting-there.html", 2),
+              ("Seating / Tickets", "tickets.html", 2), ("Dining", "dining.html", 2), ("FAQs", "faqs.html", 2)], ("dining", "golden", 4)),
+    ("Explore", [("Performances", "performances.html", 2), ("Get Involved", "get-involved.html", 1),
+                 ("Partners & Supporters", "partners.html", 1), ("Gallery", "gallery.html", 3)], ("stage", "dusk", 5)),
+    ("East Goshen", [("About", "about.html", 1), ("Vision & Mission", "vision-mission.html", 1), ("Our Team", "team.html", 1),
+               ("Contact Us", "contact.html", 1), ("Press", "press.html", 3),
                ("Privacy Policy", "privacy.html", 1)], ("trail", "day", 6)),
 ]
 
@@ -79,7 +80,7 @@ def btn(label, href="#", cls="", icon=None, ext=False, attrs=""):
     i = ico(icon) if icon else ""
     return f'<a class="btn {cls}" href="{href}"{t}{attrs}>{i}<span>{escape(label)}</span></a>'
 
-TICKETS = lambda cls="": btn("Buy Tickets", "#", cls, "ticket", attrs=' data-tickets')
+TICKETS = lambda cls="": btn("Buy Tickets", "tickets.html", cls, "ticket")
 
 def crumbs(*parts):
     return '<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a>' + "".join(f"<span aria-hidden='true'>/</span><span>{escape(p)}</span>" for p in parts) + "</nav>"
@@ -126,13 +127,13 @@ def header(current):
                 rows.append(f'<li><a class="ml" href="{href}"{cur}>{escape(label)}{ico("ar", "ico ar")}</a></li>')
             else:
                 rows.append(f'<li><span class="ml dim" aria-disabled="true" title="{SOON[ph]}">{escape(label)}<span class="lk">{ico("lock")}</span></span></li>')
-        gid = f"m-{group.lower()}"
+        gid = "m-" + group.lower().replace(" ", "-")
         lis.append(f'''<li class="mi"><button class="mt{'' if live else ' dim'}" aria-expanded="false" aria-controls="{gid}">{group}{ico("ch", "ico ch")}</button>
 <div class="mega wood-d" id="{gid}"><div class="wrap mega-in"><ul>{"".join(rows)}</ul><div class="art" data-art="{k}" data-pal="{p}" data-seed="{s}"></div></div></div></li>''')
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="hdr wood-d"><div class="wrap hdr-in">
   <a class="logo" href="index.html" aria-label="SGS home"></a>
-  <nav class="nav" id="primary-nav" aria-label="Primary"><ul class="menu">{"".join(lis)}</ul></nav>
+  <nav class="nav" id="primary-nav" aria-label="Primary"><ul class="menu"><li class="mi home"><a class="mt" href="index.html"{' aria-current="page"' if current == "index.html" else ""}>Home</a></li>{"".join(lis)}</ul></nav>
   {TICKETS("cta")}
   <button class="burger" aria-expanded="false" aria-controls="primary-nav"><i></i><i></i><i></i><span class="sr">Open menu</span></button>
 </div></header>'''
@@ -159,7 +160,7 @@ def footer():
     {cols}
   </div>
   <div class="wrap bot"><span>© 2027 SGS</span>
-    <nav aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><button type="button" data-ck="prefs">Cookie Preferences</button></nav></div>
+    <nav aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="cookies.html">Cookie Preferences</a></nav></div>
 </footer>
 <div class="cookie wood-d" id="cookie" hidden role="region" aria-label="Cookie consent">
   <div class="row">{ico("cookie")}<h2>Cookies</h2></div>
@@ -193,7 +194,11 @@ def page(fname, title, body, desc, footer_gap=True):
 <script src="assets/site.js"></script>
 </body></html>
 '''
-    (OUT / fname).write_text(html)
+    import re as _re
+    head, sep, rest = html.partition('<main id="main">')
+    rest = _re.sub(r'<a class="([^"]*)" href="(%s)"' % "|".join(_re.escape(x) for x in LOCKED),
+                   lambda m: f'<a class="{m.group(1)} locked" href="#" aria-disabled="true" title="Coming soon"', rest)
+    (OUT / fname).write_text(head + sep + rest)
 
 def page_title(title, sec, kind, pal, seed, surface="birch2"):
     return f'''<section class="page-title {surface}">{art(kind, pal, seed)}<div class="wrap" style="position:relative">
@@ -209,9 +214,9 @@ def home():
                   for k, p, s, i in [("stage", "dusk", 21, "mask"), ("poster", "dusk", 22, "vote"), ("meadow", "golden", 23, "users"),
                                      ("forest", "night", 24, "ar"), ("dining", "golden", 25, "cal"), ("trail", "day", 26, "pin")])
     wins = ""
-    for label, href, k, p, s in [("Performances", None, "stage", "night", 31), ("Dining", None, "dining", "golden", 32),
-                                 ("Get Involved", "get-involved.html", "meadow", "day", 33), ("About Us", "vision-mission.html", "forest", "dusk", 34)]:
-        if href:
+    for label, href, k, p, s in [("Performances", "performances.html", "stage", "night", 31), ("Dining", "dining.html", "dining", "golden", 32),
+                                 ("Get Involved", "get-involved.html", "meadow", "day", 33), ("About Us", "about.html", "forest", "dusk", 34)]:
+        if href and href not in LOCKED:
             wins += f'<a class="arch fade" href="{href}">{art(k, p, s)}<span class="lbl wood-d">{label}{ico("ar")}</span></a>'
         else:
             wins += f'<span class="arch dim fade" aria-disabled="true" title="{SOON[2]}">{art(k, p, s)}<span class="lbl wood-d">{label}<span class="lk">{ico("lock")}</span></span></span>'
@@ -235,7 +240,7 @@ def home():
 
 <section class="band wood-d" id="dates">{edge("#3d2c1f")}<div class="wrap">
   <div class="facts fade"><div><span class="ic">{ico("cal")}</span>{gk(2)}</div><div><span class="ic">{ico("clock")}</span>{gk(2)}</div><div><span class="ic">{ico("pin")}</span>{gk(2)}</div></div>
-  <div class="btns" style="margin-top:28px"><a class="btn lock timber" href="#" aria-disabled="true" title="{SOON[2]}">{ico("cal")}<span>Schedule</span></a><a class="btn lock timber" href="#" aria-disabled="true" title="{SOON[2]}">{ico("pin")}<span>Getting There</span></a></div>
+  <div class="btns" style="margin-top:28px">{btn("Schedule", "schedule.html", "timber", "cal")}{btn("Getting There", "getting-there.html", "timber", "pin")}</div>
 </div></section>
 
 <section class="band birch2" id="tickets"><div class="wrap split">
@@ -243,7 +248,7 @@ def home():
   <div class="ticket fade"><div class="main">{h2("Tickets")}{gk(3)}{TICKETS()}</div><div class="stub">{ico("ticket")}</div></div>
 </div></section>
 
-<section class="band" id="video" hidden></section>
+<section class="band" id="video" hidden data-slot="Video — after launch"></section>
 
 <section class="band forest2" id="newsletter">{art("forest", "night", 51, "", "position:absolute;inset:0;opacity:.55")}{edge("#203328")}<div class="wrap split" style="position:relative">
   <div>{h2("Newsletter")}{gk(3)}</div>
@@ -260,7 +265,7 @@ def home():
   <div class="grid g4">{wins}</div>
 </div></section>
 
-<section class="band" id="gallery" hidden></section>
+<section class="band" id="gallery" hidden data-slot="Gallery — after launch"></section>
 
 {cta_band("dining", "dusk", 61, TICKETS() + btn("Get Involved", "get-involved.html", "timber", "ar"))}
 '''
@@ -354,7 +359,7 @@ def partners():
 
 def vision():
     body = f'''
-<section class="hero">{art("forest", "dusk", 130)}<div class="wrap">{crumbs("About", "Vision & Mission")}<h1>Vision &amp; Mission</h1></div></section>
+<section class="hero">{art("forest", "dusk", 130)}<div class="wrap">{crumbs("East Goshen", "Vision & Mission")}<h1>Vision &amp; Mission</h1></div></section>
 <section class="band birch"><div class="wrap split"><div class="framed tall fade">{art("trail", "day", 131)}</div><div>{h2("Vision")}{gk(5, "lg")}</div></div></section>
 <section class="band forest2">{edge("#203328")}<div class="wrap"><div class="center fade">{gk(3, "lg c")}</div></div></section>
 <section class="band birch2"><div class="wrap split rev"><div class="framed tall fade">{art("stage", "dusk", 132)}</div><div>{h2("Mission")}{gk(5, "lg")}</div></div></section>
@@ -369,7 +374,7 @@ def team():
     def grid(start, n):
         return '<div class="grid g4">' + "".join(f'<button class="person fade" type="button" data-seed="{start + k}" aria-haspopup="dialog" aria-label="Open bio">{art("portrait", "dusk", start + k)}{gk(2)}<span class="more">{ico("plus")}Bio</span></button>' for k in range(n)) + "</div>"
     body = f'''
-{page_title("Our Team", "About", "forest", "golden", 140)}
+{page_title("Our Team", "East Goshen", "forest", "golden", 140)}
 <section class="band birch"><div class="wrap">{h2("Executive")}{grid(300, 4)}</div></section>
 <section class="band birch2">{edge("#e6dac3")}<div class="wrap">{h2("Administration")}{grid(310, 4)}</div></section>
 {cta_band("stage", "dusk", 141, btn("Work with us", "get-involved.html#work", "", "work") + btn("Contact Us", "contact.html", "timber", "mail"))}
@@ -384,7 +389,7 @@ def team():
 def contact():
     types = ["General", "Tickets", "Partnerships & sponsorship", "Press & media", "Get involved", "Accessibility", "Other"]
     body = f'''
-{page_title("Contact Us", "About", "trail", "day", 150)}
+{page_title("Contact Us", "East Goshen", "trail", "day", 150)}
 <section class="band birch"><div class="wrap split top" style="grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)">
   <form class="form" aria-label="Contact form">
     <div class="row2">{fld("First name", req=True, auto="given-name")}{fld("Last name", req=True, auto="family-name")}</div>
@@ -434,8 +439,10 @@ def not_found():
     page("404.html", "Page not found", body, "SGS custom 404 page: a lost-in-the-woods night scene with crossed trail signs and links home.")
 
 
+exec(open(Path(__file__).parent / "build_pages2.py").read())
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    for fn in (home, get_involved, partners, vision, team, contact, privacy, terms, not_found):
+    for fn in (home, get_involved, partners, vision, team, contact, privacy, terms, not_found) + MORE:
         fn()
     print("built:", sorted(p.name for p in OUT.glob("*.html")))

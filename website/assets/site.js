@@ -149,3 +149,88 @@
   $$('dialog .x').forEach(x => x.addEventListener('click', () => x.closest('dialog').close()));
   $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 }
+
+/* gallery filter + faq search */
+{
+  document.querySelectorAll('.filt').forEach(g => g.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('.g-item').forEach(it => it.classList.toggle('hide', b.dataset.f !== 'all' && (b.dataset.f === 'v') !== it.classList.contains('v')));
+  }));
+}
+
+/* East Goshen: 3D amphitheater prototype (vanilla canvas, painter's algorithm) */
+{
+  const box = document.getElementById('amp');
+  if (box) {
+    const cv = box.querySelector('canvas'), c = cv.getContext('2d');
+    const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const F = [];  // faces: {p:[[x,y,z]...], g:gray}
+    const quad = (a, b, cc, d, g) => F.push({p: [a, b, cc, d], g});
+    // tiered seating: 7 rows on a 150° arc, each row a step up and back
+    for (let r = 0; r < 7; r++) {
+      const R0 = 10 + r * 2.2, R1 = R0 + 2.2, h0 = r * 0.9, h1 = h0 + 0.9, n = 22;
+      for (let i = 0; i < n; i++) {
+        const a0 = Math.PI * (0.08 + 0.84 * i / n), a1 = Math.PI * (0.08 + 0.84 * (i + 1) / n);
+        const P = (R, a, y) => [Math.cos(a) * R, y, Math.sin(a) * R];
+        quad(P(R0, a0, h1), P(R0, a1, h1), P(R1, a1, h1), P(R1, a0, h1), 0.82 - r * 0.03);   // tread
+        quad(P(R0, a0, h0), P(R0, a1, h0), P(R0, a1, h1), P(R0, a0, h1), 0.45);              // riser
+      }
+    }
+    // stage platform + back wall
+    const bx = (x0, x1, y0, y1, z0, z1, g) => {
+      quad([x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1], g);
+      quad([x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0], g - .25);
+      quad([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], g - .2);
+      quad([x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0], g - .3);
+      quad([x1, y0, z0], [x1, y0, z1], [x1, y1, z1], [x1, y1, z0], g - .3);
+    };
+    bx(-8, 8, 0, 1.2, -6, 2, .95);
+    bx(-9, 9, 0, 7, -7.2, -6, .6);
+    // trees around the bowl (cones as 6 triangles)
+    for (let k = 0; k < 14; k++) {
+      const a = Math.PI * (k / 13) * 1.1 - .05, R = 28 + (k % 3) * 2.5, x = Math.cos(a) * R, z = Math.sin(a) * R - 2, h = 9 + (k % 4) * 2;
+      for (let j = 0; j < 6; j++) {
+        const b0 = j / 6 * 6.283, b1 = (j + 1) / 6 * 6.283;
+        F.push({p: [[x + Math.cos(b0) * 2.6, 4, z + Math.sin(b0) * 2.6], [x + Math.cos(b1) * 2.6, 4, z + Math.sin(b1) * 2.6], [x, 4 + h, z]], g: .22 + (j % 3) * .06});
+      }
+      quad([x - .4, 0, z], [x + .4, 0, z], [x + .4, 4, z], [x - .4, 4, z], .15);
+    }
+    const ground = [[-60, 0, -40], [60, 0, -40], [60, 0, 60], [-60, 0, 60]];
+    const VIEWS = {orbit: {yaw: .5, pitch: .42, dist: 62, ty: 3}, seat: {yaw: Math.PI, pitch: .32, dist: 24, ty: 4}, top: {yaw: Math.PI, pitch: 1.35, dist: 75, ty: 0}};
+    let v = {...VIEWS.orbit}, goal = {...VIEWS.orbit}, auto = !RM, W, H, dpr;
+    const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; };
+    addEventListener('resize', size); size();
+    function proj(p) {
+      const cy = Math.cos(v.yaw), sy = Math.sin(v.yaw), cp = Math.cos(v.pitch), sp = Math.sin(v.pitch);
+      let x = p[0], y = p[1] - v.ty, z = p[2] - 14;
+      [x, z] = [x * cy - z * sy, x * sy + z * cy];
+      [y, z] = [y * cp - z * sp, y * sp + z * cp];
+      z += v.dist; const f = Math.min(W, H) * 1.3 / Math.max(z, .5);
+      return [W / 2 + x * f, H * .55 - y * f, z];
+    }
+    function draw() {
+      for (const k in goal) v[k] += (goal[k] - v[k]) * (RM ? 1 : .08);
+      if (auto) goal.yaw += .0025;
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const sky = c.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#2a2a2a'); sky.addColorStop(1, '#0d0d0d');
+      c.fillStyle = sky; c.fillRect(0, 0, W, H);
+      const poly = (pts, fill, stroke) => { c.beginPath(); pts.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); c.fillStyle = fill; c.fill(); if (stroke) { c.strokeStyle = stroke; c.lineWidth = .6; c.stroke(); } };
+      poly(ground.map(proj), '#3b3b3b');
+      F.map(f => { const q = f.p.map(proj); return {q, z: q.reduce((s, a) => s + a[2], 0) / q.length, g: f.g}; })
+        .filter(f => f.q.every(a => a[2] > .5)).sort((a, b) => b.z - a.z)
+        .forEach(f => { const g = Math.round(f.g * 255); poly(f.q, `rgb(${g},${g},${g})`, 'rgba(0,0,0,.35)'); });
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+    let drag = null;
+    box.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; auto = false; box.setPointerCapture(e.pointerId); });
+    box.addEventListener('pointermove', e => { if (!drag) return; goal.yaw += (e.clientX - drag[0]) * .008; goal.pitch = Math.max(.05, Math.min(1.4, goal.pitch + (e.clientY - drag[1]) * .005)); drag = [e.clientX, e.clientY]; });
+    box.addEventListener('pointerup', () => drag = null);
+    box.addEventListener('wheel', e => { e.preventDefault(); goal.dist = Math.max(18, Math.min(110, goal.dist + e.deltaY * .05)); }, {passive: false});
+    document.querySelectorAll('.amp-views [data-view]').forEach(b => b.addEventListener('click', () => {
+      goal = {...VIEWS[b.dataset.view]}; auto = b.dataset.view === 'orbit' && !RM;
+      document.querySelectorAll('.amp-views [data-view]').forEach(x => { const on = x === b; x.setAttribute('aria-pressed', on); x.classList.toggle('ghost', !on); });
+    }));
+  }
+}
