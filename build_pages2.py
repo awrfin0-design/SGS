@@ -37,7 +37,7 @@ def schedule():
                        for t, ic in [("4:00", "sun"), ("5:00", "food"), ("6:00", "users"), ("7:00", "mask"), ("8:30", "mask"), ("10:00", "clock")])
         return f'''<div role="tabpanel" id="p-d{i}" aria-labelledby="t-d{i}"{"" if i == 0 else " hidden"}><div class="split top">
   <ol class="timeline">{rows}</ol>
-  <aside class="prog"><div class="framed wide">{art("map", "day", 400 + i)}</div><div class="bd">{h2("Program & Map")}{gk(2)}<div class="btns">{btn("Download PDF", "#", "", "dl", ext=True)}{btn("Save to phone", "#", "timber", "phone", ext=True)}</div></div></aside>
+  <aside class="prog"><div class="dg-map">{site_map()}</div><div class="bd">{h2("Day Guide")}{gk(2)}<div class="btns">{btn("Download PDF", "#", "", "dl", ext=True)}{btn("Save to phone", "#", "timber", "phone", ext=True)}</div></div></aside>
 </div></div>'''
     body = f'''
 {page_title("Schedule / Calendar", "Plan", "stage", "dusk", 390)}
@@ -49,6 +49,7 @@ def schedule():
   <div class="tabs" role="tablist" aria-label="Days">{tabs}</div>
   {"".join(day(i) for i in range(3))}
 </div></section>
+{day_guides()}
 {cta_band("stage", "dusk", 391, TICKETS() + btn("Getting There", "getting-there.html", "timber", "pin"))}
 '''
     page("schedule.html", "Schedule / Calendar", body, "SGS schedule: season calendar strip, day tabs with a timed flow of events and a downloadable program-and-map PDF per day.")
@@ -73,10 +74,10 @@ def getting_there():
   <div class="grid g4">{"".join(f'<div class="feat fade"><span class="ic">{ico(i)}</span>{gk(3)}</div>' for i in ["access", "car", "seat", "users"])}</div>
   <div class="btns" style="margin-top:30px">{btn("Accessibility questions", "contact.html", "", "mail")}</div>
 </div></section>
-<section class="band birch" id="site-map"><div class="wrap">
-  <div class="head">{h2("Site map")}{pdf_btn("Map PDF")}</div>
-  <div class="framed" style="aspect-ratio:16/7">{art("map", "day", 412)}</div>
+<section class="band birch" id="site-map"><div class="wrap split top">
+  <div class="sm-big">{site_map(True)}</div><div>{h2("Site map")}{legend()}</div>
 </div></section>
+{day_guides()}
 '''
     page("getting-there.html", "Getting There & Location", body, "SGS getting there: map hero with Google Maps link, address, parking accordion, accessibility features and a downloadable site map.")
 
@@ -119,10 +120,7 @@ def dining():
   <div>{h2("Beverages & ID checks")}{gk(4)}</div>
   <div class="grid g2">{"".join(f'<div class="feat fade"><span class="ic">{ico(i)}</span>{gk(3)}</div>' for i in ["glass", "id", "clock", "shield"])}</div>
 </div></section>
-<section class="band birch2"><div class="wrap">
-  <div class="head">{h2("Day PDFs")}</div>
-  <div class="grid g3">{"".join(f'<a class="dl-card fade" href="#" target="_blank" rel="noopener">{ico("doc")}<b>{d}</b>{gk(1, "sm")}<span class="go">{ico("dl")}</span></a>' for d in DAYS)}</div>
-</div></section>
+{day_guides("Day Guides", False)}
 {cta_band("dining", "dusk", 439, TICKETS() + btn("Schedule", "schedule.html", "timber", "cal"))}
 '''
     page("dining.html", "Dining", body, "SGS dining: open-to-all notice, food vendor cards with menus, alcohol and ID check information and links to the daily PDFs.")
@@ -150,7 +148,7 @@ def performances():
         return f'''<article class="play band {'birch' if n % 2 == 0 else 'birch2'}" id="play-{n+1}"><div class="wrap">
   <div class="split{' rev' if n % 2 else ''}"><div class="framed wide fade">{art("poster", "dusk", 450 + n)}</div>
   <div><div class="btns"><span class="pill">{ico(ic)}<span>{aud}</span></span><span class="pill">{ico("cal")}</span></div><div class="bar-title"></div>{gk(4)}
-  <div class="btns">{TICKETS()}{btn("Schedule", "schedule.html", "timber", "cal")}</div></div></div>
+  <div class="btns">{TICKETS()}{btn("Cast & crew", "performance-detail.html", "timber", "users")}{btn("Day Guides", "schedule.html#day-guides", "timber", "map")}</div></div></div>
   <div class="acc" style="margin-top:40px">{acc}</div>
 </div></article>'''
     plays = "".join(play(n, a, i) for n, (a, i) in enumerate([("Adult", "mask"), ("Family", "family"), ("Adult", "mask")]))
@@ -257,3 +255,67 @@ def modules():
     page("modules.html", "Modules", body, "SGS module library: full-width, split and text-only heroes, feature grid, testimonial slider, logo bar, accordion, stats and video block.")
 
 MORE = (schedule, getting_there, tickets, dining, faqs, performances, gallery, about, press, cookies, modules)
+
+# ------------------------------------------------------------ Day Guides (map + schedule per date, printable)
+PINS = [(1, "Main stage", 300, 150), (2, "Storytelling grove", 150, 95), (3, "Dining & bar · ID check", 455, 120),
+        (4, "Restrooms", 230, 215), (5, "First aid", 395, 225), (6, "Entrance & box office", 300, 305),
+        (7, "Parking", 120, 300), (8, "Accessible drop-off", 470, 300)]
+
+def site_map(big=False, cls="smap"):
+    pins = "".join(f'<g class="pin"><circle cx="{x}" cy="{y}" r="{13 if big else 11}"/><text x="{x}" y="{y + 4}">{n}</text></g>' for n, _, x, y in PINS)
+    trees = "".join(f'<circle class="tr" cx="{x}" cy="{y}" r="{r}"/>' for x, y, r in [(40, 40, 22), (75, 70, 16), (560, 50, 24), (530, 210, 18), (40, 200, 20), (580, 300, 16), (200, 30, 14), (420, 40, 15)])
+    return f'''<svg class="{cls}" viewBox="0 0 600 340" role="img" aria-label="Site map with numbered locations">
+<rect class="gr" width="600" height="340"/>{trees}
+<path class="rd" d="M0 300 H600"/><path class="pth" d="M300 305 C300 260 300 220 300 190 M300 190 C250 160 200 120 150 95 M300 190 C360 160 420 140 455 120 M300 240 C270 230 240 220 230 215 M300 240 C340 235 370 230 395 225 M300 305 L470 300"/>
+<path class="amp" d="M210 170 A90 60 0 0 1 390 170 L360 170 A60 38 0 0 0 240 170 Z"/><rect class="stg" x="262" y="160" width="76" height="22" rx="4"/>
+<rect class="lot" x="60" y="270" width="120" height="58" rx="6"/>{pins}
+<g class="nrth"><path d="M570 14 l8 22 l-8 -6 l-8 6 z"/><text x="570" y="50">N</text></g></svg>'''
+
+def legend():
+    return '<ol class="legend-list">' + "".join(f"<li><b>{n}</b>{escape(t)}</li>" for n, t, _, _ in PINS) + "</ol>"
+
+def guide_sheet(day="Fri"):
+    times = [("4:00", "Gates open"), ("5:00", "Dining opens"), ("6:00", "Storytelling"), ("7:00", "Performance"), ("8:30", "Intermission"), ("10:00", "Gates close")]
+    tl = "".join(f'<li><time>{t}</time><span>{escape(s)}</span>{gk(1, "sm")}</li>' for t, s in times)
+    return f'''<article class="sheet" aria-label="Day Guide preview">
+  <header class="sheet-h"><span class="mk"></span><div><b>Day Guide</b><span>{day} · date TBD</span></div><span class="pg-tag">Printable · A4 / Letter</span></header>
+  <div class="sheet-map">{site_map(True)}</div>
+  <div class="sheet-b"><div><h3>Map key</h3>{legend()}</div><div><h3>Schedule of events</h3><ol class="sheet-tl">{tl}</ol></div></div>
+  <footer class="sheet-f"><span class="qr" aria-hidden="true"></span><div>{gk(2, "sm")}</div></footer>
+</article>'''
+
+def day_guides(title="Day Guides", intro=True):
+    cards = "".join(f'''<article class="dg fade"><div class="dg-map">{site_map()}</div><div class="dg-bd"><span class="pill">{ico("cal")}<span>{d}</span></span>{gk(1, "sm")}
+  <div class="btns">{btn("Download PDF", "#", "sm", "dl", ext=True)}{btn("Save to phone", "#", "sm timber", "phone", ext=True)}<button class="btn sm timber" type="button" onclick="window.print()">{ico("doc")}<span>Print</span></button></div></div></article>''' for d in DAYS)
+    return f'''<section class="band birch2" id="day-guides"><div class="wrap">
+  <div class="head">{h2(title)}<span class="pill">{ico("map")}<span>Map + schedule, one per date</span></span></div>
+  {gk(2) if intro else ""}
+  <div class="grid g3">{cards}</div>
+  <details class="sheet-wrap"><summary class="btn timber">{ico("doc")}<span>Preview a Day Guide</span></summary>{guide_sheet()}</details>
+</div></section>'''
+
+def performance_detail():
+    groups = [("Directors", 2), ("Designers", 4), ("Cast", 12), ("Storytellers", 4), ("Crew", 8)]
+    tabs = "".join(f'<button role="tab" id="t-g{i}" data-hash="{g.lower()}" aria-controls="p-g{i}" aria-selected="{str(i == 0).lower()}" tabindex="{0 if i == 0 else -1}">{g}</button>' for i, (g, _) in enumerate(groups))
+    pans = "".join(f'<div role="tabpanel" id="p-g{i}" aria-labelledby="t-g{i}"{"" if i == 0 else " hidden"}><div class="grid g4">' + "".join(
+        f'<button class="person fade" type="button" aria-haspopup="dialog" aria-label="Open bio">{art("portrait", "dusk", 700 + i * 20 + k)}{gk(2)}<span class="more">{ico("plus")}Bio</span></button>' for k in range(n)) + "</div></div>" for i, (g, n) in enumerate(groups))
+    body = f'''
+<section class="split-hero forest"><div class="copy">{crumbs("Explore", "Performances", "Play")}<h1>Play title</h1>
+  <div class="btns"><span class="pill">{ico("mask")}<span>Adult</span></span><span class="pill">{ico("clock")}<span>Runtime</span></span><span class="pill">{ico("cal")}<span>Dates</span></span></div>{gk(3)}
+  <div class="btns">{TICKETS()}{btn("Day Guides", "schedule.html#day-guides", "ghost", "map")}</div></div>{art("poster", "dusk", 690)}</section>
+<section class="band birch"><div class="wrap split top">
+  <div>{h2("Synopsis")}{gk(6)}</div>
+  <aside class="feat"><span class="ic">{ico("shield")}</span><h3 style="margin:0">Audience advisory</h3>{gk(3)}</aside>
+</div></section>
+<section class="band birch2" id="team"><div class="wrap">
+  <div class="head">{h2("Cast & creative team")}</div>
+  <div class="tabs" role="tablist" aria-label="Team">{tabs}</div>{pans}
+</div></section>
+<section class="band birch"><div class="wrap">{h2("Dates & times")}<div class="grid g3">{"".join(f'<div class="feat fade"><span class="ic">{ico("cal")}</span><b>{d}</b>{gk(1, "sm")}{TICKETS("sm")}</div>' for d in DAYS)}</div></div></section>
+{cta_band("stage", "dusk", 691, btn("All performances", "performances.html", "", "al"))}
+<dialog class="bio" id="bio" aria-label="Bio"><button class="x" type="button" aria-label="Close">{ico("x")}</button>
+  <div class="bio-in"><div class="art"></div><div class="tx">{gk(1, "lg")}{gk(1, "sm")}{gk(6)}</div></div></dialog>
+'''
+    page("performance-detail.html", "Play", body, "SGS performance detail sub-page: play hero with audience tag, synopsis, advisory, tabbed cast and creative team bios, dates and tickets.")
+
+MORE = MORE + (performance_detail,)

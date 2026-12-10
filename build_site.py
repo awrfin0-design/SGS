@@ -47,7 +47,7 @@ def ico(name, cls="ico"):
 
 LEAF = '<svg class="leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 4.6 4.8-1.4-1.6 4.8L22 12l-4.6 2 1.6 4.8-4.8-1.4L12 22l-2.2-4.6-4.8 1.4 1.6-4.8L2 12l4.6-2L5 5.2l4.8 1.4z" fill="currentColor"/></svg>'
 SOON = {2: "Coming February", 3: "Coming after launch"}
-LOCKED = {"schedule.html", "getting-there.html", "dining.html", "faqs.html", "performances.html", "gallery.html", "press.html"}
+LOCKED = {"schedule.html", "getting-there.html", "dining.html", "faqs.html", "performances.html", "performance-detail.html", "gallery.html", "press.html"}
 
 # --------------------------------------------------------------- nav
 NAV = [
@@ -196,7 +196,7 @@ def page(fname, title, body, desc, footer_gap=True):
 '''
     import re as _re
     head, sep, rest = html.partition('<main id="main">')
-    rest = _re.sub(r'<a class="([^"]*)" href="(%s)"' % "|".join(_re.escape(x) for x in LOCKED),
+    if fname not in LOCKED: rest = _re.sub(r'<a class="([^"]*)" href="(%s)"' % "|".join(_re.escape(x) for x in LOCKED),
                    lambda m: f'<a class="{m.group(1)} locked" href="#" aria-disabled="true" title="Coming soon"', rest)
     (OUT / fname).write_text(head + sep + rest)
 
