@@ -39,6 +39,7 @@ def scrolly_home(home_html):
     engine = engine.replace('P({x:260,y:450,w:200,h:300,arch:1,a:1,g:.9}),P({x:500,y:450,w:200,h:300,arch:1,a:1,g:.9}),P({x:740,y:450,w:200,h:300,arch:1,a:1,g:.42}),P({x:980,y:450,w:200,h:300,arch:1,a:1,g:.42})',
                             'P({x:260,y:450,w:200,h:300,arch:1,a:1,g:.42}),P({x:500,y:450,w:200,h:300,arch:1,a:1,g:.42}),P({x:740,y:450,w:200,h:300,arch:1,a:1,g:.9}),P({x:980,y:450,w:200,h:300,arch:1,a:1,g:.9})')
     ov = STORY[STORY.index('<div class="ov" id="ov">'):STORY.index("</div>\n  </div>\n</section>")] + "</div>"
+    ov = re.sub(r'<div class="b c" data-b="0".*?</div></div>\n', '', ov, flags=re.S)
     ov = ov.replace('class="btn fill"', 'class="btn"').replace('href="#after"', 'href="tickets.html"')
     ov = ov.replace('<a class="btn" href="tickets.html">Explore</a>', '<a class="btn ghost" href="#explore-links">Explore</a>')
     ov = ov.replace('<a class="btn" href="tickets.html">Vision &amp; Mission</a>', '<a class="btn ghost" href="vision-mission.html">Vision &amp; Mission</a>')

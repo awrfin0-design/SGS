@@ -227,7 +227,6 @@ def home():
     <div class="reveal-logo" role="img" aria-label="SGS"></div>
     {art("curtainL", "night", 3, "curtain l")}{art("curtainR", "night", 4, "curtain r")}
     <div class="reveal-cta">{TICKETS()}<a class="btn ghost" href="#explore"><span>Explore</span></a></div>
-    <span class="cue" aria-hidden="true"></span>
   </div>
 </section>
 
