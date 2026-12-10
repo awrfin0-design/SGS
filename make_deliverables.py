@@ -96,6 +96,7 @@ function go(i){scrollTo({top:story.offsetTop-(innerHeight-cv.clientHeight)+(i+.2
 function ctxWrap(){return new Proxy(cx,{get(t,k){if(k==="setTransform")return(a,b,c2,d,e,f)=>t.setTransform(a*dpr,b*dpr,c2*dpr,d*dpr,e*dpr,f*dpr);const v=t[k];return typeof v==="function"?v.bind(t):v},set(t,k,v){t[k]=v;return true}})}
 const CW=ctxWrap();let last=-1;
 function frame(time){
+  if(cv.clientWidth!==W||cv.clientHeight!==H)size();
   const target=prog();cur=RM?target:lerp(cur,target,.12);if(Math.abs(cur-target)<1e-4)cur=target;
   const cr=cv.getBoundingClientRect(),sr=slotEl.getBoundingClientRect(),s0=Math.min(W/DW,H/DH),ox0=(W-DW*s0)/2,oy0=(H-DH*s0)/2;
   const slot={x:(sr.left-cr.left+sr.width/2-ox0)/s0,y:(sr.top-cr.top+sr.height/2-oy0)/s0,r:sr.width*.36/s0,ink:.07};
