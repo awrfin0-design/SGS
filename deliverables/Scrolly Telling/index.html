@@ -599,37 +599,96 @@ svg .nrth path{fill:#0a0a0a}svg .nrth text{font:700 11px Inter,sans-serif;text-a
 .p2 small{color:var(--g4);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
 .p2 a{padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--k)}.p2 a:hover{background:var(--g1)}
 
-
-#story{position:relative;background:#141414}
+#story{position:relative;background:#111}
 #story .stage{position:sticky;top:var(--hdr);height:calc(100vh - var(--hdr));overflow:hidden}
 #story canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#story .ov{position:absolute;left:0;top:0;width:1240px;height:860px;transform-origin:0 0;pointer-events:none;color:var(--k)}
-#story .ov.dark{color:var(--w)}
-#story .ov.dark .btn{--bg:var(--w);--fg:var(--k);--hv:var(--k);--hf:var(--w)}
-#story .ov.dark .btn.ghost{--bg:transparent;--fg:var(--w);border-color:var(--w)}
+#story .ov{position:absolute;left:0;top:0;width:1240px;height:860px;transform-origin:0 0;pointer-events:none;color:#0a0a0a}
+#story .ov.dark{color:#fff}
+#story .ov.dark .btn{--bg:#fff;--fg:#0a0a0a;--hv:#0a0a0a;--hf:#fff}
+#story .ov.dark .btn.ghost{--bg:transparent;--fg:#fff;border-color:#fff}
 #story .b{position:absolute;opacity:0;will-change:opacity,transform}
 #story .b.on{pointer-events:auto}
 #story .c{transform:translate(-50%,-50%)}
-#story .h{font-weight:800;font-size:38px;letter-spacing:-.01em;line-height:1.1}
-#story .lbl{font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:inherit}
-#story a.lbl:hover{text-decoration:underline}
-#story .dimt{opacity:.4;cursor:not-allowed}
-#story .lock{display:inline-block;width:10px;height:8px;border:1.5px solid currentColor;border-radius:2px;margin-left:6px;position:relative;top:-1px}
+#story .kick{font-size:44px;font-weight:300;letter-spacing:.04em;white-space:nowrap;margin:0;color:#fff}
+#story .h{font-weight:800;font-size:44px;letter-spacing:-.015em;line-height:1.08;margin:0}
+#story .sub{font-size:19px;line-height:1.5;margin:14px auto 0;opacity:.85}
+#story .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#story .pill{display:inline-flex;align-items:center;border:1.5px solid currentColor;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600}
+#story .lock{display:inline-block;width:10px;height:8px;border:1.5px solid currentColor;border-radius:2px;margin-left:7px;position:relative;top:-1px}
 #story .lock::before{content:"";position:absolute;left:1px;top:-6px;width:5px;height:6px;border:1.5px solid currentColor;border-bottom:0;border-radius:4px 4px 0 0}
-#story .bar{height:12px;border-radius:6px;background:currentColor;opacity:.22;margin:10px 0}
-#story .bar.t{height:26px;opacity:.85;border-radius:8px}
-#story .row{display:flex;gap:14px;align-items:center}
-#story .arrows .btn{width:52px;padding:0;justify-content:center}
-#story .inp{height:52px;border-radius:999px;border:1.5px solid currentColor;background:transparent;padding:0 20px;width:280px;color:inherit}
-#story .cue{display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff}
-#story .cue i{width:1.5px;height:54px;background:linear-gradient(#fff,transparent);animation:cue 1.8s var(--ease) infinite;transform-origin:top}
-@keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{opacity:0}}
+/* dates */
+#story .dd{position:absolute;top:16px;width:118px;height:118px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#111;line-height:1.1}
+#story .dd b{font-size:13px;letter-spacing:.12em;text-transform:uppercase}#story .dd span{font-size:30px;font-weight:800}#story .dd small{font-size:11px;opacity:.7}
+/* plays carousel */
+#story .chips{display:flex;gap:8px;justify-content:center;margin-top:14px}
+#story .chip{border:1.5px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:7px 16px;font:600 14px/1 inherit;font-family:inherit;cursor:pointer;transition:background .25s,color .25s}
+#story .chip.on{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+#story .ov.dark .chip.on{background:#fff;color:#0a0a0a;border-color:#fff}
+#story .pcar{position:absolute;inset:0;perspective:1400px;transform-style:preserve-3d}
+#story .pc{position:absolute;left:50%;top:50%;width:250px;height:370px;transition:transform .7s var(--ease),opacity .5s;cursor:pointer;outline:none;transform-style:preserve-3d}
+#story .pc:focus-visible .pc-in{outline:3px solid #0a0a0a;outline-offset:4px}
+#story .pc-in{position:absolute;inset:0;transition:transform .7s var(--ease);transform-style:preserve-3d}
+#story .pc.flip .pc-in{transform:rotateY(180deg)}
+#story .pc-f,#story .pc-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;color:#0a0a0a;border:1.5px solid #0a0a0a;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;text-align:left;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+#story .pc-b{transform:rotateY(180deg);background:#0a0a0a;color:#fff;gap:10px}
+#story .pc-img{flex:1;border-radius:10px;background:#d6d6d6;margin-bottom:6px}
+#story .pc-tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:5px 10px;border:1.5px solid currentColor}
+#story .pc-tag.adult{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+#story .pc-b .pc-tag.adult{background:#fff;color:#0a0a0a;border-color:#fff}
+#story .pc-d{font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+#story .pc-t{font-size:26px;font-weight:800;line-height:1}
+#story .pc small{font-size:12.5px;opacity:.7}
+#story .pc-hint{font-size:11px;opacity:0;transition:opacity .3s;margin-top:2px}#story .pc.act .pc-hint{opacity:.55}
+#story .pc-b ul{list-style:none;margin:6px 0;padding:0;display:grid;gap:8px;font-size:13px}
+#story .pc-b li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:7px}
+#story .pc-b .btn{--bg:#fff;--fg:#0a0a0a;align-self:flex-start;margin-top:auto}
+#story .pc-b .lk{font-size:12px;opacity:.5}
+#story .arrows .btn{width:52px;padding:0;justify-content:center;font-size:24px}
+#story .pdots{display:flex;gap:8px;padding:0 10px}#story .pdots i{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;transition:background .3s,transform .3s}#story .pdots i.on{background:currentColor;transform:scale(1.3)}
+/* newsletter */
+#story .nl{display:flex;gap:10px;justify-content:center;margin-top:20px}
+#story .inp{height:52px;border-radius:999px;border:1.5px solid #0a0a0a;background:#fff;color:#0a0a0a;padding:0 20px;width:260px;font:inherit}
+#story .nl .btn{--bg:#0a0a0a;--fg:#fff}
+#story .ok{margin-top:20px;font-weight:700;color:#0a0a0a}
+#story [data-b=newsletter]{color:#0a0a0a}
+/* explore tiles sit exactly on the canvas arches */
+#story .xt{position:absolute;width:190px;height:230px;border-radius:95px 95px 14px 14px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;color:#0a0a0a;text-decoration:none;transition:transform .35s var(--ease),box-shadow .35s}
+#story a.xt:hover,#story a.xt:focus-visible{transform:translateY(-8px);box-shadow:0 0 0 2px #fff,0 16px 30px rgba(0,0,0,.35);outline:none}
+#story .xt .tn{font-weight:800;font-size:17px;line-height:1.15}
+#story .xt.off{cursor:not-allowed}#story .xt.off .tn,#story .xt.off small{opacity:.65}
+#story .xt small{font-size:12px;margin-top:3px}
+/* scrub dots */
 .scrub{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:40;transition:opacity .3s}
 .scrub button{width:12px;height:12px;border-radius:50%;border:1.5px solid #888;background:transparent;cursor:pointer;padding:0;transition:transform .25s var(--ease),background .25s}
 .scrub button.cur{background:#888;transform:scale(1.4)}
-body.away .scrub{opacity:0;pointer-events:none}
-@media (prefers-reduced-motion:reduce){#story .cue i{animation:none}}
+body.away .scrub,body.nostory .scrub,body.nostory .bed{opacity:0;pointer-events:none;visibility:hidden}
+/* beat editor (review tool) */
+.bed{position:fixed;left:16px;top:calc(var(--hdr) + 14px);z-index:95;font:14px/1.35 system-ui,sans-serif;color:#0a0a0a}
+.bed-t{background:#0a0a0a;color:#fff;border:0;border-radius:999px;padding:11px 18px 11px 38px;font:700 14px system-ui,sans-serif;cursor:pointer;position:relative;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.bed-t::before{content:"";position:absolute;left:16px;top:50%;width:14px;height:10px;margin-top:-5px;background:linear-gradient(#fff 0 2px,transparent 2px 4px,#fff 4px 6px,transparent 6px 8px,#fff 8px 10px)}
+.bed-p{position:absolute;left:0;top:52px;width:min(420px,calc(100vw - 32px));max-height:calc(100vh - var(--hdr) - 90px);overflow:auto;background:#fff;border:1.5px solid #0a0a0a;border-radius:16px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.25);animation:bedin .3s var(--ease)}
+@keyframes bedin{from{opacity:0;transform:translateY(10px)}}
+.bed-h b{display:block;font-size:16px}.bed-h small{color:#666}
+.bed-pre{display:flex;gap:6px;margin:12px 0}
+.bed button{font:inherit;cursor:pointer}
+.bed-pre button,.bed-a button{flex:1;border:1.5px solid #0a0a0a;background:#fff;border-radius:999px;padding:7px 10px;font-weight:600}
+.bed-pre button:hover,.bed-a button:hover{background:#eee}
+.bed-l{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.bed-l li{display:grid;grid-template-columns:auto 46px 1fr auto auto auto;align-items:center;gap:6px;border:1.5px solid #ddd;border-radius:10px;padding:6px 8px;background:#fff;transition:border-color .2s,opacity .2s,transform .2s}
+.bed-l li.now{border-color:#0a0a0a}
+.bed-l li.off{opacity:.5;background:#f4f4f4}
+.bed-l li.drag{opacity:.3;transform:scale(.98)}
+.bed-l .gr{cursor:grab;color:#999;letter-spacing:-3px;user-select:none}
+.bed-l input{width:46px;height:30px;border:1.5px solid #ccc;border-radius:8px;text-align:center;font:600 14px system-ui}
+.bed-l .nm{min-width:0}.bed-l .nm b{display:block;font-size:13.5px}.bed-l .nm em{font-style:normal;font-size:10px;background:#0a0a0a;color:#fff;border-radius:6px;padding:1px 5px;vertical-align:2px}
+.bed-l .nm small{display:block;color:#777;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bed-l .ud{width:26px;height:28px;border:1.5px solid #ccc;background:#fff;border-radius:7px;padding:0}
+.bed-l .eye{border:1.5px solid #0a0a0a;background:#0a0a0a;color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.bed-l li.off .eye{background:#fff;color:#0a0a0a}
+.bed-a{display:flex;gap:6px;margin-top:12px}.bed-a .pri{background:#0a0a0a;color:#fff}.bed-a .pri:hover{background:#333}
 .hdr .logo.docked{background:radial-gradient(circle,currentColor 0 11%,transparent 12% 42%,currentColor 43% 60%,transparent 61%);transition:background .3s}
+@media (max-width:700px){.bed-l li{grid-template-columns:auto 40px 1fr auto}.bed-l .ud{display:none}}
+@media (prefers-reduced-motion:reduce){#story .pc,#story .pc-in{transition:none}}
 </style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -637,30 +696,114 @@ body.away .scrub{opacity:0;pointer-events:none}
   <a class="logo" href="index.html" aria-label="SGS home"></a>
   <nav class="nav" id="primary-nav" aria-label="Primary"><ul class="menu"><li class="mi home"><a class="mt" href="index.html" aria-current="page">Home</a></li><li class="mi"><button class="mt dim" aria-expanded="false" aria-controls="m-plan">Plan<svg class="ico ch" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
 <div class="mega wood-d" id="m-plan"><div class="wrap mega-in"><ul><li><span class="ml dim" aria-disabled="true" title="Coming February">Schedule / Calendar<span class="lk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span></li><li><span class="ml dim" aria-disabled="true" title="Coming February">Getting There &amp; Location<span class="lk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span></li><li><span class="ml dim" aria-disabled="true" title="Coming February">Seating / Tickets<span class="lk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span></li><li><span class="ml dim" aria-disabled="true" title="Coming February">Dining<span class="lk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span></li><li><span class="ml dim" aria-disabled="true" title="Coming February">FAQs<span class="lk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span></li></ul><div class="art" data-art="dining" data-pal="golden" data-seed="4"></div></div></div></li><li class="mi"><button class="mt" aria-expanded="false" aria-controls="m-explore">Explore<svg class="ico ch" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
-<div class="mega wood-d" id="m-explore"><div class="wrap mega-in"><ul><li><span class="ml dim" aria-disabled="true" title="Coming February">Performances<span class="lk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span></li><li><a class="ml" href="get-involved.html">Get Involved<svg class="ico ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="ml" href="partners.html">Partners &amp; Supporters<svg class="ico ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><span class="ml dim" aria-disabled="true" title="Coming after launch">Gallery<span class="lk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span></li></ul><div class="art" data-art="stage" data-pal="dusk" data-seed="5"></div></div></div></li><li class="mi"><button class="mt" aria-expanded="false" aria-controls="m-east-goshen">East Goshen<svg class="ico ch" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
-<div class="mega wood-d" id="m-east-goshen"><div class="wrap mega-in"><ul><li><a class="ml" href="about.html">About<svg class="ico ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="ml" href="vision-mission.html">Vision &amp; Mission<svg class="ico ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="ml" href="team.html">Our Team<svg class="ico ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="ml" href="contact.html">Contact Us<svg class="ico ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><span class="ml dim" aria-disabled="true" title="Coming after launch">Press<span class="lk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span></li><li><a class="ml" href="privacy.html">Privacy Policy<svg class="ico ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul><div class="art" data-art="trail" data-pal="day" data-seed="6"></div></div></div></li></ul></nav>
+<div class="mega wood-d" id="m-explore"><div class="wrap mega-in"><ul><li><span class="ml dim" aria-disabled="true" title="Coming February">Performances<span class="lk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span></li><li><a class="ml" href="get-involved.html">Get Involved<svg class="ico ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="ml" href="partners.html">Partners &amp; Supporters<svg class="ico ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="ml" href="vote.html">Vote<svg class="ico ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><span class="ml dim" aria-disabled="true" title="Coming after launch">Gallery<span class="lk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span></li></ul><div class="art" data-art="stage" data-pal="dusk" data-seed="5"></div></div></div></li><li class="mi"><button class="mt" aria-expanded="false" aria-controls="m-about">About<svg class="ico ch" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="mega wood-d" id="m-about"><div class="wrap mega-in"><ul><li><a class="ml" href="about.html">About<svg class="ico ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="ml" href="about.html#east-goshen">East Goshen<svg class="ico ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="ml" href="vision-mission.html">Vision &amp; Mission<svg class="ico ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="ml" href="team.html">Our Team<svg class="ico ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="ml" href="contact.html">Contact Us<svg class="ico ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><span class="ml dim" aria-disabled="true" title="Coming after launch">Press<span class="lk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span></li><li><a class="ml" href="privacy.html">Privacy Policy<svg class="ico ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul><div class="art" data-art="trail" data-pal="day" data-seed="6"></div></div></div></li></ul></nav>
   <a class="btn cta" href="tickets.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 1 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 0 0-4V6H3z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg><span>Buy Tickets</span></a>
   <button class="burger" aria-expanded="false" aria-controls="primary-nav"><i></i><i></i><i></i><span class="sr">Open menu</span></button>
 </div></header>
 <main id="main">
 <section id="story" aria-label="Homepage story">
   <div class="stage"><canvas id="cv" aria-hidden="true"></canvas>
-    <div class="ov" id="ov" >
-            <div class="b c" data-b="3" id="explore-links-cta" style="left:620px;top:600px"><div class="row"><a class="btn" href="tickets.html">Buy Tickets</a><a class="btn ghost" href="#explore-links">Explore</a></div></div>
-      <div class="b" data-b="4" style="left:680px;top:300px;width:440px"><div class="bar t" style="width:96%"></div><div class="bar t" style="width:88%"></div><div class="bar t" style="width:60%"></div><div style="height:22px"></div><div class="bar" style="width:90%"></div><div class="bar" style="width:72%"></div><div style="height:16px"></div><a class="btn ghost" href="vision-mission.html">Vision &amp; Mission</a></div>
-      <div class="b" data-b="5" style="left:100px;top:200px;width:1040px"><div class="row" style="justify-content:space-between"><div class="h">Announcements</div><div class="row arrows"><button class="btn ghost" aria-label="Previous">&larr;</button><button class="btn ghost" aria-label="Next">&rarr;</button></div></div></div>
-      <div class="b" data-b="6" style="left:290px;top:540px;width:660px"><div class="row" style="justify-content:space-between;text-align:center"><div style="width:180px"><div class="lbl">Dates</div><div class="bar" style="margin:10px auto;width:70%"></div></div><div style="width:180px"><div class="lbl">Times</div><div class="bar" style="margin:10px auto;width:60%"></div></div><div style="width:180px"><div class="lbl">Location</div><div class="bar" style="margin:10px auto;width:75%"></div></div></div></div>
-      <div class="b" data-b="7" style="left:350px;top:340px;width:330px"><div class="lbl">Season 2027</div><div class="h" style="margin:8px 0 14px">Tickets</div><a class="btn" href="tickets.html">Buy Tickets</a></div>
-      <div class="b c" data-b="8" style="left:620px;top:500px;text-align:center"><div class="h" style="margin-bottom:16px">Newsletter</div><form class="row" onsubmit="event.preventDefault();this.querySelector('button').textContent='✓';"><input class="inp" type="email" placeholder="Email" aria-label="Email"><button class="btn">Sign up</button></form></div>
-      <div class="b" data-b="9" style="left:160px;top:200px;width:920px"><div class="h">Explore</div></div>
-      <div class="b" data-b="9" id="explore-links" style="left:160px;top:650px;width:920px"><div class="row" style="justify-content:space-between;text-align:center"><span class="lbl dimt" style="width:200px" title="Coming February">Performances<span class="lock"></span></span><span class="lbl dimt" style="width:200px" title="Coming February">Dining<span class="lock"></span></span><a class="lbl" style="width:200px" href="get-involved.html">Get Involved</a><a class="lbl" style="width:200px" href="about.html">About Us</a></div></div>
-      <div class="b c" data-b="10" style="left:620px;top:640px"><a class="btn" href="tickets.html" style="height:72px;padding:0 54px;font-size:17px;--bg:transparent;--fg:#0a0a0a;border-color:transparent">Buy Tickets</a></div>
-    </div>
+    <div class="ov" id="ov">
+  <div class="b c" data-b="teaser" style="left:620px;top:640px"><p class="kick">Something is stirring . . .</p></div>
+
+  <div class="b c" data-b="coming" style="left:620px;top:600px;width:820px;text-align:center">
+    <h2 class="h">Performances Coming in July 2027</h2>
+    <p class="sub">Sign up for our newsletter to ensure you don’t miss any announcements regarding schedule &amp; purchasing tickets.</p>
+    <div class="row" style="justify-content:center;margin-top:22px"><a class="btn" href="#" data-go="newsletter">Join the newsletter</a></div>
+  </div>
+
+  <div class="b c" data-b="dates" style="left:620px;top:250px;width:1100px;text-align:center">
+    <h2 class="h">July 12–18, 2027</h2>
+    <p class="sub">Doors 5:00 / 5:30 pm · Opening Acts 7:30 pm · Headline Show 8–10:30 pm<br>East Goshen Park Amphitheatre · 1661 Paoli Pike, West Chester, PA 19380</p>
+  </div>
+  <div class="b" data-b="dates" style="left:0;top:445px;width:1240px">
+    <div class="dd" style="left:111px"><b>Mon</b><span>12</span><small>Adult</small></div><div class="dd" style="left:261px"><b>Tue</b><span>13</span><small>Family</small></div><div class="dd" style="left:411px"><b>Wed</b><span>14</span><small>Adult</small></div><div class="dd" style="left:561px"><b>Thu</b><span>15</span><small>Family</small></div><div class="dd" style="left:711px"><b>Fri</b><span>16</span><small>Adult</small></div><div class="dd" style="left:861px"><b>Sat</b><span>17</span><small>Family</small></div><div class="dd" style="left:1011px"><b>Sun</b><span>18</span><small>Adult</small></div>
+  </div>
+  <div class="b c" data-b="dates" style="left:620px;top:690px"><div class="row"><a class="btn ghost" href="schedule.html">Schedule</a><a class="btn ghost" href="getting-there.html">Getting There</a><span class="pill">Rain dates July 19–25</span></div></div>
+
+  <div class="b c" data-b="tickets" style="left:620px;top:500px;width:520px;text-align:center">
+    <h2 class="h">Tickets</h2><p class="sub">50 free tickets every night for East Goshen residents.</p>
+    <div class="row" style="justify-content:center;margin-top:18px"><a class="btn" href="tickets.html">Buy Tickets</a><a class="btn ghost" href="tickets.html#buy">Prices</a></div>
+  </div>
+
+  <div class="b c" data-b="video" style="left:620px;top:790px"><span class="pill">Video · added after launch</span></div>
+
+  <div class="b c" data-b="plays" style="left:620px;top:95px;width:1100px;text-align:center">
+    <h2 class="h">Seven nights, two plays</h2>
+    <div class="chips" role="group" aria-label="Filter nights"><button class="chip on" data-f="all">All 7</button><button class="chip" data-f="Adult">Adult · 4</button><button class="chip" data-f="Family">Family · 3</button></div>
+  </div>
+  <div class="b" data-b="plays" style="left:0;top:180px;width:1240px;height:560px">
+    <div class="pcar" id="pcar"><article class="pc" data-i="0" data-aud="Adult" tabindex="-1">
+  <div class="pc-in">
+    <div class="pc-f"><span class="pc-tag adult">Adult</span><div class="pc-img"></div><b class="pc-d">Mon · July 12</b><span class="pc-t">Play Two</span><small>Title TBA · pre-show Story A</small><span class="pc-hint">Tap to flip</span></div>
+    <div class="pc-b"><span class="pc-tag adult">Adult · mature content</span><b class="pc-d">Mon, July 12, 2027</b>
+      <ul><li><span>Doors &amp; Foodie Village</span><b>5:00 / 5:30</b></li><li><span>Opening act · Story A</span><b>7:30</b></li><li><span>Play Two</span><b>8:00–10:30</b></li></ul>
+      <a class="btn sm" href="tickets.html">Buy Tickets</a><span class="lk">Performance details<span class="lock" aria-hidden="true"></span></span></div>
+  </div></article><article class="pc" data-i="1" data-aud="Family" tabindex="-1">
+  <div class="pc-in">
+    <div class="pc-f"><span class="pc-tag family">Family</span><div class="pc-img"></div><b class="pc-d">Tue · July 13</b><span class="pc-t">Play One</span><small>Title TBA · pre-show Story B</small><span class="pc-hint">Tap to flip</span></div>
+    <div class="pc-b"><span class="pc-tag family">Family · general audience</span><b class="pc-d">Tue, July 13, 2027</b>
+      <ul><li><span>Doors &amp; Foodie Village</span><b>5:00 / 5:30</b></li><li><span>Opening act · Story B</span><b>7:30</b></li><li><span>Play One</span><b>8:00–10:30</b></li></ul>
+      <a class="btn sm" href="tickets.html">Buy Tickets</a><span class="lk">Performance details<span class="lock" aria-hidden="true"></span></span></div>
+  </div></article><article class="pc" data-i="2" data-aud="Adult" tabindex="-1">
+  <div class="pc-in">
+    <div class="pc-f"><span class="pc-tag adult">Adult</span><div class="pc-img"></div><b class="pc-d">Wed · July 14</b><span class="pc-t">Play Two</span><small>Title TBA · pre-show Story C</small><span class="pc-hint">Tap to flip</span></div>
+    <div class="pc-b"><span class="pc-tag adult">Adult · mature content</span><b class="pc-d">Wed, July 14, 2027</b>
+      <ul><li><span>Doors &amp; Foodie Village</span><b>5:00 / 5:30</b></li><li><span>Opening act · Story C</span><b>7:30</b></li><li><span>Play Two</span><b>8:00–10:30</b></li></ul>
+      <a class="btn sm" href="tickets.html">Buy Tickets</a><span class="lk">Performance details<span class="lock" aria-hidden="true"></span></span></div>
+  </div></article><article class="pc" data-i="3" data-aud="Family" tabindex="-1">
+  <div class="pc-in">
+    <div class="pc-f"><span class="pc-tag family">Family</span><div class="pc-img"></div><b class="pc-d">Thu · July 15</b><span class="pc-t">Play One</span><small>Title TBA · pre-show Story D</small><span class="pc-hint">Tap to flip</span></div>
+    <div class="pc-b"><span class="pc-tag family">Family · general audience</span><b class="pc-d">Thu, July 15, 2027</b>
+      <ul><li><span>Doors &amp; Foodie Village</span><b>5:00 / 5:30</b></li><li><span>Opening act · Story D</span><b>7:30</b></li><li><span>Play One</span><b>8:00–10:30</b></li></ul>
+      <a class="btn sm" href="tickets.html">Buy Tickets</a><span class="lk">Performance details<span class="lock" aria-hidden="true"></span></span></div>
+  </div></article><article class="pc" data-i="4" data-aud="Adult" tabindex="-1">
+  <div class="pc-in">
+    <div class="pc-f"><span class="pc-tag adult">Adult</span><div class="pc-img"></div><b class="pc-d">Fri · July 16</b><span class="pc-t">Play Two</span><small>Title TBA · pre-show Story E</small><span class="pc-hint">Tap to flip</span></div>
+    <div class="pc-b"><span class="pc-tag adult">Adult · mature content</span><b class="pc-d">Fri, July 16, 2027</b>
+      <ul><li><span>Doors &amp; Foodie Village</span><b>5:00 / 5:30</b></li><li><span>Opening act · Story E</span><b>7:30</b></li><li><span>Play Two</span><b>8:00–10:30</b></li></ul>
+      <a class="btn sm" href="tickets.html">Buy Tickets</a><span class="lk">Performance details<span class="lock" aria-hidden="true"></span></span></div>
+  </div></article><article class="pc" data-i="5" data-aud="Family" tabindex="-1">
+  <div class="pc-in">
+    <div class="pc-f"><span class="pc-tag family">Family</span><div class="pc-img"></div><b class="pc-d">Sat · July 17</b><span class="pc-t">Play One</span><small>Title TBA · pre-show Story F</small><span class="pc-hint">Tap to flip</span></div>
+    <div class="pc-b"><span class="pc-tag family">Family · general audience</span><b class="pc-d">Sat, July 17, 2027</b>
+      <ul><li><span>Doors &amp; Foodie Village</span><b>5:00 / 5:30</b></li><li><span>Opening act · Story F</span><b>7:30</b></li><li><span>Play One</span><b>8:00–10:30</b></li></ul>
+      <a class="btn sm" href="tickets.html">Buy Tickets</a><span class="lk">Performance details<span class="lock" aria-hidden="true"></span></span></div>
+  </div></article><article class="pc" data-i="6" data-aud="Adult" tabindex="-1">
+  <div class="pc-in">
+    <div class="pc-f"><span class="pc-tag adult">Adult</span><div class="pc-img"></div><b class="pc-d">Sun · July 18</b><span class="pc-t">Play Two</span><small>Title TBA · pre-show Story A</small><span class="pc-hint">Tap to flip</span></div>
+    <div class="pc-b"><span class="pc-tag adult">Adult · mature content</span><b class="pc-d">Sun, July 18, 2027</b>
+      <ul><li><span>Doors &amp; Foodie Village</span><b>5:00 / 5:30</b></li><li><span>Opening act · Story A</span><b>7:30</b></li><li><span>Play Two</span><b>8:00–10:30</b></li></ul>
+      <a class="btn sm" href="tickets.html">Buy Tickets</a><span class="lk">Performance details<span class="lock" aria-hidden="true"></span></span></div>
+  </div></article></div>
+  </div>
+  <div class="b c" data-b="plays" style="left:620px;top:790px"><div class="row arrows"><button class="btn ghost" id="pprev" aria-label="Previous night">‹</button><span class="pdots" id="pdots"></span><button class="btn ghost" id="pnext" aria-label="Next night">›</button></div></div>
+
+  <div class="b c" data-b="newsletter" style="left:620px;top:470px;width:460px;text-align:center">
+    <h2 class="h" style="font-size:30px">Join the Newsletter</h2>
+    <form class="nl" id="nl"><input class="inp" type="email" required placeholder="Email address" aria-label="Email address"><button class="btn" type="submit">Subscribe</button></form>
+    <p class="ok" hidden role="status">You’re on the list.</p>
+  </div>
+
+  <div class="b c" data-b="explore" style="left:620px;top:80px;text-align:center"><h2 class="h">Explore</h2></div>
+  <div class="b" data-b="explore" id="xgrid" style="left:0;top:0;width:1240px;height:860px"><span class="xt off" data-i="0" style="left:85px;top:185px" title="Hidden until it goes live"><span class="tn">Performances<span class="lock" aria-hidden="true"></span></span><small>Coming soon</small></span><span class="xt off" data-i="1" style="left:305px;top:185px" title="Hidden until it goes live"><span class="tn">Food &amp; Beverage<span class="lock" aria-hidden="true"></span></span><small>Coming soon</small></span><a class="xt" data-i="2" href="get-involved.html" style="left:525px;top:185px"><span class="tn">Get Involved</span></a><a class="xt" data-i="3" href="vision-mission.html" style="left:745px;top:185px"><span class="tn">Vision &amp; Mission</span></a><a class="xt" data-i="4" href="team.html" style="left:965px;top:185px"><span class="tn">Our Team</span></a><a class="xt" data-i="5" href="partners.html" style="left:195px;top:475px"><span class="tn">Partners &amp; Supporters</span></a><a class="xt" data-i="6" href="about.html#east-goshen" style="left:415px;top:475px"><span class="tn">East Goshen</span></a><span class="xt off" data-i="7" style="left:635px;top:475px" title="Hidden until it goes live"><span class="tn">Gallery<span class="lock" aria-hidden="true"></span></span><small>Coming soon</small></span><span class="xt off" data-i="8" style="left:855px;top:475px" title="Hidden until it goes live"><span class="tn">Press<span class="lock" aria-hidden="true"></span></span><small>Coming soon</small></span></div>
+
+  <div class="b c" data-b="social" style="left:620px;top:130px;text-align:center"><h2 class="h">Follow along</h2>
+    <div class="row" style="justify-content:center;margin-top:14px"><a class="btn ghost sm" href="#">Instagram</a><a class="btn ghost sm" href="#">Facebook</a><a class="btn ghost sm" href="#">YouTube</a><a class="btn ghost sm" href="#">TikTok</a></div></div>
+</div>
   </div>
 </section>
 <aside class="scrub" id="scrub" aria-label="Story beats"></aside>
-<section class="band" id="video" hidden data-slot="Video — after launch"></section>
-<section class="band" id="gallery" hidden data-slot="Gallery — after launch"></section>
+<aside class="bed" id="bed" aria-label="Beat editor">
+  <button class="bed-t" id="bedT" aria-expanded="false" aria-controls="bedP">Beats</button>
+  <div class="bed-p" id="bedP" hidden>
+    <div class="bed-h"><b>Homepage beats</b><small>Drag, renumber or hide. Review tool, not part of the site.</small></div>
+    <div class="bed-pre" role="group" aria-label="Presets"><button data-pre="jan">January</button><button data-pre="feb">February</button><button data-pre="all">All on</button></div>
+    <ol class="bed-l" id="bedL"></ol>
+    <div class="bed-a"><button id="bedPlay" class="pri">▶ Play from top</button><button id="bedReset">Reset</button></div>
+  </div>
+</aside>
 </main>
 <footer class="ftr forest">
   <div class="wrap top">
@@ -673,7 +816,7 @@ body.away .scrub{opacity:0;pointer-events:none}
   </div>
   <div class="wrap mid">
     <div class="fl"><a class="logo" href="index.html" aria-label="SGS home"></a><div class="social"><a href="#" target="_blank" rel="noopener" aria-label="Instagram (opens in a new window)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a><a href="#" target="_blank" rel="noopener" aria-label="Facebook (opens in a new window)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8a0 0 0 0 1 0 0z"/></svg></a><a href="#" target="_blank" rel="noopener" aria-label="YouTube (opens in a new window)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a><a href="#" target="_blank" rel="noopener" aria-label="TikTok (opens in a new window)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.8 2.4 4.5 5 4.8"/></svg></a></div></div>
-    <div><h3>Plan</h3><ul><li><span class="dim" aria-disabled="true" title="Coming February">Schedule / Calendar</span></li><li><span class="dim" aria-disabled="true" title="Coming February">Getting There &amp; Location</span></li><li><span class="dim" aria-disabled="true" title="Coming February">Seating / Tickets</span></li><li><span class="dim" aria-disabled="true" title="Coming February">Dining</span></li><li><span class="dim" aria-disabled="true" title="Coming February">FAQs</span></li></ul></div><div><h3>Explore</h3><ul><li><span class="dim" aria-disabled="true" title="Coming February">Performances</span></li><li><a href="get-involved.html">Get Involved</a></li><li><a href="partners.html">Partners &amp; Supporters</a></li><li><span class="dim" aria-disabled="true" title="Coming after launch">Gallery</span></li></ul></div><div><h3>East Goshen</h3><ul><li><a href="about.html">About</a></li><li><a href="vision-mission.html">Vision &amp; Mission</a></li><li><a href="team.html">Our Team</a></li><li><a href="contact.html">Contact Us</a></li><li><span class="dim" aria-disabled="true" title="Coming after launch">Press</span></li><li><a href="privacy.html">Privacy Policy</a></li></ul></div>
+    <div><h3>Plan</h3><ul><li><span class="dim" aria-disabled="true" title="Coming February">Schedule / Calendar</span></li><li><span class="dim" aria-disabled="true" title="Coming February">Getting There &amp; Location</span></li><li><span class="dim" aria-disabled="true" title="Coming February">Seating / Tickets</span></li><li><span class="dim" aria-disabled="true" title="Coming February">Dining</span></li><li><span class="dim" aria-disabled="true" title="Coming February">FAQs</span></li></ul></div><div><h3>Explore</h3><ul><li><span class="dim" aria-disabled="true" title="Coming February">Performances</span></li><li><a href="get-involved.html">Get Involved</a></li><li><a href="partners.html">Partners &amp; Supporters</a></li><li><a href="vote.html">Vote</a></li><li><span class="dim" aria-disabled="true" title="Coming after launch">Gallery</span></li></ul></div><div><h3>About</h3><ul><li><a href="about.html">About</a></li><li><a href="about.html#east-goshen">East Goshen</a></li><li><a href="vision-mission.html">Vision &amp; Mission</a></li><li><a href="team.html">Our Team</a></li><li><a href="contact.html">Contact Us</a></li><li><span class="dim" aria-disabled="true" title="Coming after launch">Press</span></li><li><a href="privacy.html">Privacy Policy</a></li></ul></div>
   </div>
   <div class="wrap bot"><span>© 2027 SGS</span>
     <nav aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="cookies.html">Cookie Preferences</a></nav></div>
@@ -932,170 +1075,186 @@ body.away .scrub{opacity:0;pointer-events:none}
 </script>
 <script>
 (()=>{
-const N=11, DW=1240, DH=860;
-const BEATS=[
- ["Opening","Stage closed: black curtains, dark backdrop, scroll cue. Logo fragments hidden."],
- ["Curtains part","Curtains slide apart; three hill cutouts rise with parallax; backdrop lightens; sun rises; logo fragments drift in."],
- ["Logo develops","Eight fragments fly into a ring with a stagger, the outline draws around them and the centre dot pops."],
- ["Logo docks","The assembled mark shrinks and travels into the header logo slot. Buy Tickets + Explore fade up."],
- ["Brand identity","Camera pans right (hills parallax). An image cutout slides in left; statement lines + Vision & Mission link."],
- ["Announcements","The image splits into four cards that rise in; the row drifts like a carousel with a fourth card peeking."],
- ["Dates / Times / Location","Cards fold into three discs with calendar, clock and pin icons; the fourth tucks behind."],
- ["Tickets","Discs merge into one ticket with side notches and a dashed stub. Buy Tickets inside."],
- ["Newsletter","The ticket refolds into an envelope; the flap closes. Email field + Sign up."],
- ["Explore","Dusk. The envelope opens into four arched windows: Performances and Dining dimmed and locked until February; Get Involved and About Us live."],
- ["Finale","Night. Windows gather into one Buy Tickets plate; curtains close to a spotlight; the mark returns centre stage."]
-];
-const lerp=(a,b,t)=>a+(b-a)*t, cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
-const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-const back=t=>{const c=1.6;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
-const ss=(a,b,x)=>{const t=cl((x-a)/(b-a));return t*t*(3-2*t)};
+/* ================= beats (from the 12/11/26 call notes) ================= */
+const BEATS={
+  teaser:{n:"Brand teaser",d:"Text only · “Something is stirring . . .”"},
+  coming:{n:"Coming July 2027",d:"Text only + newsletter prompt"},
+  dates:{n:"Dates / Times / Location",d:"Banner · 7 nights",h:1},
+  tickets:{n:"Buy Tickets",d:"Link to Seating / Tickets",h:1},
+  video:{n:"Video",d:"Added after launch",h:1},
+  plays:{n:"Plays carousel",d:"Flip through all 7 nights",nw:1},
+  newsletter:{n:"Newsletter",d:"Signup form"},
+  explore:{n:"Explore / Announcements",d:"9 links · hidden ones locked"},
+  social:{n:"Social feed",d:"Instagram, Facebook, YouTube, TikTok",h:1}
+};
+const FEB=["teaser","coming","dates","tickets","video","plays","newsletter","explore","social"];
+const PRESETS={
+  jan:{order:["teaser","coming","newsletter","explore","plays","dates","tickets","video","social"],hide:["plays","dates","tickets","video","social"]},
+  feb:{order:FEB,hide:["dates","tickets","video","social"]},
+  all:{order:FEB,hide:[]}
+};
+const KEY="sgsBeats.v1";
+let cfg;try{cfg=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!cfg||!Array.isArray(cfg.order)||cfg.order.length!==FEB.length||!FEB.every(b=>cfg.order.includes(b)))cfg={order:[...PRESETS.all.order],hide:[]};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}};
 
-/* ---------- beat states ---------- */
-const P=(o)=>Object.assign({x:620,y:1100,w:260,h:330,r:14,arch:0,notch:0,flap:0,a:0,g:.9,card:0,icon:0},o);
-const hid=(x)=>P({x,y:1100,a:0});
-const W0={l:.07,camx:0,hu:0,sunY:980,curt:0,fa:0,as:0,dock:0,lx:620,ly:380,lr:110};
-const S=[
- {...W0, p:[hid(330),hid(520),hid(810),hid(1100)]},
- {...W0,l:.55,hu:1,sunY:330,curt:1,fa:1, p:[hid(330),hid(520),hid(810),hid(1100)]},
- {...W0,l:.93,hu:1,sunY:230,curt:1,fa:1,as:1, p:[hid(330),hid(520),hid(810),hid(1100)]},
- {...W0,l:.95,hu:1,sunY:230,curt:1,fa:1,as:1,dock:1, p:[hid(330),hid(520),hid(810),hid(1100)]},
- {...W0,l:.95,hu:1,camx:220,sunY:250,curt:1,fa:1,as:1,dock:1, p:[P({x:360,y:450,w:470,h:340,a:1,g:.82,card:.5}),P({x:360,y:450,w:470,h:340,a:0}),P({x:360,y:450,w:470,h:340,a:0}),P({x:360,y:450,w:470,h:340,a:0})]},
- {...W0,l:.94,hu:1,camx:440,sunY:270,curt:1,fa:1,as:1,dock:1, p:[P({x:250,y:480,a:1,card:1}),P({x:540,y:480,a:1,card:1}),P({x:830,y:480,a:1,card:1}),P({x:1120,y:480,a:.6,card:1})]},
- {...W0,l:.86,hu:1,camx:660,sunY:300,curt:1,fa:1,as:1,dock:1, p:[P({x:380,y:420,w:180,h:180,r:90,a:1,icon:1}),P({x:620,y:420,w:180,h:180,r:90,a:1,icon:1}),P({x:860,y:420,w:180,h:180,r:90,a:1,icon:1}),P({x:860,y:420,w:180,h:180,r:90,a:0})]},
- {...W0,l:.72,hu:1,camx:880,sunY:360,curt:1,fa:1,as:1,dock:1, p:[P({x:620,y:440,w:680,h:270,r:18,notch:1,a:1,g:.96}),P({x:620,y:440,w:680,h:270,r:18,notch:1,a:0}),P({x:620,y:440,w:680,h:270,r:18,notch:1,a:0}),P({x:620,y:440,w:680,h:270,r:18,a:0})]},
- {...W0,l:.5,hu:1,camx:1100,sunY:440,curt:1,fa:1,as:1,dock:1, p:[P({x:620,y:470,w:560,h:340,r:10,flap:1,a:1,g:.96}),P({x:620,y:470,w:560,h:340,r:10,a:0}),P({x:620,y:470,w:560,h:340,r:10,a:0}),P({x:620,y:470,w:560,h:340,r:10,a:0})]},
- {...W0,l:.24,hu:1,camx:1320,sunY:620,curt:1,fa:1,as:1,dock:1, p:[P({x:260,y:450,w:200,h:300,arch:1,a:1,g:.42}),P({x:500,y:450,w:200,h:300,arch:1,a:1,g:.42}),P({x:740,y:450,w:200,h:300,arch:1,a:1,g:.9}),P({x:980,y:450,w:200,h:300,arch:1,a:1,g:.9})]},
- {...W0,l:.07,hu:1,camx:1540,sunY:110,curt:.38,fa:1,as:1,dock:0,ly:345,lr:92, p:[P({x:620,y:640,w:300,h:72,r:36,a:1,g:.96}),P({x:620,y:640,w:300,h:72,r:36,a:0}),P({x:620,y:640,w:300,h:72,r:36,a:0}),P({x:620,y:640,w:300,h:72,r:36,a:0})]}
-];
-function mix(A,B,t){if(typeof A==="number")return lerp(A,B,t);if(Array.isArray(A))return A.map((v,i)=>mix(v,B[i],t));const o={};for(const k in A)o[k]=mix(A[k],B[k],t);return o}
-function stateAt(t){
-  t=cl(t,0,N-1e-6);const i=Math.floor(t),f=t-i;
-  const j=Math.min(i+1,N-1);const k=ease(cl((f-.45)/.55));
-  const st=mix(S[i],S[j],k);st.beat=i;st.f=f;
-  // per-beat micro motion
-  if(i===5&&f<.5){st.p.forEach(p=>p.x-=f*90)}
-  return st;
-}
+/* ================= scene states (design space 1240 × 860) ================= */
+const DW=1240,DH=860,NP=9;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const P=o=>Object.assign({x:620,y:520,w:40,h:40,r:20,a:0,g:.88,arch:0,notch:0,flap:0,play:0},o);
+const W0={l:.6,curt:1,fa:1,lx:620,ly:300,lr:105,dock:1,sunY:250,camx:0};
+const fill=(f)=>Array.from({length:NP},(_,i)=>f(i)||P({}));
+const EXL=[0,0,1,1,1,1,1,0,0];
+const S={
+  teaser:{...W0,l:.03,curt:0,fa:0,ly:380,lr:120,dock:0,sunY:1000,camx:0,p:fill(()=>null)},
+  coming:{...W0,l:.62,ly:290,dock:0,sunY:240,camx:-40,p:fill(()=>null)},
+  dates:{...W0,l:.86,sunY:170,camx:-140,p:fill(i=>i<7&&P({x:620+(i-3)*150,y:520,w:118,h:118,r:59,a:1,g:.94}))},
+  tickets:{...W0,l:.8,sunY:190,camx:-220,p:fill(i=>P({x:620,y:500,w:i?120:560,h:i?120:270,r:18,a:i?0:1,g:.95,notch:i?0:1}))},
+  video:{...W0,l:.55,sunY:300,camx:-300,p:fill(i=>P({x:620,y:440,w:i?200:860,h:i?200:484,r:14,a:i?0:1,g:.13,play:i?0:1}))},
+  plays:{...W0,l:.74,sunY:230,camx:-380,p:fill(i=>i<7&&P({x:620+(i-3)*175,y:460,w:220,h:330,r:16,a:.0,g:.95}))},
+  newsletter:{...W0,l:.5,sunY:330,camx:-460,p:fill(i=>P({x:620,y:470,w:i?100:560,h:i?100:340,r:10,a:i?0:1,g:.96,flap:i?0:1}))},
+  explore:{...W0,l:.27,sunY:560,camx:-560,p:fill(i=>P({x:620+[-2,-1,0,1,2,-1.5,-.5,.5,1.5][i]*220,y:i<5?300:590,w:190,h:230,r:14,arch:1,a:1,g:EXL[i]?.93:.42}))},
+  social:{...W0,l:.09,sunY:250,camx:-640,p:fill(i=>i<6&&P({x:620+(i%3-1)*230,y:i<3?360:590,w:200,h:200,r:12,a:1,g:.32}))}
+};
+function mix(a,b,e){const o={};for(const k in a){if(k==="p")continue;o[k]=lerp(a[k],b[k],e)}
+  o.p=a.p.map((pa,i)=>{const pb=b.p[i],q={};for(const k in pa)q[k]=lerp(pa[k],pb[k],e);return q});return o}
 
-/* ---------- drawing ---------- */
-const gr=v=>{v=Math.round(cl(v)*255);return `rgb(${v},${v},${v})`};
-function rng(s){return()=>(s=(s*16807)%2147483647)/2147483647}
-const R=rng(7);const FR=[...Array(8)].map((_,k)=>({x:120+R()*1000,y:140+R()*520,rot:(R()-.5)*6,drift:R()*6.28}));
-const HILL=[{base:560,a1:46,f1:.0042,ph:1,a2:18,f2:.011,d:.25},{base:650,a1:38,f1:.0055,ph:3,a2:14,f2:.017,d:.55},{base:745,a1:30,f1:.007,ph:5,a2:10,f2:.023,d:1}];
-
-function shape(c,x,y,w,h,r,arch,notch){
-  const L=x-w/2,T=y-h/2,Rr=x+w/2,B=y+h/2,m=Math.min(w,h)/2;
-  const rb=Math.min(r,m),rt=Math.min(lerp(r,w/2,arch),m*(arch>0?2:1),w/2,h);
-  const nr=notch*Math.min(h*.12,26);
-  c.beginPath();c.moveTo(L+rt,T);c.lineTo(Rr-rt,T);c.arcTo(Rr,T,Rr,T+rt,rt);
-  if(nr>.5){c.lineTo(Rr,y-nr);c.arc(Rr,y,nr,-Math.PI/2,Math.PI/2,true)}
-  c.lineTo(Rr,B-rb);c.arcTo(Rr,B,Rr-rb,B,rb);c.lineTo(L+rb,B);c.arcTo(L,B,L,B-rb,rb);
-  if(nr>.5){c.lineTo(L,y+nr);c.arc(L,y,nr,Math.PI/2,-Math.PI/2,true)}
-  c.lineTo(L,T+rt);c.arcTo(L,T,L+rt,T,rt);c.closePath();
-}
-function icon(c,k,x,y,s,col){
-  c.save();c.strokeStyle=col;c.fillStyle=col;c.lineWidth=5;c.lineCap="round";c.translate(x,y);c.scale(s,s);
-  if(k===0){c.strokeRect(-26,-20,52,46);c.beginPath();c.moveTo(-26,-6);c.lineTo(26,-6);c.moveTo(-12,-30);c.lineTo(-12,-14);c.moveTo(12,-30);c.lineTo(12,-14);c.stroke()}
-  else if(k===1){c.beginPath();c.arc(0,0,28,0,7);c.moveTo(0,0);c.lineTo(0,-16);c.moveTo(0,0);c.lineTo(12,8);c.stroke()}
-  else{c.beginPath();c.moveTo(0,32);c.bezierCurveTo(-34,-6,-24,-34,0,-34);c.bezierCurveTo(24,-34,34,-6,0,32);c.stroke();c.beginPath();c.arc(0,-10,8,0,7);c.fill()}
-  c.restore();
-}
-function render(c,W,H,t,slot,time){
-  const s=Math.min(W/DW,H/DH),ox=(W-DW*s)/2,oy=(H-DH*s)/2,st=stateAt(t),l=st.l,ink=1-ss(.35,.65,l)*.93;
-  c.setTransform(1,0,0,1,0,0);c.fillStyle=gr(l);c.fillRect(0,0,W,H);
-  c.setTransform(s,0,0,s,ox,oy);
-  // sun / moon
-  c.fillStyle=gr(l>.5?l-.1:.8);c.beginPath();c.arc(860-st.camx*.08,st.sunY,70,0,7);c.fill();
-  // hills
-  HILL.forEach((h,k)=>{
-    const off=(1-st.hu)*(420+k*70),shift=-st.camx*h.d;
-    c.save();c.shadowColor="rgba(0,0,0,.28)";c.shadowBlur=22;c.shadowOffsetY=-3;
-    c.fillStyle=gr(l>.5?l-.08-.09*k:l+.06+.06*k);
-    c.beginPath();c.moveTo(-ox/s-40,DH+oy/s+40);
-    for(let x=-ox/s-40;x<=DW+ox/s+40;x+=24){const wx=x-shift;c.lineTo(x,h.base+off+Math.sin(wx*h.f1+h.ph)*h.a1+Math.sin(wx*h.f2)*h.a2)}
-    c.lineTo(DW+ox/s+40,DH+oy/s+40);c.closePath();c.fill();c.restore();
-  });
-  // panels
-  st.p.forEach((p,k)=>{
-    if(p.a<.01)return;
-    c.save();c.globalAlpha=p.a;c.shadowColor="rgba(0,0,0,.25)";c.shadowBlur=26;c.shadowOffsetY=10;
-    c.fillStyle=gr(p.g);shape(c,p.x,p.y,p.w,p.h,p.r,p.arch,p.notch);c.fill();c.restore();
-    c.save();c.globalAlpha=p.a;shape(c,p.x,p.y,p.w,p.h,p.r,p.arch,p.notch);c.clip();
-    const L=p.x-p.w/2,T=p.y-p.h/2;
-    if(p.card>.01){c.globalAlpha=p.a*p.card;c.fillStyle=gr(p.g-.2);c.fillRect(L,T,p.w,p.h*(p.card>.75?.55:1));
-      if(p.card>.75){c.fillStyle=gr(p.g-.35);c.globalAlpha=p.a*(p.card-.75)*4;[.66,.75,.84].forEach((v,i)=>{c.fillRect(L+20,T+p.h*v,(p.w-40)*(1-i*.22),10)})}}
-    if(p.arch>.5){c.globalAlpha=p.a*(p.arch-.5)*2;c.fillStyle=gr(p.g-.22);shape(c,p.x,p.y+8,p.w-28,p.h-30,p.r,p.arch,0);c.fill()}
-    c.restore();
-    const ic=p.icon*(1-p.card);
-    if(ic>.05&&k<3){c.save();c.globalAlpha=p.a*ic;icon(c,k,p.x,p.y,ic*.9*Math.min(1,p.w/180),"#222");c.restore()}
-    if(p.notch>.5&&k===0){c.save();c.globalAlpha=p.a*(p.notch-.5)*2;c.strokeStyle="#777";c.lineWidth=2.5;c.setLineDash([10,9]);const sx=p.x+p.w/2-p.w*.27;c.beginPath();c.moveTo(sx,p.y-p.h/2+18);c.lineTo(sx,p.y+p.h/2-18);c.stroke();
-      c.setLineDash([]);c.fillStyle="#aaa";c.fillRect(sx+30,p.y-50,p.w*.27-60,100);c.restore()}
-    if(p.flap>.02&&k===0){c.save();c.globalAlpha=p.a*p.flap;c.strokeStyle="#666";c.lineWidth=3;c.lineJoin="round";const T=p.y-p.h/2,L=p.x-p.w/2,Rr=p.x+p.w/2;
-      c.beginPath();c.moveTo(L+6,T+6);c.lineTo(p.x,T+p.h*.42*p.flap);c.lineTo(Rr-6,T+6);c.stroke();c.restore()}
-  });
-  // logo
-  const dk=ease(st.dock),cx=lerp(st.lx,slot.x,dk),cy=lerp(st.ly,slot.y,dk),rr=lerp(st.lr,slot.r,dk);
-  const col=gr(dk>.9?(slot.ink??ink):ink);
-  if(st.fa>.01){
-    c.save();c.strokeStyle=col;c.fillStyle=col;
-    FR.forEach((f,k)=>{
-      const pk=back(cl((st.as-k*.05)/.6)),a0=k*Math.PI/4+.06,a1=(k+1)*Math.PI/4-.06;
-      const fx=f.x+Math.sin(time*.0006+f.drift)*14,fy=f.y+Math.cos(time*.0005+f.drift)*10;
-      const tx=cx+Math.cos((a0+a1)/2)*rr*.78,ty=cy+Math.sin((a0+a1)/2)*rr*.78;
-      const x=lerp(fx,tx,pk),y=lerp(fy,ty,pk),rot=lerp(f.rot+Math.sin(time*.0004+k),0,pk),sc=lerp(.55,1,pk)*rr/110;
-      c.save();c.globalAlpha=st.fa;c.translate(x,y);c.rotate(rot);c.scale(sc,sc);
-      c.translate(-Math.cos((a0+a1)/2)*85.8,-Math.sin((a0+a1)/2)*85.8);
-      c.beginPath();c.arc(0,0,98,a0,a1);c.arc(0,0,74,a1,a0,true);c.closePath();c.fill();c.restore();
-    });
-    const dr=cl((st.as-.55)/.4);
-    if(dr>0){c.lineWidth=Math.max(1.5,rr*.035);c.beginPath();c.arc(cx,cy,rr*1.12,-Math.PI/2,-Math.PI/2+dr*Math.PI*2);c.stroke()}
-    const dp=back(cl((st.as-.8)/.2));
-    if(dp>0){c.beginPath();c.arc(cx,cy,Math.max(0,rr*.16*dp),0,7);c.fill()}
-    c.restore();
-  }
-  // curtains (screen space)
-  c.setTransform(1,0,0,1,0,0);
-  const cw=W/2*(1-ease(cl(st.curt)));
-  if(cw>1){c.fillStyle="#050505";c.fillRect(0,0,cw,H);c.fillRect(W-cw,0,cw,H);
-    c.fillStyle="rgba(255,255,255,.06)";for(let i=1;i<6;i++){c.fillRect(cw*i/6,0,2,H);c.fillRect(W-cw*i/6,0,2,H)}}
-  if(st.curt<.9&&st.beat>=9){const g=c.createRadialGradient(W/2,H*.45,40,W/2,H*.45,Math.max(W,H)*.55);g.addColorStop(0,"rgba(255,255,255,.12)");g.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=g;c.fillRect(0,0,W,H)}
-  return {s,ox,oy,st,ink};
-}
-
-
-const cv=document.getElementById("cv"),cx=cv.getContext("2d"),story=document.getElementById("story"),ov=document.getElementById("ov"),slotEl=document.querySelector(".hdr .logo");
+/* ================= DOM ================= */
+const story=document.getElementById("story"),stage=story.querySelector(".stage"),cv=document.getElementById("cv"),cx=cv.getContext("2d"),ov=document.getElementById("ov");
+const slotEl=document.querySelector(".hdr .logo"),scrub=document.getElementById("scrub"),bed=document.getElementById("bed");
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-story.style.height=(N*110+100)+"vh";
 const blocks=[...ov.querySelectorAll(".b")];
-let W=0,H=0,dpr=1,cur=0;
-function size(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr}
-addEventListener("resize",size);size();
-const top0=()=>cv.getBoundingClientRect().top-story.getBoundingClientRect().top+story.getBoundingClientRect().top;
-function span(){return story.offsetHeight-cv.clientHeight}
-function prog(){const r=story.getBoundingClientRect(),hdrH=cv.parentNode.getBoundingClientRect().top-(r.top>0?r.top:0);return cl((-(r.top)+ (innerHeight-cv.clientHeight))/span())*N}
-const scrub=document.getElementById("scrub");
-BEATS.forEach((b,i)=>{const d=document.createElement("button");d.title=`${i+1}. ${b[0]}`;d.setAttribute("aria-label",d.title);d.onclick=()=>go(i);scrub.appendChild(d)});
-function go(i){scrollTo({top:story.offsetTop-(innerHeight-cv.clientHeight)+(i+.2)/N*span(),behavior:RM?"auto":"smooth"})}
-function ctxWrap(){return new Proxy(cx,{get(t,k){if(k==="setTransform")return(a,b,c2,d,e,f)=>t.setTransform(a*dpr,b*dpr,c2*dpr,d*dpr,e*dpr,f*dpr);const v=t[k];return typeof v==="function"?v.bind(t):v},set(t,k,v){t[k]=v;return true}})}
-const CW=ctxWrap();let last=-1;
-function frame(time){
-  if(cv.clientWidth!==W||cv.clientHeight!==H)size();
-  const target=prog();cur=RM?target:lerp(cur,target,.12);if(Math.abs(cur-target)<1e-4)cur=target;
-  const cr=cv.getBoundingClientRect(),sr=slotEl.getBoundingClientRect(),s0=Math.min(W/DW,H/DH),ox0=(W-DW*s0)/2,oy0=(H-DH*s0)/2;
-  const slot={x:(sr.left-cr.left+sr.width/2-ox0)/s0,y:(sr.top-cr.top+sr.height/2-oy0)/s0,r:sr.width*.36/s0,ink:.07};
-  const o=render(CW,W,H,cur,slot,time);
-  ov.style.transform=`translate(${o.ox}px,${o.oy}px) scale(${o.s})`;
-  ov.classList.toggle("dark",o.st.l<.5);
-  const sb=story.getBoundingClientRect();document.body.classList.toggle("away",sb.bottom<innerHeight*.6||sb.top>10);
-  slotEl.classList.toggle("docked",o.st.dock>.98);
-  blocks.forEach(el=>{const i=+el.dataset.b;let v=cl((.42-Math.abs(cur-(i+.22)))/.16);if(i===N-1&&cur>i)v=1;if(i===0&&cur<.2)v=1;
-    el.style.opacity=v;el.style.transform=(el.classList.contains("c")?"translate(-50%,-50%) ":"")+`translateY(${(1-v)*24}px)`;el.classList.toggle("on",v>.5)});
-  const bi=Math.min(N-1,Math.floor(cur+.3));if(bi!==last){last=bi;[...scrub.children].forEach((d,i)=>d.classList.toggle("cur",i===bi))}
-  requestAnimationFrame(frame);
+let seq=[],N=1,cur=0,W=0,H=0,dpr=1;
+function apply(){
+  seq=cfg.order.filter(b=>!cfg.hide.includes(b));if(!seq.length){seq=["teaser"]}
+  N=seq.length;story.style.height=(N*105+45)+"vh";
+  scrub.innerHTML="";seq.forEach((b,i)=>{const d=document.createElement("button");d.title=`${i+1}. ${BEATS[b].n}`;d.setAttribute("aria-label",d.title);d.onclick=()=>go(b);scrub.appendChild(d)});
+  blocks.forEach(el=>{el.hidden=!seq.includes(el.dataset.b)});
+  save();renderList();
 }
-requestAnimationFrame(frame);
+const span=()=>Math.max(1,story.offsetHeight-stage.clientHeight);
+const HOLD=.5;
+function prog(){const r=story.getBoundingClientRect(),top=stage.getBoundingClientRect().top;return cl((top-r.top)/span())*(N-1+HOLD)}
+function go(b){const k=seq.indexOf(b);if(k<0)return;const hdr=stage.getBoundingClientRect().top-story.getBoundingClientRect().top>0?0:0;
+  scrollTo({top:story.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(stage).top)||0)+(k+.1)/(N-1+HOLD)*span()+hdr,behavior:RM?"auto":"smooth"})}
+ov.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(a){e.preventDefault();go(a.dataset.go)}});
 
+/* ================= drawing ================= */
+const gry=v=>{v=Math.round(cl(v)*255);return`rgb(${v},${v},${v})`};
+const sky=l=>lerp(.05,.93,l);
+function rr(c,x,y,w,h,r,rt){rt=Math.min(rt,w/2,h);r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+rt,y);c.lineTo(x+w-rt,y);c.arcTo(x+w,y,x+w,y+rt,rt);c.lineTo(x+w,y+h-r);c.arcTo(x+w,y+h,x+w-r,y+h,r);c.lineTo(x+r,y+h);c.arcTo(x,y+h,x,y+h-r,r);c.lineTo(x,y+rt);c.arcTo(x,y,x+rt,y,rt);c.closePath()}
+function render(t,slot,time){
+  const s=Math.min(W/DW,H/DH),ox=(W-DW*s)/2,oy=(H-DH*s)/2,c=cx;
+  const i=Math.min(N-1,Math.floor(t)),f=t-i,st=i>=N-1?mix(S[seq[N-1]],S[seq[N-1]],0):mix(S[seq[i]],S[seq[i+1]],ease(cl((f-.4)/.6))),l=st.l;
+  c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle=gry(sky(l));c.fillRect(0,0,W,H);
+  c.setTransform(s*dpr,0,0,s*dpr,ox*dpr,oy*dpr);
+  const X0=-ox/s-20,X1=(W-ox)/s+20,Y1=(H-oy)/s+20;
+  // sun / moon
+  c.globalAlpha=.9;c.fillStyle=gry(l<.35?.82:sky(l)+.06);c.beginPath();c.arc(980+st.camx*.1,st.sunY,l<.35?40:70,0,7);c.fill();
+  if(l<.35){c.fillStyle=gry(sky(l));c.beginPath();c.arc(996+st.camx*.1,st.sunY-12,36,0,7);c.fill()}
+  c.globalAlpha=1;
+  // hills, three parallax layers
+  [[.12,620,70,.004,1.1],[.25,690,55,.006,2.3],[.4,770,40,.009,4.1]].forEach(([k,base,amp,fq,ph],n)=>{
+    c.fillStyle=gry(cl(sky(l)-k*(.4+.6*l)));c.beginPath();c.moveTo(X0,Y1);
+    for(let x=X0;x<=X1;x+=12){const wx=x-st.camx*(.3+n*.35);c.lineTo(x,base-amp*Math.sin(wx*fq+ph)-amp*.4*Math.sin(wx*fq*2.7+ph*2))}
+    c.lineTo(X1,Y1);c.closePath();c.fill()});
+  // panels (the cutouts)
+  st.p.forEach(p=>{if(p.a<.01)return;c.globalAlpha=p.a;const x=p.x-p.w/2,y=p.y-p.h/2;
+    c.fillStyle=gry(p.g);c.strokeStyle=gry(p.g<.5?p.g+.25:p.g-.25);c.lineWidth=1.5;rr(c,x,y,p.w,p.h,p.r,Math.max(p.r,p.arch*p.w/2));c.fill();c.stroke();
+    if(p.notch>.01){c.fillStyle=gry(sky(l));[x,x+p.w].forEach(nx=>{c.beginPath();c.arc(nx,p.y,22*p.notch,0,7);c.fill()});
+      c.setLineDash([7,7]);c.strokeStyle=gry(p.g-.3);c.globalAlpha=p.a*p.notch;c.beginPath();c.moveTo(x+p.w-150,y+14);c.lineTo(x+p.w-150,y+p.h-14);c.stroke();c.setLineDash([])}
+    if(p.flap>.01){c.globalAlpha=p.a*p.flap;c.strokeStyle=gry(p.g-.35);c.lineWidth=2;c.beginPath();c.moveTo(x+6,y+6);c.lineTo(p.x,p.y-p.h*.02);c.lineTo(x+p.w-6,y+6);c.stroke()}
+    if(p.play>.01){c.globalAlpha=p.a*p.play;c.fillStyle=gry(.9);c.beginPath();c.arc(p.x,p.y,44,0,7);c.fill();c.fillStyle=gry(p.g);c.beginPath();c.moveTo(p.x-12,p.y-18);c.lineTo(p.x+20,p.y);c.lineTo(p.x-12,p.y+18);c.closePath();c.fill()}
+    c.globalAlpha=1});
+  // curtains
+  if(st.curt<.999){const half=(X1-X0)/2+30,wid=(1-st.curt)*half;c.fillStyle="#0b0b0b";c.fillRect(X0,-20,wid,Y1+40);c.fillRect(X1-wid,-20,wid,Y1+40);
+    c.strokeStyle="rgba(255,255,255,.07)";c.lineWidth=2;for(let k=1;k<6;k++){const a=X0+wid*k/6,b=X1-wid*k/6;c.beginPath();c.moveTo(a,-20);c.lineTo(a,Y1);c.moveTo(b,-20);c.lineTo(b,Y1);c.stroke()}}
+  // logo pieces → mark → docks into the header slot
+  if(st.dock<.985){const d=ease(cl(st.dock)),lx=lerp(st.lx,slot.x,d),ly=lerp(st.ly,slot.y,d),lr=lerp(st.lr,slot.r,d),fa=st.fa,ink=gry(l<.5?.92:.08);
+    c.strokeStyle=ink;c.fillStyle=ink;c.lineCap="butt";
+    for(let k=0;k<8;k++){const a0=k*Math.PI/4,sd=(k*137)%360/57.3,drift=(1-fa)*(330+60*Math.sin(time/900+k)),
+      dx=Math.cos(sd)*drift,dy=Math.sin(sd)*drift*.6,rot=(1-fa)*(k%2?1.6:-1.4)+(1-fa)*Math.sin(time/1400+k)*.3;
+      c.save();c.translate(lx+dx,ly+dy);c.rotate(rot);c.globalAlpha=.35+.65*fa;c.lineWidth=lr*.26;c.beginPath();c.arc(0,0,lr,a0+.06,a0+Math.PI/4-.06);c.stroke();c.restore()}
+    c.globalAlpha=cl((fa-.55)/.45);c.lineWidth=2;c.beginPath();c.arc(lx,ly,lr*1.32,-Math.PI/2,-Math.PI/2+Math.PI*2*cl((fa-.5)/.5));c.stroke();
+    c.beginPath();c.arc(lx,ly,lr*.2*cl((fa-.85)/.15),0,7);c.fill();c.globalAlpha=1}
+  return{s,ox,oy,st};
+}
+
+/* ================= plays carousel ================= */
+const pcar=document.getElementById("pcar"),cards=[...pcar.querySelectorAll(".pc")],pdots=document.getElementById("pdots");
+let ci=0,pf="all";
+const vis=()=>cards.filter(c=>pf==="all"||c.dataset.aud===pf);
+function layout(){const v=vis();ci=cl(ci,0,v.length-1);
+  cards.forEach(c=>{const k=v.indexOf(c);if(k<0){c.style.opacity=0;c.style.pointerEvents="none";c.style.transform="translate(-50%,-50%) scale(.6)";c.classList.remove("flip");return}
+    const o=k-ci,a=Math.abs(o);c.style.opacity=a>3?0:1-a*.18;c.style.pointerEvents=a>3?"none":"auto";c.style.zIndex=10-a;
+    c.style.transform=`translate(-50%,-50%) translateX(${o*205}px) translateZ(${-a*140}px) rotateY(${-o*30}deg)`;
+    c.classList.toggle("act",o===0);if(o)c.classList.remove("flip");c.tabIndex=o?-1:0});
+  pdots.innerHTML=v.map((c,k)=>`<i class="${k===ci?"on":""}"></i>`).join("")}
+cards.forEach(c=>c.addEventListener("click",e=>{if(e.target.closest("a"))return;const v=vis(),k=v.indexOf(c);if(k===ci)c.classList.toggle("flip");else{ci=k;layout()}}));
+cards.forEach(c=>c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();c.click()}}));
+document.getElementById("pprev").onclick=()=>{ci--;layout()};document.getElementById("pnext").onclick=()=>{ci++;layout()};
+ov.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{ov.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));pf=b.dataset.f;ci=0;layout()});
+let tx=null;pcar.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
+pcar.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40){ci+=dx<0?1:-1;layout()}tx=null});
+addEventListener("keydown",e=>{if(seq[Math.round(cur)]!=="plays"||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==="ArrowRight"){ci++;layout()}if(e.key==="ArrowLeft"){ci--;layout()}});
+layout();
+document.getElementById("nl").addEventListener("submit",e=>{e.preventDefault();const f=e.target;if(!f.checkValidity()){f.reportValidity();return}f.hidden=true;f.nextElementSibling.hidden=false});
+
+/* ================= beat editor ================= */
+const bedT=document.getElementById("bedT"),bedP=document.getElementById("bedP"),bedL=document.getElementById("bedL");
+bedT.onclick=()=>{const o=bedP.hidden;bedP.hidden=!o;bedT.setAttribute("aria-expanded",o)};
+function move(b,to){const o=cfg.order;o.splice(o.indexOf(b),1);o.splice(cl(to,0,o.length),0,b);apply()}
+let dragB=null;
+function renderList(){
+  bedL.innerHTML="";let n=0;
+  cfg.order.forEach((b,idx)=>{const off=cfg.hide.includes(b),li=document.createElement("li");li.draggable=true;li.dataset.b=b;li.className=off?"off":"";
+    li.innerHTML=`<span class="gr" aria-hidden="true">⋮⋮</span><input type="number" min="1" max="${cfg.order.length}" value="${idx+1}" aria-label="Position of ${BEATS[b].n}">
+      <span class="nm"><b>${BEATS[b].n}${BEATS[b].nw?' <em>new</em>':""}</b><small>${off?"Hidden":"Beat "+(++n)} · ${BEATS[b].d}</small></span>
+      <button class="ud" data-d="-1" aria-label="Move ${BEATS[b].n} up">↑</button><button class="ud" data-d="1" aria-label="Move ${BEATS[b].n} down">↓</button>
+      <button class="eye" aria-pressed="${!off}" aria-label="${off?"Show":"Hide"} ${BEATS[b].n}">${off?"Show":"Hide"}</button>`;
+    li.querySelector("input").onchange=e=>move(b,(+e.target.value||1)-1);
+    li.querySelectorAll(".ud").forEach(u=>u.onclick=()=>move(b,idx+ +u.dataset.d));
+    li.querySelector(".eye").onclick=()=>{cfg.hide=off?cfg.hide.filter(x=>x!==b):[...cfg.hide,b];apply()};
+    li.ondragstart=e=>{dragB=b;li.classList.add("drag");e.dataTransfer.effectAllowed="move"};
+    li.ondragend=()=>{dragB=null;li.classList.remove("drag")};
+    li.ondragover=e=>{e.preventDefault()};
+    li.ondrop=e=>{e.preventDefault();if(dragB&&dragB!==b)move(dragB,cfg.order.indexOf(b))};
+    bedL.appendChild(li)});
+}
+bed.querySelectorAll("[data-pre]").forEach(b=>b.onclick=()=>{const p=PRESETS[b.dataset.pre];cfg={order:[...p.order],hide:[...p.hide]};apply();scrollTo({top:story.offsetTop-80})});
+document.getElementById("bedReset").onclick=()=>{cfg={order:[...PRESETS.all.order],hide:[]};apply()};
+const playBtn=document.getElementById("bedPlay");let playing=false,lastTs=0;
+function stopPlay(){if(!playing)return;playing=false;playBtn.textContent="▶ Play from top"}
+playBtn.onclick=()=>{if(playing){stopPlay();return}scrollTo({top:Math.max(0,story.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(stage).top)||0))});playing=true;lastTs=0;playBtn.textContent="■ Stop";
+  setTimeout(()=>requestAnimationFrame(step),80)};
+function step(ts){if(!playing)return;if(!lastTs)lastTs=ts;const dt=Math.min(64,ts-lastTs);lastTs=ts;
+  const px=span()/((N-1+HOLD)*3200)*dt;scrollBy(0,Math.max(1,px));
+  if(story.getBoundingClientRect().bottom<=innerHeight+2)stopPlay();else requestAnimationFrame(step)}
+["wheel","touchstart","keydown"].forEach(ev=>addEventListener(ev,e=>{if(e.target.closest&&e.target.closest("#bed"))return;stopPlay()},{passive:true}));
+
+/* ================= loop ================= */
+function size(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr}
+addEventListener("resize",size);
+let lastBi=-1;
+function frame(time){
+  requestAnimationFrame(frame);
+  const shown=!!story.offsetParent;document.body.classList.toggle("nostory",!shown);
+  if(!shown){slotEl&&slotEl.classList.remove("docked");return}
+  if(cv.clientWidth!==W||cv.clientHeight!==H)size();
+  const target=prog();cur=RM?target:lerp(cur,target,.14);if(Math.abs(cur-target)<1e-4)cur=target;
+  const cr=cv.getBoundingClientRect(),sr=slotEl?slotEl.getBoundingClientRect():{left:0,top:-80,width:40,height:40},s0=Math.min(W/DW,H/DH),ox0=(W-DW*s0)/2,oy0=(H-DH*s0)/2;
+  const slot={x:(sr.left-cr.left+sr.width/2-ox0)/s0,y:(sr.top-cr.top+sr.height/2-oy0)/s0,r:sr.width*.36/s0};
+  const o=render(cur,slot,time);
+  ov.style.transform=`translate(${o.ox}px,${o.oy}px) scale(${o.s})`;ov.classList.toggle("dark",o.st.l<.5);
+  slotEl&&slotEl.classList.toggle("docked",o.st.dock>.98);
+  const sb=story.getBoundingClientRect();document.body.classList.toggle("away",sb.bottom<innerHeight*.6||sb.top>innerHeight*.3);
+  blocks.forEach(el=>{const k=seq.indexOf(el.dataset.b);if(k<0)return;let v=cur<k?cl((cur-(k-.22))/.22):cl(1-(cur-(k+.42))/.2);if(k===N-1&&cur>=k)v=1;if(k===0&&cur<=0)v=1;
+    el.style.opacity=v;el.style.transform=(el.classList.contains("c")?"translate(-50%,-50%) ":"")+`translateY(${(1-v)*22}px)`;el.classList.toggle("on",v>.6)});
+  const bi=Math.min(N-1,Math.round(cur));if(bi!==lastBi){lastBi=bi;[...scrub.children].forEach((d,i)=>d.classList.toggle("cur",i===bi));
+    [...bedL.children].forEach(li=>li.classList.toggle("now",li.dataset.b===seq[bi]))}
+}
+size();apply();requestAnimationFrame(frame);
 })();
+
 </script>
 </body></html>

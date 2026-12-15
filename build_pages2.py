@@ -184,8 +184,8 @@ def gallery():
 # ------------------------------------------------------------ EAST GOSHEN
 def about():
     body = f'''
-<section class="hero">{art("forest", "day", 490)}<div class="wrap">{crumbs("East Goshen")}<h1>East Goshen</h1></div></section>
-<section class="band birch"><div class="wrap split"><div>{h2("East Goshen")}{gk(5, "lg")}</div><div class="framed tall fade">{art("trail", "day", 491)}</div></div></section>
+<section class="hero">{art("forest", "day", 490)}<div class="wrap">{crumbs("About")}<h1>About</h1></div></section>
+<section class="band birch" id="east-goshen"><div class="wrap split"><div>{h2("East Goshen")}{gk(5, "lg")}</div><div class="framed tall fade">{art("trail", "day", 491)}</div></div></section>
 <section class="band wood-d"><div class="wrap"><div class="grid g4">{"".join(f'<div class="stat fade"><b class="n"></b>{gk(1, "sm")}</div>' for _ in range(4))}</div></div></section>
 <section class="band wood-d" id="amphitheater"><div class="wrap">
   <div class="head">{h2("See our Amphitheater")}<div class="btns amp-views"><button class="btn sm" type="button" data-view="orbit" aria-pressed="true"><span>Orbit</span></button><button class="btn sm ghost" type="button" data-view="seat" aria-pressed="false"><span>From a seat</span></button><button class="btn sm ghost" type="button" data-view="top" aria-pressed="false"><span>Top</span></button></div></div>
@@ -199,14 +199,14 @@ def about():
 <section class="band birch2"><div class="wrap"><div class="grid g3">{"".join(f'<a class="card fade" href="{h}">{art("stage", "dusk", 493 + k)}<div class="bd"><h3>{t}</h3>{gk(2)}<span class="btn sm timber" aria-hidden="true"><span>Open</span></span></div></a>' for k, (t, h) in enumerate([("Vision & Mission", "vision-mission.html"), ("Our Team", "team.html"), ("Press", "press.html")]))}</div></div></section>
 {cta_band("forest", "dusk", 499, TICKETS() + btn("Contact Us", "contact.html", "timber", "mail"))}
 '''
-    page("about.html", "East Goshen", body, "SGS East Goshen page (About), with an interactive 3D amphitheater model: hero, East Goshen and park story blocks, statistics strip, testimonial slider and links to Vision, Team and Press.")
+    page("about.html", "About", body, "SGS East Goshen page (About), with an interactive 3D amphitheater model: hero, East Goshen and park story blocks, statistics strip, testimonial slider and links to Vision, Team and Press.")
 
 
 def press():
     items = "".join(f'''<article class="press-item fade">{art("stage", "dusk", 510 + k)}<div class="bd"><div class="pub"></div><time></time><div class="bar-title sm"></div>{gk(2)}
   <div class="btns">{btn("Read article", "#", "sm", "ext", ext=True)}{btn("PDF", "#", "sm timber", "dl", ext=True)}</div></div></article>''' for k in range(6))
     body = f'''
-{page_title("Press", "East Goshen", "stage", "dusk", 509)}
+{page_title("Press", "About", "stage", "dusk", 509)}
 <section class="band birch"><div class="wrap">
   <article class="press-feature fade">{art("stage", "night", 508)}<div class="bd"><div class="pub"></div><div class="bar-title"></div>{gk(3)}<div class="btns">{btn("Read article", "#", "", "ext", ext=True)}{btn("PDF", "#", "timber", "dl", ext=True)}</div></div></article>
 </div></section>
@@ -319,3 +319,140 @@ def performance_detail():
     page("performance-detail.html", "Play", body, "SGS performance detail sub-page: play hero with audience tag, synopsis, advisory, tabbed cast and creative team bios, dates and tickets.")
 
 MORE = MORE + (performance_detail,)
+
+# ------------------------------------------------------------ 12/11/26 call: real holding copy
+NIGHTS = [("Mon", "July 12", "Story A", "Adult"), ("Tue", "July 13", "Story B", "Family"), ("Wed", "July 14", "Story C", "Adult"),
+          ("Thu", "July 15", "Story D", "Family"), ("Fri", "July 16", "Story E", "Adult"), ("Sat", "July 17", "Story F", "Family"),
+          ("Sun", "July 18", "Story A", "Adult")]
+PLAYNAME = {"Adult": "Play Two", "Family": "Play One"}
+AUD = {"Adult": "Adult audience · mature content", "Family": "General audience · family friendly"}
+DAYS = [f"{d} {dt}" for d, dt, _, _ in NIGHTS]
+RUNSHEET = [("5:00 / 5:30 pm", "Doors open · Foodie Village opens"), ("7:30 pm", "Opening act · VIP storyteller"), ("8:00 pm", "Headline show"), ("10:30 pm", "Show ends")]
+ADDRESS = "East Goshen Park Amphitheatre, East Goshen Township Park, 1661 Paoli Pike, West Chester, PA 19380"
+LINKS = [("Township map", "map"), ("East Goshen Parks & Rec", "ext"), ("East Goshen Township", "ext"), ("Friends of East Goshen", "ext")]
+
+def guide_sheet(day=DAYS[0]):
+    n = NIGHTS[DAYS.index(day)]
+    tl = "".join(f'<li><time>{t}</time><span>{escape(s)}</span></li>' for t, s in RUNSHEET)
+    return f'''<article class="sheet" aria-label="Day Guide preview">
+  <header class="sheet-h"><span class="mk"></span><div><b>Day Guide</b><span>{n[0]}, {n[1]}, 2027 · {n[2]} / {PLAYNAME[n[3]]}</span></div><span class="pg-tag">Printable · A4 / Letter</span></header>
+  <div class="sheet-map">{site_map(True)}</div>
+  <div class="sheet-b"><div><h3>Map key</h3>{legend()}</div><div><h3>Schedule of events</h3><ol class="sheet-tl">{tl}</ol></div></div>
+  <footer class="sheet-f"><span class="qr" aria-hidden="true"></span><div><small>{escape(ADDRESS)}</small></div></footer>
+</article>'''
+
+def day_guides(title="Day Guides", intro=True):
+    cards = "".join(f'''<article class="dg fade"><div class="dg-map">{site_map()}</div><div class="dg-bd"><span class="pill">{ico("cal")}<span>{d} {dt}</span></span><small>{st} · {PLAYNAME[a]} · {a}</small>
+  <div class="btns">{btn("Download PDF", "#", "sm", "dl", ext=True)}{btn("Save to phone", "#", "sm timber", "phone", ext=True)}<button class="btn sm timber" type="button" onclick="window.print()">{ico("doc")}<span>Print</span></button></div></div></article>''' for d, dt, st, a in NIGHTS)
+    return f'''<section class="band birch2" id="day-guides"><div class="wrap">
+  <div class="head">{h2(title)}<span class="pill">{ico("map")}<span>Map + schedule of events, one per night</span></span></div>
+  <div class="grid g4">{cards}</div>
+  <details class="sheet-wrap"><summary class="btn timber">{ico("doc")}<span>Preview a Day Guide</span></summary>{guide_sheet()}</details>
+</div></section>'''
+
+def season_facts():
+    return f'''<div class="grid g4">{"".join(f'<div class="stat fade"><span class="ic">{ico(i)}</span><b class="n" style="font-size:22px">{escape(a)}</b><small>{escape(b)}</small></div>' for i, a, b in [
+        ("cal", "July 12–18, 2027", "Rain dates July 19–25"), ("clock", "Doors 5:00 / 5:30 pm", "Foodie Village opens"), ("mask", "Opening acts 7:30 pm", "VIP storyteller"), ("mask", "Headline show 8–10:30 pm", "Play One or Play Two")])}</div>'''
+
+def schedule():
+    tabs = "".join(f'<button role="tab" id="t-d{i}" data-hash="day-{i+1}" aria-controls="p-d{i}" aria-selected="{str(i == 0).lower()}" tabindex="{0 if i == 0 else -1}"><b>{d}</b> {dt}</button>' for i, (d, dt, _, _) in enumerate(NIGHTS))
+    def day(i):
+        d, dt, st, a = NIGHTS[i]
+        rows = "".join(f'<li class="tl-row fade"><time>{t}</time><span class="dot"></span><div class="tl-bd"><b>{escape(s if "Opening" not in s else "Opening act · " + st)}</b>{"<small>" + PLAYNAME[a] + " · " + AUD[a] + "</small>" if "Headline" in s else ""}</div></li>' for t, s in RUNSHEET)
+        return f'''<div role="tabpanel" id="p-d{i}" aria-labelledby="t-d{i}"{"" if i == 0 else " hidden"}><div class="split top">
+  <ol class="timeline">{rows}</ol>
+  <aside class="prog"><div class="dg-map">{site_map()}</div><div class="bd">{h2("Day Guide")}<small>{d}, {dt} 2027 · map + schedule of events</small><div class="btns">{btn("Download PDF", "#", "", "dl", ext=True)}{btn("Save to phone", "#", "timber", "phone", ext=True)}</div></div></aside>
+</div></div>'''
+    strip = "".join(f'<a class="cday" href="#day-{k+1}"><span>{d}</span><b>{dt.split()[1]}</b><small>{st} / {PLAYNAME[a]}</small><small>{a}</small></a>' for k, (d, dt, st, a) in enumerate(NIGHTS))
+    body = f'''
+{page_title("Schedule / Calendar", "Plan", "stage", "dusk", 390)}
+<section class="band birch"><div class="wrap">
+  <div class="head">{h2("July 12–18, 2027")}<span class="pill">{ico("sun")}<span>Rain dates July 19–25, 2027</span></span></div>
+  {season_facts()}
+  <div class="cal-strip fade" style="margin-top:30px">{strip}</div>
+  <p><small>7 nights in a row: 4 adult (mature content) and 3 general audience (family friendly). Each night opens with a VIP storyteller. All dates TBD.</small></p>
+</div></section>
+<section class="band birch2" id="days"><div class="wrap">
+  <div class="tabs" role="tablist" aria-label="Nights">{tabs}</div>
+  {"".join(day(i) for i in range(7))}
+</div></section>
+{day_guides()}
+{cta_band("stage", "dusk", 391, TICKETS() + btn("Getting There", "getting-there.html", "timber", "pin"))}
+'''
+    page("schedule.html", "Schedule / Calendar", body, "SGS schedule: July 12-18 2027, seven nights with storyteller and play per night, run sheet and printable Day Guides.")
+
+def getting_there():
+    body = f'''
+<section class="split-hero forest"><div class="copy">{crumbs("Plan", "Getting There & Location")}<h1>Getting There &amp; Location</h1><p>{escape(ADDRESS)}</p>
+  <div class="btns">{btn("Township map", "#", "", "map", ext=True)}{btn("Directions", "#", "ghost", "ar", ext=True)}</div></div>
+  <div class="map">{art("map", "day", 410)}<span class="pinmk">{ico("pin")}</span></div></section>
+<nav class="subnav wood-d" aria-label="On this page"><div class="wrap"><a href="#address">{ico("pin")}Address</a><a href="#parking">{ico("car")}Parking</a><a href="#access">{ico("access")}Accessibility</a><a href="#site-map">{ico("map")}Site map</a></div></nav>
+<section class="band birch" id="address"><div class="wrap split">
+  <div>{h2("East Goshen Park Amphitheatre")}<div class="info"><span class="ic">{ico("pin")}</span><span>1661 Paoli Pike<br>West Chester, PA 19380</span></div>
+    <div class="btns" style="margin-top:20px">{"".join(btn(l, "#", "sm timber", i, ext=True) for l, i in LINKS)}</div></div>
+  <div class="grid g2">{"".join(f'<div class="stat fade"><span class="ic">{ico(i)}</span><b class="n" style="font-size:20px">{escape(a)}</b></div>' for i, a in [("clock", "Doors 5:00 / 5:30 pm"), ("food", "Foodie Village"), ("car", "Parking on site"), ("access", "ADA shuttle")])}</div>
+</div></section>
+<section class="band birch2" id="parking"><div class="wrap split rev">
+  <div class="framed wide fade">{art("map", "day", 411)}</div>
+  <div>{h2("Parking")}{acc_items(["Main lot", "Overflow", "Valet", "Rideshare drop-off & pick-up"])}</div>
+</div></section>
+<section class="band wood-d" id="access"><div class="wrap">
+  <div class="head">{h2("Accessibility")}</div>
+  <div class="grid g4">{"".join(f'<div class="feat fade"><span class="ic">{ico(i)}</span><b>{t}</b></div>' for i, t in [("access", "ADA shuttle"), ("car", "Accessible drop-off"), ("seat", "Accessible seating"), ("users", "Cooling tent")])}</div>
+  <div class="btns" style="margin-top:30px">{btn("Accessibility questions", "contact.html", "", "mail")}</div>
+</div></section>
+<section class="band birch" id="site-map"><div class="wrap split top">
+  <div class="sm-big">{site_map(True)}</div><div>{h2("Site map")}{legend()}</div>
+</div></section>
+{day_guides()}
+'''
+    page("getting-there.html", "Getting There & Location", body, "SGS getting there: East Goshen Park Amphitheatre address and links, parking, accessibility, site map and per-night Day Guides.")
+
+PRICES = [("VIP Cabana", "seats 4–6", "$446.00", "$667.09"), ("Adult", "", "$15.64", "$20.60"), ("Student", "21 and under", "$11.77", "$13.98"),
+          ("Senior", "65 and older", "$11.77", "$13.98"), ("Military", "", "$11.77", "$13.98")]
+
+def tickets():
+    rows = "".join(f'<tr><th scope="row">{t}{f" <small>({n})</small>" if n else ""}</th><td>{wd}</td><td>{we}</td></tr>' for t, n, wd, we in PRICES)
+    body = f'''
+<section class="hero short">{art("stage", "dusk", 420)}<div class="wrap">{crumbs("Plan", "Seating / Tickets")}<h1>Seating / Tickets</h1></div></section>
+<section class="band birch"><div class="wrap split">
+  <div class="seatmap fade" role="img" aria-label="Seating chart">
+    <div class="stage-bar">Stage</div>
+    {"".join(f'<div class="zone z{k}"><span>{n}</span></div>' for k, n in enumerate(["VIP Cabanas", "Lawn · bring a blanket or chair", "Lawn"]))}
+  </div>
+  <div>{h2("Prices")}<table class="tbl"><thead><tr><th>Ticket</th><th>Weekday</th><th>Weekend</th></tr></thead><tbody>{rows}</tbody></table>
+  <p><small>Placeholder prices, not final.</small></p></div>
+</div></section>
+<section class="band birch2"><div class="wrap">
+  <div class="grid g3">
+    <div class="feat fade"><span class="ic">{ico("ticket")}</span><b>50 free tickets every night</b><small>East Goshen Resident Lottery first; any left, first come, first served.</small></div>
+    <div class="feat fade"><span class="ic">{ico("sun")}</span><b>Weather policy</b><small>No refund if your ticket can move to another night the same week. 50% refund if it can't.</small></div>
+    <div class="feat fade"><span class="ic">{ico("cal")}</span><b>Exchanges</b><small>Pending availability, with upgrade charges for higher-demand nights.</small></div>
+  </div>
+</div></section>
+<section class="band birch" id="buy"><div class="wrap">
+  <div class="head">{h2("Buy Tickets")}<span class="pill">{ico("shield")}<span>Ticket platform — vendor TBD</span></span></div>
+  <div class="embed fade"><div class="embed-bar"><i></i><i></i><i></i></div><div class="embed-in">{ico("ticket")}<div class="btns" style="justify-content:center">{btn("Resident lottery", "#", "timber", "users")}{btn("Continue to checkout", "#", "", "ext", ext=True)}</div></div></div>
+</div></section>
+<section class="band birch2"><div class="wrap">{h2("Ticket FAQs")}{acc_items(["Free resident tickets", "Rain & weather", "Exchanges & upgrades", "Cabanas"])}<div class="btns" style="margin-top:24px">{btn("All FAQs", "faqs.html", "timber", "ar")}</div></div></section>
+'''
+    page("tickets.html", "Seating / Tickets", body, "SGS tickets: cabanas and lawn seating, weekday and weekend prices, 50 free resident tickets nightly, weather and exchange policy, checkout.")
+
+def vote():
+    cards = "".join(f'''<label class="vote"><input type="radio" name="prod" value="{k}" aria-label="Production {k.upper()}">
+  <div class="card"><span class="tick">{ico("check")}</span>{art("poster", "dusk", 90 + n, "", "aspect-ratio:3/4")}<div class="bd"><b>Production {k.upper()}</b><div class="bar"><b></b></div></div></div></label>''' for n, k in enumerate("abcd"))
+    body = f'''
+{page_title("Vote", "Explore", "poster", "dusk", 95)}
+<section class="band birch" id="vote"><div class="wrap">
+  <div class="head">{h2("What should we stage next?")}<span class="pill">{ico("vote")}<span>One vote per person</span></span></div>
+  <form class="voteform" aria-label="Vote for a production"><fieldset style="border:0;margin:0;padding:0"><legend class="sr">Productions</legend><div class="grid g4">{cards}</div></fieldset>
+  <div class="row2" style="max-width:640px;margin-top:26px">{fld("Email", "email", True, auto="email")}{fld("ZIP code", auto="postal-code")}</div>
+  <label class="chk"><input type="checkbox"><span>East Goshen resident</span></label>
+  <div class="btns" style="margin-top:24px"><button class="btn" type="submit" disabled>{ico("vote")}<span>Cast vote</span></button>
+    <span class="thanks pill" hidden role="status" style="font-size:16px;padding:12px 18px">{ico("check")}<span>Vote counted</span></span></div></form>
+</div></section>
+{cta_band("stage", "dusk", 96, btn("Get Involved", "get-involved.html", "", "ar") + btn("Newsletter", "contact.html#newsletter", "timber", "mail"))}
+'''
+    page("vote.html", "Vote", body, "SGS voting page: pick the next production, email and residency, live results bars.")
+
+MORE = tuple({"schedule": schedule, "getting_there": getting_there, "tickets": tickets}.get(f.__name__, f) for f in MORE) + (vote,)

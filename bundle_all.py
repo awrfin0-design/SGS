@@ -8,7 +8,7 @@ ROOT = Path(__file__).parent
 SITE, DEL = ROOT / "website", ROOT / "deliverables"
 CSS = (SITE / "assets/site.css").read_text()
 SITEJS = (SITE / "assets/site.js").read_text()
-LIVE = ["index", "get-involved", "partners", "about", "vision-mission", "team", "contact", "tickets",
+LIVE = ["index", "get-involved", "partners", "about", "vision-mission", "team", "contact", "vote", "tickets",
         "privacy", "terms", "cookies", "modules", "404"]
 PREVIEW = [("schedule", "Schedule / Calendar"), ("getting-there", "Getting There & Location"), ("dining", "Dining"), ("faqs", "FAQs"),
            ("performances", "Performances"), ("performance-detail", "Performance detail (sub-page)"), ("gallery", "Gallery"), ("press", "Press")]
@@ -54,5 +54,4 @@ def bundle(setname, out):
     (DEL / out).write_text(html)
     print(out, len(html) // 1024, "KB")
 
-bundle("Classic Wireframes", "Classic Wireframes.html")
 bundle("Scrolly Telling", "Scrolly Telling.html")

@@ -54,9 +54,9 @@ NAV = [
     ("Plan", [("Schedule / Calendar", "schedule.html", 2), ("Getting There & Location", "getting-there.html", 2),
               ("Seating / Tickets", "tickets.html", 2), ("Dining", "dining.html", 2), ("FAQs", "faqs.html", 2)], ("dining", "golden", 4)),
     ("Explore", [("Performances", "performances.html", 2), ("Get Involved", "get-involved.html", 1),
-                 ("Partners & Supporters", "partners.html", 1), ("Gallery", "gallery.html", 3)], ("stage", "dusk", 5)),
-    ("East Goshen", [("About", "about.html", 1), ("Vision & Mission", "vision-mission.html", 1), ("Our Team", "team.html", 1),
-               ("Contact Us", "contact.html", 1), ("Press", "press.html", 3),
+                 ("Partners & Supporters", "partners.html", 1), ("Vote", "vote.html", 1), ("Gallery", "gallery.html", 3)], ("stage", "dusk", 5)),
+    ("About", [("About", "about.html", 1), ("East Goshen", "about.html#east-goshen", 1), ("Vision & Mission", "vision-mission.html", 1),
+               ("Our Team", "team.html", 1), ("Contact Us", "contact.html", 1), ("Press", "press.html", 3),
                ("Privacy Policy", "privacy.html", 1)], ("trail", "day", 6)),
 ]
 
@@ -311,7 +311,7 @@ def get_involved():
 <nav class="subnav wood-d" aria-label="On this page"><div class="wrap">{subnav}</div></nav>
 
 <section class="band birch" id="vote"><div class="wrap">
-  <div class="head">{h2("Vote")}</div>
+  <div class="head">{h2("Vote")}{btn("Full voting page", "vote.html", "timber", "ar")}</div>
   <form class="voteform" aria-label="Vote for a production"><fieldset style="border:0;margin:0;padding:0"><legend class="sr">Productions</legend><div class="grid g3">{votes}</div></fieldset>
   <div class="btns" style="margin-top:30px"><button class="btn" type="submit" disabled>{ico("vote")}<span>Cast vote</span></button>
     <span class="thanks pill" hidden role="status" style="font-size:16px;padding:12px 18px">{ico("check")}<span>Vote counted</span></span></div></form>
@@ -358,7 +358,7 @@ def partners():
 
 def vision():
     body = f'''
-<section class="hero">{art("forest", "dusk", 130)}<div class="wrap">{crumbs("East Goshen", "Vision & Mission")}<h1>Vision &amp; Mission</h1></div></section>
+<section class="hero">{art("forest", "dusk", 130)}<div class="wrap">{crumbs("About", "Vision & Mission")}<h1>Vision &amp; Mission</h1></div></section>
 <section class="band birch"><div class="wrap split"><div class="framed tall fade">{art("trail", "day", 131)}</div><div>{h2("Vision")}{gk(5, "lg")}</div></div></section>
 <section class="band forest2">{edge("#203328")}<div class="wrap"><div class="center fade">{gk(3, "lg c")}</div></div></section>
 <section class="band birch2"><div class="wrap split rev"><div class="framed tall fade">{art("stage", "dusk", 132)}</div><div>{h2("Mission")}{gk(5, "lg")}</div></div></section>
@@ -373,7 +373,7 @@ def team():
     def grid(start, n):
         return '<div class="grid g4">' + "".join(f'<button class="person fade" type="button" data-seed="{start + k}" aria-haspopup="dialog" aria-label="Open bio">{art("portrait", "dusk", start + k)}{gk(2)}<span class="more">{ico("plus")}Bio</span></button>' for k in range(n)) + "</div>"
     body = f'''
-{page_title("Our Team", "East Goshen", "forest", "golden", 140)}
+{page_title("Our Team", "About", "forest", "golden", 140)}
 <section class="band birch"><div class="wrap">{h2("Executive")}{grid(300, 4)}</div></section>
 <section class="band birch2">{edge("#e6dac3")}<div class="wrap">{h2("Administration")}{grid(310, 4)}</div></section>
 {cta_band("stage", "dusk", 141, btn("Work with us", "get-involved.html#work", "", "work") + btn("Contact Us", "contact.html", "timber", "mail"))}
@@ -388,7 +388,7 @@ def team():
 def contact():
     types = ["General", "Tickets", "Partnerships & sponsorship", "Press & media", "Get involved", "Accessibility", "Other"]
     body = f'''
-{page_title("Contact Us", "East Goshen", "trail", "day", 150)}
+{page_title("Contact Us", "About", "trail", "day", 150)}
 <section class="band birch"><div class="wrap split top" style="grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)">
   <form class="form" aria-label="Contact form">
     <div class="row2">{fld("First name", req=True, auto="given-name")}{fld("Last name", req=True, auto="family-name")}</div>
