@@ -7,9 +7,9 @@ reordered, hidden and replayed live. Imported by make_deliverables.py.
 from pathlib import Path
 
 HERE = Path(__file__).parent
-NIGHTS = [("Mon", "July 12", "Story A", "Adult"), ("Tue", "July 13", "Story B", "Family"), ("Wed", "July 14", "Story C", "Adult"),
-          ("Thu", "July 15", "Story D", "Family"), ("Fri", "July 16", "Story E", "Adult"), ("Sat", "July 17", "Story F", "Family"),
-          ("Sun", "July 18", "Story A", "Adult")]
+NIGHTS = [("Mon", "July 12", "Story A", "Family"), ("Tue", "July 13", "Story B", "Adult"), ("Wed", "July 14", "Story C", "Family"),
+          ("Thu", "July 15", "Story D", "Adult"), ("Fri", "July 16", "Story E", "Family"), ("Sat", "July 17", "Story F", "Adult"),
+          ("Sun", "July 18", "Story A", "Family")]
 EXPLORE = [("Performances", "performances.html", 0), ("Food &amp; Beverage", "dining.html", 0), ("Get Involved", "get-involved.html", 1),
            ("Vision &amp; Mission", "vision-mission.html", 1), ("Our Team", "team.html", 1), ("Partners &amp; Supporters", "partners.html", 1),
            ("East Goshen", "about.html#east-goshen", 1), ("Gallery", "gallery.html", 0), ("Press", "press.html", 0)]
@@ -65,7 +65,7 @@ def overlay():
 
   <div class="b c" data-b="plays" style="left:620px;top:95px;width:1100px;text-align:center">
     <h2 class="h">Seven nights, two plays</h2>
-    <div class="chips" role="group" aria-label="Filter nights"><button class="chip on" data-f="all">All 7</button><button class="chip" data-f="Adult">Adult · 4</button><button class="chip" data-f="Family">Family · 3</button></div>
+    <div class="chips" role="group" aria-label="Filter nights"><button class="chip on" data-f="all">All 7</button><button class="chip" data-f="Adult">Adult · 3</button><button class="chip" data-f="Family">Family · 4</button></div>
   </div>
   <div class="b" data-b="plays" style="left:0;top:180px;width:1240px;height:560px">
     <div class="pcar" id="pcar">{"".join(card(i, n) for i, n in enumerate(NIGHTS))}</div>

@@ -321,9 +321,9 @@ def performance_detail():
 MORE = MORE + (performance_detail,)
 
 # ------------------------------------------------------------ 12/11/26 call: real holding copy
-NIGHTS = [("Mon", "July 12", "Story A", "Adult"), ("Tue", "July 13", "Story B", "Family"), ("Wed", "July 14", "Story C", "Adult"),
-          ("Thu", "July 15", "Story D", "Family"), ("Fri", "July 16", "Story E", "Adult"), ("Sat", "July 17", "Story F", "Family"),
-          ("Sun", "July 18", "Story A", "Adult")]
+NIGHTS = [("Mon", "July 12", "Story A", "Family"), ("Tue", "July 13", "Story B", "Adult"), ("Wed", "July 14", "Story C", "Family"),
+          ("Thu", "July 15", "Story D", "Adult"), ("Fri", "July 16", "Story E", "Family"), ("Sat", "July 17", "Story F", "Adult"),
+          ("Sun", "July 18", "Story A", "Family")]
 PLAYNAME = {"Adult": "Play Two", "Family": "Play One"}
 AUD = {"Adult": "Adult audience · mature content", "Family": "General audience · family friendly"}
 DAYS = [f"{d} {dt}" for d, dt, _, _ in NIGHTS]
@@ -370,7 +370,7 @@ def schedule():
   <div class="head">{h2("July 12–18, 2027")}<span class="pill">{ico("sun")}<span>Rain dates July 19–25, 2027</span></span></div>
   {season_facts()}
   <div class="cal-strip fade" style="margin-top:30px">{strip}</div>
-  <p><small>7 nights in a row: 4 adult (mature content) and 3 general audience (family friendly). Each night opens with a VIP storyteller. All dates TBD.</small></p>
+  <p><small>7 nights in a row: 4 general audience (family friendly) and 3 adult (mature content). Each night opens with a VIP storyteller. All dates TBD.</small></p>
 </div></section>
 <section class="band birch2" id="days"><div class="wrap">
   <div class="tabs" role="tablist" aria-label="Nights">{tabs}</div>
