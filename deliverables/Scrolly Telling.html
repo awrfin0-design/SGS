@@ -691,6 +691,36 @@ body.away .scrub,body.nostory .scrub,body.nostory .bed{opacity:0;pointer-events:
 .hdr .logo.docked{background:radial-gradient(circle,currentColor 0 11%,transparent 12% 42%,currentColor 43% 60%,transparent 61%);transition:background .3s}
 @media (max-width:700px){.bed-l li{grid-template-columns:auto 40px 1fr auto}.bed-l .ud{display:none}}
 @media (prefers-reduced-motion:reduce){#story .pc,#story .pc-in{transition:none}}
+
+/* full-bleed nights carousel */
+#story .pfull{position:absolute;inset:0;overflow:hidden;background:var(--pb);color:var(--pk);transition:background .9s var(--ease),color .6s;touch-action:pan-y;user-select:none}
+#story .pf-track{position:absolute;top:0;bottom:0;left:0;display:flex;gap:18px;transition:transform .9s var(--ease);will-change:transform}
+#story .ps{position:relative;flex:0 0 calc(100vw - 110px);height:100%;overflow:hidden;color:var(--pk);cursor:pointer;transition:filter .9s,transform .9s var(--ease)}
+#story .ps.prev,#story .ps.next{filter:brightness(.7) saturate(.8);transform:scale(.94)}
+#story .ps.act{cursor:default}
+#story .ps-sky{position:absolute;inset:0;width:100%;height:100%}
+#story .ps .hl1,#story .ps .hl2,#story .ps .hl3,#story .ps-sun{transition:transform 1.4s var(--ease)}
+#story .ps.prev .hl3,#story .ps.next .hl3{transform:translateX(80px)}#story .ps.prev .hl2,#story .ps.next .hl2{transform:translateX(40px)}
+#story .ps.prev .ps-sun,#story .ps.next .ps-sun{transform:translateY(140px)}
+#story .tw{animation:tw 2.8s ease-in-out infinite}@keyframes tw{50%{opacity:.2}}
+#story .ps-c{position:absolute;left:clamp(28px,7vw,120px);bottom:clamp(70px,13vh,140px);max-width:640px;opacity:0;transform:translateY(30px);transition:opacity .6s .25s,transform .9s .25s var(--ease)}
+#story .ps.act .ps-c{opacity:1;transform:none}
+#story .ps-tag{display:inline-block;border:1.5px solid currentColor;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+#story .ps-d{margin:18px 0 4px;font-size:clamp(15px,1.4vw,20px);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+#story .ps-t{margin:0;font-size:clamp(56px,9vw,140px);font-weight:900;line-height:.92;letter-spacing:-.03em}
+#story .ps-s{margin:14px 0 0;font-size:clamp(15px,1.3vw,19px);opacity:.85}
+#story .ps-run{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin:22px 0;padding:0;font-size:15px}
+#story .ps-run b{display:block;font-size:22px}
+#story .ps .btn{--bg:var(--pk);--fg:var(--pb);--hv:var(--pb);--hf:var(--pk);border-color:var(--pk)}
+#story .ps-lk{font-size:14px;opacity:.6}
+#story .pf-top{position:absolute;top:22px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;z-index:2;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+#story .pfull .chip.on{background:var(--pk);color:var(--pb);border-color:var(--pk)}
+#story .pf-bot{position:absolute;bottom:24px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:16px;z-index:2}
+#story .pf-ar{width:50px;height:50px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:26px;cursor:pointer;transition:background .25s,color .25s}
+#story .pf-ar:hover{background:var(--pk);color:var(--pb)}
+#story .pfull .pdots{display:flex;gap:9px}#story .pfull .pdots button{width:9px;height:9px;padding:0;border-radius:50%;border:1.5px solid currentColor;background:transparent;cursor:pointer;transition:transform .3s,background .3s}
+#story .pfull .pdots button.on{background:currentColor;transform:scale(1.35)}
+@media (max-width:700px){#story .ps{flex-basis:calc(100vw - 44px)}#story .pf-top{top:68px}#story .pf-top b{display:none}}
 </style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -707,7 +737,117 @@ body.away .scrub,body.nostory .scrub,body.nostory .bed{opacity:0;pointer-events:
 <div class="pg" data-pg="home">
 <section id="story" aria-label="Homepage story">
   <div class="stage"><canvas id="cv" aria-hidden="true"></canvas>
-    <div class="ov" id="ov">
+    <div class="pfull b" data-b="plays" id="pfull">
+  <div class="pf-track" id="pcar"><article class="ps" data-i="0" data-aud="Family" style="--pk:#2a0f12;--pb:#ff8a6b" aria-label="Mon July 12">
+  <svg class="ps-sky" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf9e"/><stop offset="1" stop-color="#ff8a6b"/></linearGradient></defs>
+    <rect width="1600" height="900" fill="url(#g0)"/>
+    <circle class="ps-sun" cx="1150" cy="260" r="90" fill="#fff3c4"/>
+    <path class="hl1" fill="#e0705c" d="M-200 1000 L-200 640 L-200 683 L-160 676 L-120 668 L-80 659 L-40 650 L0 640 L40 630 L80 621 L120 612 L160 604 L200 597 L240 591 L280 586 L320 583 L360 581 L400 580 L440 581 L480 584 L520 588 L560 593 L600 599 L640 607 L680 615 L720 624 L760 634 L800 644 L840 653 L880 662 L920 671 L960 679 L1000 685 L1040 691 L1080 695 L1120 698 L1160 700 L1200 700 L1240 698 L1280 695 L1320 691 L1360 685 L1400 678 L1440 670 L1480 661 L1520 652 L1560 643 L1600 633 L1640 624 L1680 615 L1720 606 L1760 599 L1800 592 L1800 1000Z"/><path class="hl2" fill="#c4524a" d="M-200 1000 L-200 720 L-200 764 L-160 761 L-120 754 L-80 744 L-40 732 L0 720 L40 708 L80 696 L120 686 L160 679 L200 676 L240 675 L280 678 L320 685 L360 694 L400 705 L440 717 L480 730 L520 742 L560 752 L600 759 L640 764 L680 765 L720 763 L760 757 L800 748 L840 738 L880 726 L920 713 L960 701 L1000 690 L1040 682 L1080 677 L1120 675 L1160 677 L1200 682 L1240 689 L1280 700 L1320 712 L1360 724 L1400 736 L1440 747 L1480 756 L1520 762 L1560 765 L1600 764 L1640 760 L1680 752 L1720 743 L1760 731 L1800 718 L1800 1000Z"/><path class="hl3" fill="#8f3a3d" d="M-200 1000 L-200 800 L-200 828 L-160 834 L-120 834 L-80 827 L-40 815 L0 800 L40 785 L80 773 L120 766 L160 766 L200 772 L240 783 L280 798 L320 813 L360 826 L400 833 L440 835 L480 830 L520 819 L560 804 L600 789 L640 776 L680 767 L720 765 L760 769 L800 780 L840 794 L880 809 L920 822 L960 832 L1000 835 L1040 832 L1080 822 L1120 809 L1160 793 L1200 779 L1240 769 L1280 765 L1320 768 L1360 776 L1400 789 L1440 805 L1480 819 L1520 830 L1560 835 L1600 833 L1640 825 L1680 813 L1720 798 L1760 783 L1800 772 L1800 1000Z"/>
+  </svg>
+  <div class="ps-c">
+    <span class="ps-tag">Family · general audience</span>
+    <p class="ps-d">Mon · July 12, 2027</p>
+    <h3 class="ps-t">Play One</h3>
+    <p class="ps-s">Title TBA · pre-show storyteller Story A · <i>Coral dawn</i></p>
+    <ul class="ps-run"><li><b>5:00 / 5:30</b>Doors &amp; Foodie Village</li><li><b>7:30</b>Opening act · Story A</li><li><b>8:00–10:30</b>Play One</li></ul>
+    <div class="row"><a class="btn" href="#tickets">Buy Tickets</a><span class="ps-lk">Performance details<span class="lock" aria-hidden="true"></span></span></div>
+  </div>
+</article><article class="ps" data-i="1" data-aud="Adult" style="--pk:#f1ecff;--pb:#4b2a8c" aria-label="Tue July 13">
+  <svg class="ps-sky" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120b3a"/><stop offset="1" stop-color="#4b2a8c"/></linearGradient></defs>
+    <rect width="1600" height="900" fill="url(#g1)"/><circle cx="0" cy="0" r="1.0" fill="#e9e4ff" class="tw" style="animation-delay:0.0s"/><circle cx="97" cy="53" r="1.6" fill="#e9e4ff" class="tw" style="animation-delay:0.4s"/><circle cx="194" cy="106" r="2.2" fill="#e9e4ff" class="tw" style="animation-delay:0.8s"/><circle cx="291" cy="159" r="1.0" fill="#e9e4ff" class="tw" style="animation-delay:1.2000000000000002s"/><circle cx="388" cy="212" r="1.6" fill="#e9e4ff" class="tw" style="animation-delay:1.6s"/><circle cx="485" cy="265" r="2.2" fill="#e9e4ff" class="tw" style="animation-delay:2.0s"/><circle cx="582" cy="318" r="1.0" fill="#e9e4ff" class="tw" style="animation-delay:2.4000000000000004s"/><circle cx="679" cy="371" r="1.6" fill="#e9e4ff" class="tw" style="animation-delay:0.0s"/><circle cx="776" cy="4" r="2.2" fill="#e9e4ff" class="tw" style="animation-delay:0.4s"/><circle cx="873" cy="57" r="1.0" fill="#e9e4ff" class="tw" style="animation-delay:0.8s"/><circle cx="970" cy="110" r="1.6" fill="#e9e4ff" class="tw" style="animation-delay:1.2000000000000002s"/><circle cx="1067" cy="163" r="2.2" fill="#e9e4ff" class="tw" style="animation-delay:1.6s"/><circle cx="1164" cy="216" r="1.0" fill="#e9e4ff" class="tw" style="animation-delay:2.0s"/><circle cx="1261" cy="269" r="1.6" fill="#e9e4ff" class="tw" style="animation-delay:2.4000000000000004s"/><circle cx="1358" cy="322" r="2.2" fill="#e9e4ff" class="tw" style="animation-delay:0.0s"/><circle cx="1455" cy="375" r="1.0" fill="#e9e4ff" class="tw" style="animation-delay:0.4s"/><circle cx="1552" cy="8" r="1.6" fill="#e9e4ff" class="tw" style="animation-delay:0.8s"/><circle cx="49" cy="61" r="2.2" fill="#e9e4ff" class="tw" style="animation-delay:1.2000000000000002s"/><circle cx="146" cy="114" r="1.0" fill="#e9e4ff" class="tw" style="animation-delay:1.6s"/><circle cx="243" cy="167" r="1.6" fill="#e9e4ff" class="tw" style="animation-delay:2.0s"/><circle cx="340" cy="220" r="2.2" fill="#e9e4ff" class="tw" style="animation-delay:2.4000000000000004s"/><circle cx="437" cy="273" r="1.0" fill="#e9e4ff" class="tw" style="animation-delay:0.0s"/><circle cx="534" cy="326" r="1.6" fill="#e9e4ff" class="tw" style="animation-delay:0.4s"/><circle cx="631" cy="379" r="2.2" fill="#e9e4ff" class="tw" style="animation-delay:0.8s"/><circle cx="728" cy="12" r="1.0" fill="#e9e4ff" class="tw" style="animation-delay:1.2000000000000002s"/><circle cx="825" cy="65" r="1.6" fill="#e9e4ff" class="tw" style="animation-delay:1.6s"/><circle cx="922" cy="118" r="2.2" fill="#e9e4ff" class="tw" style="animation-delay:2.0s"/><circle cx="1019" cy="171" r="1.0" fill="#e9e4ff" class="tw" style="animation-delay:2.4000000000000004s"/><circle cx="1116" cy="224" r="1.6" fill="#e9e4ff" class="tw" style="animation-delay:0.0s"/><circle cx="1213" cy="277" r="2.2" fill="#e9e4ff" class="tw" style="animation-delay:0.4s"/><circle cx="1310" cy="330" r="1.0" fill="#e9e4ff" class="tw" style="animation-delay:0.8s"/><circle cx="1407" cy="383" r="1.6" fill="#e9e4ff" class="tw" style="animation-delay:1.2000000000000002s"/><circle cx="1504" cy="16" r="2.2" fill="#e9e4ff" class="tw" style="animation-delay:1.6s"/><circle cx="1" cy="69" r="1.0" fill="#e9e4ff" class="tw" style="animation-delay:2.0s"/><circle cx="98" cy="122" r="1.6" fill="#e9e4ff" class="tw" style="animation-delay:2.4000000000000004s"/><circle cx="195" cy="175" r="2.2" fill="#e9e4ff" class="tw" style="animation-delay:0.0s"/><circle cx="292" cy="228" r="1.0" fill="#e9e4ff" class="tw" style="animation-delay:0.4s"/><circle cx="389" cy="281" r="1.6" fill="#e9e4ff" class="tw" style="animation-delay:0.8s"/><circle cx="486" cy="334" r="2.2" fill="#e9e4ff" class="tw" style="animation-delay:1.2000000000000002s"/><circle cx="583" cy="387" r="1.0" fill="#e9e4ff" class="tw" style="animation-delay:1.6s"/>
+    <circle class="ps-sun" cx="1090" cy="300" r="60" fill="#e9e4ff"/>
+    <path class="hl1" fill="#3a2478" d="M-200 1000 L-200 640 L-200 628 L-160 619 L-120 610 L-80 602 L-40 595 L0 590 L40 585 L80 582 L120 580 L160 580 L200 582 L240 584 L280 589 L320 594 L360 601 L400 609 L440 618 L480 627 L520 636 L560 646 L600 655 L640 664 L680 673 L720 680 L760 687 L800 692 L840 696 L880 699 L920 700 L960 700 L1000 698 L1040 694 L1080 689 L1120 683 L1160 676 L1200 668 L1240 659 L1280 650 L1320 640 L1360 631 L1400 621 L1440 612 L1480 604 L1520 597 L1560 591 L1600 586 L1640 583 L1680 581 L1720 580 L1760 581 L1800 584 L1800 1000Z"/><path class="hl2" fill="#2a1a5c" d="M-200 1000 L-200 720 L-200 695 L-160 685 L-120 679 L-80 675 L-40 675 L0 679 L40 686 L80 695 L120 707 L160 719 L200 731 L240 743 L280 753 L320 760 L360 764 L400 765 L440 762 L480 756 L520 747 L560 736 L600 724 L640 711 L680 699 L720 689 L760 681 L800 676 L840 675 L880 677 L920 683 L960 691 L1000 701 L1040 714 L1080 726 L1120 738 L1160 749 L1200 757 L1240 763 L1280 765 L1320 764 L1360 759 L1400 751 L1440 741 L1480 729 L1520 717 L1560 704 L1600 693 L1640 684 L1680 678 L1720 675 L1760 676 L1800 680 L1800 1000Z"/><path class="hl3" fill="#160d36" d="M-200 1000 L-200 800 L-200 775 L-160 767 L-120 765 L-80 770 L-40 781 L0 795 L40 810 L80 824 L120 832 L160 835 L200 831 L240 821 L280 807 L320 792 L360 778 L400 769 L440 765 L480 768 L520 777 L560 791 L600 806 L640 820 L680 830 L720 835 L760 833 L800 824 L840 811 L880 796 L920 782 L960 771 L1000 765 L1040 767 L1080 774 L1120 787 L1160 802 L1200 817 L1240 828 L1280 834 L1320 834 L1360 827 L1400 815 L1440 800 L1480 785 L1520 773 L1560 766 L1600 766 L1640 772 L1680 783 L1720 798 L1760 813 L1800 825 L1800 1000Z"/>
+  </svg>
+  <div class="ps-c">
+    <span class="ps-tag">Adult · mature content</span>
+    <p class="ps-d">Tue · July 13, 2027</p>
+    <h3 class="ps-t">Play Two</h3>
+    <p class="ps-s">Title TBA · pre-show storyteller Story B · <i>Violet night</i></p>
+    <ul class="ps-run"><li><b>5:00 / 5:30</b>Doors &amp; Foodie Village</li><li><b>7:30</b>Opening act · Story B</li><li><b>8:00–10:30</b>Play Two</li></ul>
+    <div class="row"><a class="btn" href="#tickets">Buy Tickets</a><span class="ps-lk">Performance details<span class="lock" aria-hidden="true"></span></span></div>
+  </div>
+</article><article class="ps" data-i="2" data-aud="Family" style="--pk:#14280f;--pb:#a9cf8f" aria-label="Wed July 14">
+  <svg class="ps-sky" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3f0c9"/><stop offset="1" stop-color="#a9cf8f"/></linearGradient></defs>
+    <rect width="1600" height="900" fill="url(#g2)"/>
+    <circle class="ps-sun" cx="1030" cy="340" r="90" fill="#fffbe0"/>
+    <path class="hl1" fill="#7fae6c" d="M-200 1000 L-200 640 L-200 584 L-160 581 L-120 580 L-80 580 L-40 582 L0 585 L40 590 L80 596 L120 603 L160 611 L200 620 L240 629 L280 639 L320 648 L360 658 L400 667 L440 675 L480 682 L520 688 L560 693 L600 697 L640 699 L680 700 L720 699 L760 697 L800 693 L840 688 L880 681 L920 674 L960 666 L1000 657 L1040 647 L1080 638 L1120 628 L1160 619 L1200 610 L1240 602 L1280 595 L1320 590 L1360 585 L1400 582 L1440 580 L1480 580 L1520 582 L1560 584 L1600 589 L1640 594 L1680 601 L1720 609 L1760 617 L1800 627 L1800 1000Z"/><path class="hl2" fill="#5d8f54" d="M-200 1000 L-200 720 L-200 697 L-160 708 L-120 721 L-80 733 L-40 745 L0 754 L40 761 L80 764 L120 765 L160 761 L200 755 L240 746 L280 734 L320 722 L360 709 L400 698 L440 688 L480 680 L520 676 L560 675 L600 678 L640 684 L680 692 L720 703 L760 715 L800 728 L840 740 L880 750 L920 758 L960 763 L1000 765 L1040 763 L1080 758 L1120 750 L1160 739 L1200 727 L1240 715 L1280 703 L1320 692 L1360 683 L1400 678 L1440 675 L1480 676 L1520 681 L1560 688 L1600 698 L1640 710 L1680 722 L1720 735 L1760 746 L1800 755 L1800 1000Z"/><path class="hl3" fill="#3b6440" d="M-200 1000 L-200 800 L-200 821 L-160 831 L-120 835 L-80 832 L-40 823 L0 810 L40 795 L80 780 L120 770 L160 765 L200 767 L240 775 L280 788 L320 803 L360 818 L400 829 L440 835 L480 834 L520 826 L560 814 L600 799 L640 784 L680 772 L720 766 L760 766 L800 772 L840 784 L880 799 L920 814 L960 826 L1000 834 L1040 835 L1080 829 L1120 818 L1160 803 L1200 788 L1240 775 L1280 767 L1320 765 L1360 770 L1400 780 L1440 795 L1480 810 L1520 823 L1560 832 L1600 835 L1640 831 L1680 821 L1720 807 L1760 792 L1800 778 L1800 1000Z"/>
+  </svg>
+  <div class="ps-c">
+    <span class="ps-tag">Family · general audience</span>
+    <p class="ps-d">Wed · July 14, 2027</p>
+    <h3 class="ps-t">Play One</h3>
+    <p class="ps-s">Title TBA · pre-show storyteller Story C · <i>Sage meadow</i></p>
+    <ul class="ps-run"><li><b>5:00 / 5:30</b>Doors &amp; Foodie Village</li><li><b>7:30</b>Opening act · Story C</li><li><b>8:00–10:30</b>Play One</li></ul>
+    <div class="row"><a class="btn" href="#tickets">Buy Tickets</a><span class="ps-lk">Performance details<span class="lock" aria-hidden="true"></span></span></div>
+  </div>
+</article><article class="ps" data-i="3" data-aud="Adult" style="--pk:#ffe9e4;--pb:#7a1020" aria-label="Thu July 15">
+  <svg class="ps-sky" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0508"/><stop offset="1" stop-color="#7a1020"/></linearGradient></defs>
+    <rect width="1600" height="900" fill="url(#g3)"/><circle cx="0" cy="0" r="1.0" fill="#ffd2c2" class="tw" style="animation-delay:0.0s"/><circle cx="97" cy="53" r="1.6" fill="#ffd2c2" class="tw" style="animation-delay:0.4s"/><circle cx="194" cy="106" r="2.2" fill="#ffd2c2" class="tw" style="animation-delay:0.8s"/><circle cx="291" cy="159" r="1.0" fill="#ffd2c2" class="tw" style="animation-delay:1.2000000000000002s"/><circle cx="388" cy="212" r="1.6" fill="#ffd2c2" class="tw" style="animation-delay:1.6s"/><circle cx="485" cy="265" r="2.2" fill="#ffd2c2" class="tw" style="animation-delay:2.0s"/><circle cx="582" cy="318" r="1.0" fill="#ffd2c2" class="tw" style="animation-delay:2.4000000000000004s"/><circle cx="679" cy="371" r="1.6" fill="#ffd2c2" class="tw" style="animation-delay:0.0s"/><circle cx="776" cy="4" r="2.2" fill="#ffd2c2" class="tw" style="animation-delay:0.4s"/><circle cx="873" cy="57" r="1.0" fill="#ffd2c2" class="tw" style="animation-delay:0.8s"/><circle cx="970" cy="110" r="1.6" fill="#ffd2c2" class="tw" style="animation-delay:1.2000000000000002s"/><circle cx="1067" cy="163" r="2.2" fill="#ffd2c2" class="tw" style="animation-delay:1.6s"/><circle cx="1164" cy="216" r="1.0" fill="#ffd2c2" class="tw" style="animation-delay:2.0s"/><circle cx="1261" cy="269" r="1.6" fill="#ffd2c2" class="tw" style="animation-delay:2.4000000000000004s"/><circle cx="1358" cy="322" r="2.2" fill="#ffd2c2" class="tw" style="animation-delay:0.0s"/><circle cx="1455" cy="375" r="1.0" fill="#ffd2c2" class="tw" style="animation-delay:0.4s"/><circle cx="1552" cy="8" r="1.6" fill="#ffd2c2" class="tw" style="animation-delay:0.8s"/><circle cx="49" cy="61" r="2.2" fill="#ffd2c2" class="tw" style="animation-delay:1.2000000000000002s"/><circle cx="146" cy="114" r="1.0" fill="#ffd2c2" class="tw" style="animation-delay:1.6s"/><circle cx="243" cy="167" r="1.6" fill="#ffd2c2" class="tw" style="animation-delay:2.0s"/><circle cx="340" cy="220" r="2.2" fill="#ffd2c2" class="tw" style="animation-delay:2.4000000000000004s"/><circle cx="437" cy="273" r="1.0" fill="#ffd2c2" class="tw" style="animation-delay:0.0s"/><circle cx="534" cy="326" r="1.6" fill="#ffd2c2" class="tw" style="animation-delay:0.4s"/><circle cx="631" cy="379" r="2.2" fill="#ffd2c2" class="tw" style="animation-delay:0.8s"/><circle cx="728" cy="12" r="1.0" fill="#ffd2c2" class="tw" style="animation-delay:1.2000000000000002s"/><circle cx="825" cy="65" r="1.6" fill="#ffd2c2" class="tw" style="animation-delay:1.6s"/><circle cx="922" cy="118" r="2.2" fill="#ffd2c2" class="tw" style="animation-delay:2.0s"/><circle cx="1019" cy="171" r="1.0" fill="#ffd2c2" class="tw" style="animation-delay:2.4000000000000004s"/><circle cx="1116" cy="224" r="1.6" fill="#ffd2c2" class="tw" style="animation-delay:0.0s"/><circle cx="1213" cy="277" r="2.2" fill="#ffd2c2" class="tw" style="animation-delay:0.4s"/><circle cx="1310" cy="330" r="1.0" fill="#ffd2c2" class="tw" style="animation-delay:0.8s"/><circle cx="1407" cy="383" r="1.6" fill="#ffd2c2" class="tw" style="animation-delay:1.2000000000000002s"/><circle cx="1504" cy="16" r="2.2" fill="#ffd2c2" class="tw" style="animation-delay:1.6s"/><circle cx="1" cy="69" r="1.0" fill="#ffd2c2" class="tw" style="animation-delay:2.0s"/><circle cx="98" cy="122" r="1.6" fill="#ffd2c2" class="tw" style="animation-delay:2.4000000000000004s"/><circle cx="195" cy="175" r="2.2" fill="#ffd2c2" class="tw" style="animation-delay:0.0s"/><circle cx="292" cy="228" r="1.0" fill="#ffd2c2" class="tw" style="animation-delay:0.4s"/><circle cx="389" cy="281" r="1.6" fill="#ffd2c2" class="tw" style="animation-delay:0.8s"/><circle cx="486" cy="334" r="2.2" fill="#ffd2c2" class="tw" style="animation-delay:1.2000000000000002s"/><circle cx="583" cy="387" r="1.0" fill="#ffd2c2" class="tw" style="animation-delay:1.6s"/>
+    <circle class="ps-sun" cx="970" cy="260" r="60" fill="#ffd2c2"/>
+    <path class="hl1" fill="#5a0d18" d="M-200 1000 L-200 640 L-200 591 L-160 598 L-120 605 L-80 613 L-40 622 L0 632 L40 641 L80 651 L120 660 L160 669 L200 677 L240 684 L280 690 L320 694 L360 698 L400 700 L440 700 L480 699 L520 696 L560 692 L600 686 L640 680 L680 672 L720 664 L760 654 L800 645 L840 635 L880 626 L920 617 L960 608 L1000 601 L1040 594 L1080 588 L1120 584 L1160 581 L1200 580 L1240 580 L1280 582 L1320 585 L1360 590 L1400 596 L1440 603 L1480 611 L1520 620 L1560 629 L1600 639 L1640 648 L1680 657 L1720 666 L1760 675 L1800 682 L1800 1000Z"/><path class="hl2" fill="#430a12" d="M-200 1000 L-200 720 L-200 765 L-160 764 L-120 761 L-80 754 L-40 744 L0 733 L40 720 L80 708 L120 696 L160 687 L200 680 L240 676 L280 675 L320 678 L360 685 L400 694 L440 705 L480 717 L520 730 L560 741 L600 751 L640 759 L680 764 L720 765 L760 763 L800 757 L840 749 L880 738 L920 726 L960 713 L1000 701 L1040 691 L1080 682 L1120 677 L1160 675 L1200 677 L1240 681 L1280 689 L1320 700 L1360 712 L1400 724 L1440 736 L1480 747 L1520 756 L1560 762 L1600 765 L1640 764 L1680 760 L1720 753 L1760 743 L1800 731 L1800 1000Z"/><path class="hl3" fill="#24050a" d="M-200 1000 L-200 800 L-200 783 L-160 771 L-120 766 L-80 766 L-40 773 L0 786 L40 801 L80 815 L120 827 L160 834 L200 834 L240 828 L280 816 L320 802 L360 787 L400 774 L440 767 L480 765 L520 771 L560 782 L600 796 L640 811 L680 824 L720 833 L760 835 L800 830 L840 820 L880 806 L920 791 L960 777 L1000 768 L1040 765 L1080 769 L1120 778 L1160 792 L1200 807 L1240 821 L1280 831 L1320 835 L1360 832 L1400 823 L1440 810 L1480 795 L1520 781 L1560 770 L1600 765 L1640 767 L1680 775 L1720 788 L1760 803 L1800 818 L1800 1000Z"/>
+  </svg>
+  <div class="ps-c">
+    <span class="ps-tag">Adult · mature content</span>
+    <p class="ps-d">Thu · July 15, 2027</p>
+    <h3 class="ps-t">Play Two</h3>
+    <p class="ps-s">Title TBA · pre-show storyteller Story D · <i>Crimson</i></p>
+    <ul class="ps-run"><li><b>5:00 / 5:30</b>Doors &amp; Foodie Village</li><li><b>7:30</b>Opening act · Story D</li><li><b>8:00–10:30</b>Play Two</li></ul>
+    <div class="row"><a class="btn" href="#tickets">Buy Tickets</a><span class="ps-lk">Performance details<span class="lock" aria-hidden="true"></span></span></div>
+  </div>
+</article><article class="ps" data-i="4" data-aud="Family" style="--pk:#2b1704;--pb:#ffb03b" aria-label="Fri July 16">
+  <svg class="ps-sky" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe28a"/><stop offset="1" stop-color="#ffb03b"/></linearGradient></defs>
+    <rect width="1600" height="900" fill="url(#g4)"/>
+    <circle class="ps-sun" cx="910" cy="300" r="90" fill="#fff7d6"/>
+    <path class="hl1" fill="#e8902e" d="M-200 1000 L-200 640 L-200 644 L-160 653 L-120 662 L-80 671 L-40 679 L0 685 L40 691 L80 695 L120 698 L160 700 L200 700 L240 698 L280 695 L320 691 L360 685 L400 678 L440 670 L480 661 L520 652 L560 643 L600 633 L640 624 L680 615 L720 606 L760 599 L800 592 L840 587 L880 583 L920 581 L960 580 L1000 581 L1040 583 L1080 586 L1120 591 L1160 598 L1200 605 L1240 613 L1280 622 L1320 631 L1360 641 L1400 650 L1440 660 L1480 669 L1520 677 L1560 684 L1600 690 L1640 694 L1680 698 L1720 700 L1760 700 L1800 699 L1800 1000Z"/><path class="hl2" fill="#c86f22" d="M-200 1000 L-200 720 L-200 706 L-160 695 L-120 685 L-80 679 L-40 675 L0 675 L40 679 L80 686 L120 695 L160 706 L200 719 L240 731 L280 743 L320 753 L360 760 L400 764 L440 765 L480 762 L520 756 L560 747 L600 736 L640 724 L680 711 L720 699 L760 689 L800 681 L840 676 L880 675 L920 677 L960 682 L1000 691 L1040 701 L1080 713 L1120 726 L1160 738 L1200 749 L1240 757 L1280 763 L1320 765 L1360 764 L1400 759 L1440 751 L1480 741 L1520 729 L1560 717 L1600 705 L1640 693 L1680 684 L1720 678 L1760 675 L1800 676 L1800 1000Z"/><path class="hl3" fill="#8a4614" d="M-200 1000 L-200 800 L-200 813 L-160 825 L-120 833 L-80 835 L-40 830 L0 819 L40 804 L80 789 L120 776 L160 767 L200 765 L240 769 L280 779 L320 793 L360 809 L400 822 L440 832 L480 835 L520 832 L560 822 L600 809 L640 793 L680 779 L720 769 L760 765 L800 767 L840 776 L880 789 L920 804 L960 819 L1000 830 L1040 835 L1080 833 L1120 825 L1160 813 L1200 798 L1240 783 L1280 772 L1320 766 L1360 766 L1400 773 L1440 785 L1480 800 L1520 815 L1560 827 L1600 834 L1640 834 L1680 828 L1720 817 L1760 802 L1800 787 L1800 1000Z"/>
+  </svg>
+  <div class="ps-c">
+    <span class="ps-tag">Family · general audience</span>
+    <p class="ps-d">Fri · July 16, 2027</p>
+    <h3 class="ps-t">Play One</h3>
+    <p class="ps-s">Title TBA · pre-show storyteller Story E · <i>Golden hour</i></p>
+    <ul class="ps-run"><li><b>5:00 / 5:30</b>Doors &amp; Foodie Village</li><li><b>7:30</b>Opening act · Story E</li><li><b>8:00–10:30</b>Play One</li></ul>
+    <div class="row"><a class="btn" href="#tickets">Buy Tickets</a><span class="ps-lk">Performance details<span class="lock" aria-hidden="true"></span></span></div>
+  </div>
+</article><article class="ps" data-i="5" data-aud="Adult" style="--pk:#e4fbff;--pb:#0e4a55" aria-label="Sat July 17">
+  <svg class="ps-sky" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03161c"/><stop offset="1" stop-color="#0e4a55"/></linearGradient></defs>
+    <rect width="1600" height="900" fill="url(#g5)"/><circle cx="0" cy="0" r="1.0" fill="#d6fbff" class="tw" style="animation-delay:0.0s"/><circle cx="97" cy="53" r="1.6" fill="#d6fbff" class="tw" style="animation-delay:0.4s"/><circle cx="194" cy="106" r="2.2" fill="#d6fbff" class="tw" style="animation-delay:0.8s"/><circle cx="291" cy="159" r="1.0" fill="#d6fbff" class="tw" style="animation-delay:1.2000000000000002s"/><circle cx="388" cy="212" r="1.6" fill="#d6fbff" class="tw" style="animation-delay:1.6s"/><circle cx="485" cy="265" r="2.2" fill="#d6fbff" class="tw" style="animation-delay:2.0s"/><circle cx="582" cy="318" r="1.0" fill="#d6fbff" class="tw" style="animation-delay:2.4000000000000004s"/><circle cx="679" cy="371" r="1.6" fill="#d6fbff" class="tw" style="animation-delay:0.0s"/><circle cx="776" cy="4" r="2.2" fill="#d6fbff" class="tw" style="animation-delay:0.4s"/><circle cx="873" cy="57" r="1.0" fill="#d6fbff" class="tw" style="animation-delay:0.8s"/><circle cx="970" cy="110" r="1.6" fill="#d6fbff" class="tw" style="animation-delay:1.2000000000000002s"/><circle cx="1067" cy="163" r="2.2" fill="#d6fbff" class="tw" style="animation-delay:1.6s"/><circle cx="1164" cy="216" r="1.0" fill="#d6fbff" class="tw" style="animation-delay:2.0s"/><circle cx="1261" cy="269" r="1.6" fill="#d6fbff" class="tw" style="animation-delay:2.4000000000000004s"/><circle cx="1358" cy="322" r="2.2" fill="#d6fbff" class="tw" style="animation-delay:0.0s"/><circle cx="1455" cy="375" r="1.0" fill="#d6fbff" class="tw" style="animation-delay:0.4s"/><circle cx="1552" cy="8" r="1.6" fill="#d6fbff" class="tw" style="animation-delay:0.8s"/><circle cx="49" cy="61" r="2.2" fill="#d6fbff" class="tw" style="animation-delay:1.2000000000000002s"/><circle cx="146" cy="114" r="1.0" fill="#d6fbff" class="tw" style="animation-delay:1.6s"/><circle cx="243" cy="167" r="1.6" fill="#d6fbff" class="tw" style="animation-delay:2.0s"/><circle cx="340" cy="220" r="2.2" fill="#d6fbff" class="tw" style="animation-delay:2.4000000000000004s"/><circle cx="437" cy="273" r="1.0" fill="#d6fbff" class="tw" style="animation-delay:0.0s"/><circle cx="534" cy="326" r="1.6" fill="#d6fbff" class="tw" style="animation-delay:0.4s"/><circle cx="631" cy="379" r="2.2" fill="#d6fbff" class="tw" style="animation-delay:0.8s"/><circle cx="728" cy="12" r="1.0" fill="#d6fbff" class="tw" style="animation-delay:1.2000000000000002s"/><circle cx="825" cy="65" r="1.6" fill="#d6fbff" class="tw" style="animation-delay:1.6s"/><circle cx="922" cy="118" r="2.2" fill="#d6fbff" class="tw" style="animation-delay:2.0s"/><circle cx="1019" cy="171" r="1.0" fill="#d6fbff" class="tw" style="animation-delay:2.4000000000000004s"/><circle cx="1116" cy="224" r="1.6" fill="#d6fbff" class="tw" style="animation-delay:0.0s"/><circle cx="1213" cy="277" r="2.2" fill="#d6fbff" class="tw" style="animation-delay:0.4s"/><circle cx="1310" cy="330" r="1.0" fill="#d6fbff" class="tw" style="animation-delay:0.8s"/><circle cx="1407" cy="383" r="1.6" fill="#d6fbff" class="tw" style="animation-delay:1.2000000000000002s"/><circle cx="1504" cy="16" r="2.2" fill="#d6fbff" class="tw" style="animation-delay:1.6s"/><circle cx="1" cy="69" r="1.0" fill="#d6fbff" class="tw" style="animation-delay:2.0s"/><circle cx="98" cy="122" r="1.6" fill="#d6fbff" class="tw" style="animation-delay:2.4000000000000004s"/><circle cx="195" cy="175" r="2.2" fill="#d6fbff" class="tw" style="animation-delay:0.0s"/><circle cx="292" cy="228" r="1.0" fill="#d6fbff" class="tw" style="animation-delay:0.4s"/><circle cx="389" cy="281" r="1.6" fill="#d6fbff" class="tw" style="animation-delay:0.8s"/><circle cx="486" cy="334" r="2.2" fill="#d6fbff" class="tw" style="animation-delay:1.2000000000000002s"/><circle cx="583" cy="387" r="1.0" fill="#d6fbff" class="tw" style="animation-delay:1.6s"/>
+    <circle class="ps-sun" cx="850" cy="340" r="60" fill="#d6fbff"/>
+    <path class="hl1" fill="#0c3a43" d="M-200 1000 L-200 640 L-200 692 L-160 696 L-120 699 L-80 700 L-40 700 L0 698 L40 694 L80 689 L120 683 L160 676 L200 668 L240 659 L280 650 L320 640 L360 631 L400 621 L440 612 L480 604 L520 597 L560 591 L600 586 L640 583 L680 581 L720 580 L760 581 L800 584 L840 588 L880 593 L920 599 L960 607 L1000 615 L1040 624 L1080 634 L1120 643 L1160 653 L1200 662 L1240 671 L1280 678 L1320 685 L1360 691 L1400 695 L1440 698 L1480 700 L1520 700 L1560 698 L1600 695 L1640 691 L1680 685 L1720 678 L1760 670 L1800 661 L1800 1000Z"/><path class="hl2" fill="#082a31" d="M-200 1000 L-200 720 L-200 687 L-160 697 L-120 708 L-80 721 L-40 733 L0 744 L40 754 L80 761 L120 764 L160 765 L200 761 L240 755 L280 746 L320 734 L360 722 L400 710 L440 698 L480 688 L520 680 L560 676 L600 675 L640 678 L680 683 L720 692 L760 703 L800 715 L840 728 L880 740 L920 750 L960 758 L1000 763 L1040 765 L1080 763 L1120 758 L1160 750 L1200 740 L1240 728 L1280 715 L1320 703 L1360 692 L1400 683 L1440 678 L1480 675 L1520 676 L1560 681 L1600 688 L1640 698 L1680 710 L1720 722 L1760 735 L1800 746 L1800 1000Z"/><path class="hl3" fill="#03161b" d="M-200 1000 L-200 800 L-200 792 L-160 778 L-120 769 L-80 765 L-40 768 L0 777 L40 791 L80 806 L120 820 L160 830 L200 835 L240 833 L280 824 L320 811 L360 796 L400 782 L440 771 L480 765 L520 767 L560 774 L600 787 L640 802 L680 816 L720 828 L760 834 L800 834 L840 827 L880 815 L920 800 L960 785 L1000 773 L1040 766 L1080 766 L1120 771 L1160 783 L1200 797 L1240 813 L1280 825 L1320 833 L1360 835 L1400 830 L1440 819 L1480 805 L1520 790 L1560 776 L1600 768 L1640 765 L1680 769 L1720 779 L1760 793 L1800 808 L1800 1000Z"/>
+  </svg>
+  <div class="ps-c">
+    <span class="ps-tag">Adult · mature content</span>
+    <p class="ps-d">Sat · July 17, 2027</p>
+    <h3 class="ps-t">Play Two</h3>
+    <p class="ps-s">Title TBA · pre-show storyteller Story F · <i>Midnight teal</i></p>
+    <ul class="ps-run"><li><b>5:00 / 5:30</b>Doors &amp; Foodie Village</li><li><b>7:30</b>Opening act · Story F</li><li><b>8:00–10:30</b>Play Two</li></ul>
+    <div class="row"><a class="btn" href="#tickets">Buy Tickets</a><span class="ps-lk">Performance details<span class="lock" aria-hidden="true"></span></span></div>
+  </div>
+</article><article class="ps" data-i="6" data-aud="Family" style="--pk:#2a102c;--pb:#d7a3d9" aria-label="Sun July 18">
+  <svg class="ps-sky" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="g6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dcf4"/><stop offset="1" stop-color="#d7a3d9"/></linearGradient></defs>
+    <rect width="1600" height="900" fill="url(#g6)"/>
+    <circle class="ps-sun" cx="790" cy="260" r="90" fill="#fff4fb"/>
+    <path class="hl1" fill="#b981bc" d="M-200 1000 L-200 640 L-200 693 L-160 688 L-120 681 L-80 674 L-40 666 L0 657 L40 647 L80 638 L120 628 L160 619 L200 610 L240 602 L280 595 L320 590 L360 585 L400 582 L440 580 L480 580 L520 582 L560 584 L600 589 L640 594 L680 601 L720 609 L760 617 L800 627 L840 636 L880 646 L920 655 L960 664 L1000 673 L1040 680 L1080 687 L1120 692 L1160 696 L1200 699 L1240 700 L1280 700 L1320 698 L1360 694 L1400 689 L1440 683 L1480 676 L1520 668 L1560 659 L1600 650 L1640 640 L1680 631 L1720 621 L1760 613 L1800 604 L1800 1000Z"/><path class="hl2" fill="#93629a" d="M-200 1000 L-200 720 L-200 762 L-160 765 L-120 764 L-80 761 L-40 754 L0 744 L40 733 L80 720 L120 708 L160 696 L200 687 L240 680 L280 676 L320 675 L360 678 L400 685 L440 694 L480 705 L520 717 L560 729 L600 741 L640 751 L680 759 L720 764 L760 765 L800 763 L840 757 L880 749 L920 738 L960 726 L1000 713 L1040 701 L1080 691 L1120 682 L1160 677 L1200 675 L1240 677 L1280 681 L1320 689 L1360 700 L1400 711 L1440 724 L1480 736 L1520 747 L1560 756 L1600 762 L1640 765 L1680 764 L1720 760 L1760 753 L1800 743 L1800 1000Z"/><path class="hl3" fill="#634168" d="M-200 1000 L-200 800 L-200 803 L-160 818 L-120 829 L-80 835 L-40 834 L0 826 L40 814 L80 799 L120 784 L160 772 L200 766 L240 766 L280 772 L320 784 L360 799 L400 814 L440 826 L480 834 L520 835 L560 829 L600 818 L640 803 L680 788 L720 775 L760 767 L800 765 L840 770 L880 780 L920 795 L960 810 L1000 823 L1040 832 L1080 835 L1120 831 L1160 821 L1200 807 L1240 792 L1280 778 L1320 769 L1360 765 L1400 768 L1440 777 L1480 790 L1520 806 L1560 820 L1600 830 L1640 835 L1680 833 L1720 825 L1760 812 L1800 796 L1800 1000Z"/>
+  </svg>
+  <div class="ps-c">
+    <span class="ps-tag">Family · general audience</span>
+    <p class="ps-d">Sun · July 18, 2027</p>
+    <h3 class="ps-t">Play One</h3>
+    <p class="ps-s">Title TBA · pre-show storyteller Story A · <i>Lavender dusk</i></p>
+    <ul class="ps-run"><li><b>5:00 / 5:30</b>Doors &amp; Foodie Village</li><li><b>7:30</b>Opening act · Story A</li><li><b>8:00–10:30</b>Play One</li></ul>
+    <div class="row"><a class="btn" href="#tickets">Buy Tickets</a><span class="ps-lk">Performance details<span class="lock" aria-hidden="true"></span></span></div>
+  </div>
+</article></div>
+  <div class="pf-top"><b>Seven nights, two plays</b><div class="chips" role="group" aria-label="Filter nights"><button class="chip on" data-f="all">All 7</button><button class="chip" data-f="Adult">Adult · 3</button><button class="chip" data-f="Family">Family · 4</button></div></div>
+  <div class="pf-bot"><button class="pf-ar" id="pprev" aria-label="Previous night">‹</button><span class="pdots" id="pdots"></span><button class="pf-ar" id="pnext" aria-label="Next night">›</button></div>
+</div>
+<div class="ov" id="ov">
   <div class="b c" data-b="teaser" style="left:620px;top:640px"><p class="kick">Something is stirring . . .</p></div>
 
   <div class="b c" data-b="coming" style="left:620px;top:600px;width:820px;text-align:center">
@@ -731,57 +871,6 @@ body.away .scrub,body.nostory .scrub,body.nostory .bed{opacity:0;pointer-events:
   </div>
 
   <div class="b c" data-b="video" style="left:620px;top:790px"><span class="pill">Video · added after launch</span></div>
-
-  <div class="b c" data-b="plays" style="left:620px;top:95px;width:1100px;text-align:center">
-    <h2 class="h">Seven nights, two plays</h2>
-    <div class="chips" role="group" aria-label="Filter nights"><button class="chip on" data-f="all">All 7</button><button class="chip" data-f="Adult">Adult · 3</button><button class="chip" data-f="Family">Family · 4</button></div>
-  </div>
-  <div class="b" data-b="plays" style="left:0;top:180px;width:1240px;height:560px">
-    <div class="pcar" id="pcar"><article class="pc" data-i="0" data-aud="Family" tabindex="-1">
-  <div class="pc-in">
-    <div class="pc-f"><span class="pc-tag family">Family</span><div class="pc-img"></div><b class="pc-d">Mon · July 12</b><span class="pc-t">Play One</span><small>Title TBA · pre-show Story A</small><span class="pc-hint">Tap to flip</span></div>
-    <div class="pc-b"><span class="pc-tag family">Family · general audience</span><b class="pc-d">Mon, July 12, 2027</b>
-      <ul><li><span>Doors &amp; Foodie Village</span><b>5:00 / 5:30</b></li><li><span>Opening act · Story A</span><b>7:30</b></li><li><span>Play One</span><b>8:00–10:30</b></li></ul>
-      <a class="btn sm" href="#tickets">Buy Tickets</a><span class="lk">Performance details<span class="lock" aria-hidden="true"></span></span></div>
-  </div></article><article class="pc" data-i="1" data-aud="Adult" tabindex="-1">
-  <div class="pc-in">
-    <div class="pc-f"><span class="pc-tag adult">Adult</span><div class="pc-img"></div><b class="pc-d">Tue · July 13</b><span class="pc-t">Play Two</span><small>Title TBA · pre-show Story B</small><span class="pc-hint">Tap to flip</span></div>
-    <div class="pc-b"><span class="pc-tag adult">Adult · mature content</span><b class="pc-d">Tue, July 13, 2027</b>
-      <ul><li><span>Doors &amp; Foodie Village</span><b>5:00 / 5:30</b></li><li><span>Opening act · Story B</span><b>7:30</b></li><li><span>Play Two</span><b>8:00–10:30</b></li></ul>
-      <a class="btn sm" href="#tickets">Buy Tickets</a><span class="lk">Performance details<span class="lock" aria-hidden="true"></span></span></div>
-  </div></article><article class="pc" data-i="2" data-aud="Family" tabindex="-1">
-  <div class="pc-in">
-    <div class="pc-f"><span class="pc-tag family">Family</span><div class="pc-img"></div><b class="pc-d">Wed · July 14</b><span class="pc-t">Play One</span><small>Title TBA · pre-show Story C</small><span class="pc-hint">Tap to flip</span></div>
-    <div class="pc-b"><span class="pc-tag family">Family · general audience</span><b class="pc-d">Wed, July 14, 2027</b>
-      <ul><li><span>Doors &amp; Foodie Village</span><b>5:00 / 5:30</b></li><li><span>Opening act · Story C</span><b>7:30</b></li><li><span>Play One</span><b>8:00–10:30</b></li></ul>
-      <a class="btn sm" href="#tickets">Buy Tickets</a><span class="lk">Performance details<span class="lock" aria-hidden="true"></span></span></div>
-  </div></article><article class="pc" data-i="3" data-aud="Adult" tabindex="-1">
-  <div class="pc-in">
-    <div class="pc-f"><span class="pc-tag adult">Adult</span><div class="pc-img"></div><b class="pc-d">Thu · July 15</b><span class="pc-t">Play Two</span><small>Title TBA · pre-show Story D</small><span class="pc-hint">Tap to flip</span></div>
-    <div class="pc-b"><span class="pc-tag adult">Adult · mature content</span><b class="pc-d">Thu, July 15, 2027</b>
-      <ul><li><span>Doors &amp; Foodie Village</span><b>5:00 / 5:30</b></li><li><span>Opening act · Story D</span><b>7:30</b></li><li><span>Play Two</span><b>8:00–10:30</b></li></ul>
-      <a class="btn sm" href="#tickets">Buy Tickets</a><span class="lk">Performance details<span class="lock" aria-hidden="true"></span></span></div>
-  </div></article><article class="pc" data-i="4" data-aud="Family" tabindex="-1">
-  <div class="pc-in">
-    <div class="pc-f"><span class="pc-tag family">Family</span><div class="pc-img"></div><b class="pc-d">Fri · July 16</b><span class="pc-t">Play One</span><small>Title TBA · pre-show Story E</small><span class="pc-hint">Tap to flip</span></div>
-    <div class="pc-b"><span class="pc-tag family">Family · general audience</span><b class="pc-d">Fri, July 16, 2027</b>
-      <ul><li><span>Doors &amp; Foodie Village</span><b>5:00 / 5:30</b></li><li><span>Opening act · Story E</span><b>7:30</b></li><li><span>Play One</span><b>8:00–10:30</b></li></ul>
-      <a class="btn sm" href="#tickets">Buy Tickets</a><span class="lk">Performance details<span class="lock" aria-hidden="true"></span></span></div>
-  </div></article><article class="pc" data-i="5" data-aud="Adult" tabindex="-1">
-  <div class="pc-in">
-    <div class="pc-f"><span class="pc-tag adult">Adult</span><div class="pc-img"></div><b class="pc-d">Sat · July 17</b><span class="pc-t">Play Two</span><small>Title TBA · pre-show Story F</small><span class="pc-hint">Tap to flip</span></div>
-    <div class="pc-b"><span class="pc-tag adult">Adult · mature content</span><b class="pc-d">Sat, July 17, 2027</b>
-      <ul><li><span>Doors &amp; Foodie Village</span><b>5:00 / 5:30</b></li><li><span>Opening act · Story F</span><b>7:30</b></li><li><span>Play Two</span><b>8:00–10:30</b></li></ul>
-      <a class="btn sm" href="#tickets">Buy Tickets</a><span class="lk">Performance details<span class="lock" aria-hidden="true"></span></span></div>
-  </div></article><article class="pc" data-i="6" data-aud="Family" tabindex="-1">
-  <div class="pc-in">
-    <div class="pc-f"><span class="pc-tag family">Family</span><div class="pc-img"></div><b class="pc-d">Sun · July 18</b><span class="pc-t">Play One</span><small>Title TBA · pre-show Story A</small><span class="pc-hint">Tap to flip</span></div>
-    <div class="pc-b"><span class="pc-tag family">Family · general audience</span><b class="pc-d">Sun, July 18, 2027</b>
-      <ul><li><span>Doors &amp; Foodie Village</span><b>5:00 / 5:30</b></li><li><span>Opening act · Story A</span><b>7:30</b></li><li><span>Play One</span><b>8:00–10:30</b></li></ul>
-      <a class="btn sm" href="#tickets">Buy Tickets</a><span class="lk">Performance details<span class="lock" aria-hidden="true"></span></span></div>
-  </div></article></div>
-  </div>
-  <div class="b c" data-b="plays" style="left:620px;top:790px"><div class="row arrows"><button class="btn ghost" id="pprev" aria-label="Previous night">‹</button><span class="pdots" id="pdots"></span><button class="btn ghost" id="pnext" aria-label="Next night">›</button></div></div>
 
   <div class="b c" data-b="newsletter" style="left:620px;top:470px;width:460px;text-align:center">
     <h2 class="h" style="font-size:30px">Join the Newsletter</h2>
@@ -1739,7 +1828,7 @@ function mix(a,b,e){const o={};for(const k in a){if(k==="p")continue;o[k]=lerp(a
 const story=document.getElementById("story"),stage=story.querySelector(".stage"),cv=document.getElementById("cv"),cx=cv.getContext("2d"),ov=document.getElementById("ov");
 const slotEl=document.querySelector(".hdr .logo"),scrub=document.getElementById("scrub"),bed=document.getElementById("bed");
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const blocks=[...ov.querySelectorAll(".b")];
+const blocks=[...story.querySelectorAll(".b")];
 let seq=[],N=1,cur=0,W=0,H=0,dpr=1;
 function apply(){
   seq=cfg.order.filter(b=>!cfg.hide.includes(b));if(!seq.length){seq=["teaser"]}
@@ -1796,22 +1885,24 @@ function render(t,slot,time){
   return{s,ox,oy,st};
 }
 
-/* ================= plays carousel ================= */
-const pcar=document.getElementById("pcar"),cards=[...pcar.querySelectorAll(".pc")],pdots=document.getElementById("pdots");
+/* ================= plays carousel: full-bleed nights ================= */
+const pfull=document.getElementById("pfull"),pcar=document.getElementById("pcar"),cards=[...pcar.querySelectorAll(".ps")],pdots=document.getElementById("pdots");
 let ci=0,pf="all";
 const vis=()=>cards.filter(c=>pf==="all"||c.dataset.aud===pf);
 function layout(){const v=vis();ci=cl(ci,0,v.length-1);
-  cards.forEach(c=>{const k=v.indexOf(c);if(k<0){c.style.opacity=0;c.style.pointerEvents="none";c.style.transform="translate(-50%,-50%) scale(.6)";c.classList.remove("flip");return}
-    const o=k-ci,a=Math.abs(o);c.style.opacity=a>3?0:1-a*.18;c.style.pointerEvents=a>3?"none":"auto";c.style.zIndex=10-a;
-    c.style.transform=`translate(-50%,-50%) translateX(${o*205}px) translateZ(${-a*140}px) rotateY(${-o*30}deg)`;
-    c.classList.toggle("act",o===0);if(o)c.classList.remove("flip");c.tabIndex=o?-1:0});
-  pdots.innerHTML=v.map((c,k)=>`<i class="${k===ci?"on":""}"></i>`).join("")}
-cards.forEach(c=>c.addEventListener("click",e=>{if(e.target.closest("a"))return;const v=vis(),k=v.indexOf(c);if(k===ci)c.classList.toggle("flip");else{ci=k;layout()}}));
-cards.forEach(c=>c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();c.click()}}));
+  cards.forEach(c=>{c.hidden=!v.includes(c)});
+  const w=pfull.clientWidth,sw=v[0]?v[0].offsetWidth:w,gap=18,x=(w-sw)/2-ci*(sw+gap);
+  pcar.style.transform=`translateX(${x}px)`;
+  v.forEach((c,k)=>{c.classList.toggle("act",k===ci);c.classList.toggle("prev",k<ci);c.classList.toggle("next",k>ci);c.setAttribute("aria-hidden",k!==ci);c.inert=k!==ci});pfull.scrollLeft=0;
+  const a=v[ci];if(a){pfull.style.setProperty("--pb",a.style.getPropertyValue("--pb"));pfull.style.setProperty("--pk",a.style.getPropertyValue("--pk"))}
+  pdots.innerHTML=v.map((c,k)=>`<button class="${k===ci?"on":""}" aria-label="Night ${k+1}"></button>`).join("");
+  [...pdots.children].forEach((d,k)=>d.onclick=()=>{ci=k;layout()})}
+cards.forEach(c=>c.addEventListener("click",e=>{if(e.target.closest("a"))return;const k=vis().indexOf(c);if(k!==ci){ci=k;layout()}}));
 document.getElementById("pprev").onclick=()=>{ci--;layout()};document.getElementById("pnext").onclick=()=>{ci++;layout()};
-ov.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{ov.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));pf=b.dataset.f;ci=0;layout()});
-let tx=null;pcar.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
-pcar.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40){ci+=dx<0?1:-1;layout()}tx=null});
+pfull.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{pfull.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));pf=b.dataset.f;ci=0;layout()});
+let tx=null;pcar.addEventListener("pointerdown",e=>{tx=e.clientX});
+addEventListener("pointerup",e=>{if(tx===null)return;const dx=e.clientX-tx;if(Math.abs(dx)>50){ci+=dx<0?1:-1;layout()}tx=null});
+addEventListener("resize",layout);pfull.addEventListener("scroll",()=>{pfull.scrollLeft=0});
 addEventListener("keydown",e=>{if(seq[Math.round(cur)]!=="plays"||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==="ArrowRight"){ci++;layout()}if(e.key==="ArrowLeft"){ci--;layout()}});
 layout();
 document.getElementById("nl").addEventListener("submit",e=>{e.preventDefault();const f=e.target;if(!f.checkValidity()){f.reportValidity();return}f.hidden=true;f.nextElementSibling.hidden=false});

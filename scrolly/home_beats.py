@@ -13,6 +13,15 @@ NIGHTS = [("Mon", "July 12", "Story A", "Family"), ("Tue", "July 13", "Story B",
 EXPLORE = [("Performances", "performances.html", 0), ("Food &amp; Beverage", "dining.html", 0), ("Get Involved", "get-involved.html", 1),
            ("Vision &amp; Mission", "vision-mission.html", 1), ("Our Team", "team.html", 1), ("Partners &amp; Supporters", "partners.html", 1),
            ("East Goshen", "about.html#east-goshen", 1), ("Gallery", "gallery.html", 0), ("Press", "press.html", 0)]
+PAL = [  # sky top, sky bottom, sun, hill far, hill mid, hill near, ink, name
+    ("#ffcf9e", "#ff8a6b", "#fff3c4", "#e0705c", "#c4524a", "#8f3a3d", "#2a0f12", "Coral dawn"),
+    ("#120b3a", "#4b2a8c", "#e9e4ff", "#3a2478", "#2a1a5c", "#160d36", "#f1ecff", "Violet night"),
+    ("#e3f0c9", "#a9cf8f", "#fffbe0", "#7fae6c", "#5d8f54", "#3b6440", "#14280f", "Sage meadow"),
+    ("#2a0508", "#7a1020", "#ffd2c2", "#5a0d18", "#430a12", "#24050a", "#ffe9e4", "Crimson"),
+    ("#ffe28a", "#ffb03b", "#fff7d6", "#e8902e", "#c86f22", "#8a4614", "#2b1704", "Golden hour"),
+    ("#03161c", "#0e4a55", "#d6fbff", "#0c3a43", "#082a31", "#03161b", "#e4fbff", "Midnight teal"),
+    ("#f3dcf4", "#d7a3d9", "#fff4fb", "#b981bc", "#93629a", "#634168", "#2a102c", "Lavender dusk"),
+]
 LOCK = '<span class="lock" aria-hidden="true"></span>'
 
 
@@ -38,7 +47,36 @@ def overlay():
       <a class="btn sm" href="tickets.html">Buy Tickets</a><span class="lk">Performance details{LOCK}</span></div>
   </div></article>'''
 
-    return f'''<div class="ov" id="ov">
+    def slide(i, n):
+        d, dt, story, aud = n
+        t, b, sun, h1, h2, h3, ink, name = PAL[i]
+        play = "Play Two" if aud == "Adult" else "Play One"
+        tag = "Adult · mature content" if aud == "Adult" else "Family · general audience"
+        stars = "".join(f'<circle cx="{(k * 97) % 1600}" cy="{(k * 53) % 420}" r="{1 + k % 3 * .6}" fill="{sun}" class="tw" style="animation-delay:{k % 7 * .4}s"/>' for k in range(40)) if aud == "Adult" else ""
+        hill = lambda y, a, f, ph, c, cls: f'<path class="{cls}" fill="{c}" d="M-200 1000 L-200 {y} ' + " ".join(f"L{x} {y - a * __import__('math').sin(x * f + ph):.0f}" for x in range(-200, 1801, 40)) + ' L1800 1000Z"/>'
+        return f'''<article class="ps" data-i="{i}" data-aud="{aud}" style="--pk:{ink};--pb:{b}" aria-label="{d} {dt}">
+  <svg class="ps-sky" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="g{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{t}"/><stop offset="1" stop-color="{b}"/></linearGradient></defs>
+    <rect width="1600" height="900" fill="url(#g{i})"/>{stars}
+    <circle class="ps-sun" cx="{1150 - i * 60}" cy="{260 + (i % 3) * 40}" r="{90 if aud == "Family" else 60}" fill="{sun}"/>
+    {hill(640, 60, .004, i, h1, "hl1")}{hill(720, 45, .007, i * 2, h2, "hl2")}{hill(800, 35, .011, i * 3, h3, "hl3")}
+  </svg>
+  <div class="ps-c">
+    <span class="ps-tag">{tag}</span>
+    <p class="ps-d">{d} · {dt}, 2027</p>
+    <h3 class="ps-t">{play}</h3>
+    <p class="ps-s">Title TBA · pre-show storyteller {story} · <i>{name}</i></p>
+    <ul class="ps-run"><li><b>5:00 / 5:30</b>Doors &amp; Foodie Village</li><li><b>7:30</b>Opening act · {story}</li><li><b>8:00–10:30</b>{play}</li></ul>
+    <div class="row"><a class="btn" href="tickets.html">Buy Tickets</a><span class="ps-lk">Performance details{LOCK}</span></div>
+  </div>
+</article>'''
+
+    return f'''<div class="pfull b" data-b="plays" id="pfull">
+  <div class="pf-track" id="pcar">{"".join(slide(i, n) for i, n in enumerate(NIGHTS))}</div>
+  <div class="pf-top"><b>Seven nights, two plays</b><div class="chips" role="group" aria-label="Filter nights"><button class="chip on" data-f="all">All 7</button><button class="chip" data-f="Adult">Adult · 3</button><button class="chip" data-f="Family">Family · 4</button></div></div>
+  <div class="pf-bot"><button class="pf-ar" id="pprev" aria-label="Previous night">‹</button><span class="pdots" id="pdots"></span><button class="pf-ar" id="pnext" aria-label="Next night">›</button></div>
+</div>
+<div class="ov" id="ov">
   <div class="b c" data-b="teaser" style="left:620px;top:640px"><p class="kick">Something is stirring . . .</p></div>
 
   <div class="b c" data-b="coming" style="left:620px;top:600px;width:820px;text-align:center">
@@ -62,15 +100,6 @@ def overlay():
   </div>
 
   <div class="b c" data-b="video" style="left:620px;top:790px"><span class="pill">Video · added after launch</span></div>
-
-  <div class="b c" data-b="plays" style="left:620px;top:95px;width:1100px;text-align:center">
-    <h2 class="h">Seven nights, two plays</h2>
-    <div class="chips" role="group" aria-label="Filter nights"><button class="chip on" data-f="all">All 7</button><button class="chip" data-f="Adult">Adult · 3</button><button class="chip" data-f="Family">Family · 4</button></div>
-  </div>
-  <div class="b" data-b="plays" style="left:0;top:180px;width:1240px;height:560px">
-    <div class="pcar" id="pcar">{"".join(card(i, n) for i, n in enumerate(NIGHTS))}</div>
-  </div>
-  <div class="b c" data-b="plays" style="left:620px;top:790px"><div class="row arrows"><button class="btn ghost" id="pprev" aria-label="Previous night">‹</button><span class="pdots" id="pdots"></span><button class="btn ghost" id="pnext" aria-label="Next night">›</button></div></div>
 
   <div class="b c" data-b="newsletter" style="left:620px;top:470px;width:460px;text-align:center">
     <h2 class="h" style="font-size:30px">Join the Newsletter</h2>

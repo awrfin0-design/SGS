@@ -47,7 +47,7 @@ function mix(a,b,e){const o={};for(const k in a){if(k==="p")continue;o[k]=lerp(a
 const story=document.getElementById("story"),stage=story.querySelector(".stage"),cv=document.getElementById("cv"),cx=cv.getContext("2d"),ov=document.getElementById("ov");
 const slotEl=document.querySelector(".hdr .logo"),scrub=document.getElementById("scrub"),bed=document.getElementById("bed");
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const blocks=[...ov.querySelectorAll(".b")];
+const blocks=[...story.querySelectorAll(".b")];
 let seq=[],N=1,cur=0,W=0,H=0,dpr=1;
 function apply(){
   seq=cfg.order.filter(b=>!cfg.hide.includes(b));if(!seq.length){seq=["teaser"]}
@@ -104,22 +104,24 @@ function render(t,slot,time){
   return{s,ox,oy,st};
 }
 
-/* ================= plays carousel ================= */
-const pcar=document.getElementById("pcar"),cards=[...pcar.querySelectorAll(".pc")],pdots=document.getElementById("pdots");
+/* ================= plays carousel: full-bleed nights ================= */
+const pfull=document.getElementById("pfull"),pcar=document.getElementById("pcar"),cards=[...pcar.querySelectorAll(".ps")],pdots=document.getElementById("pdots");
 let ci=0,pf="all";
 const vis=()=>cards.filter(c=>pf==="all"||c.dataset.aud===pf);
 function layout(){const v=vis();ci=cl(ci,0,v.length-1);
-  cards.forEach(c=>{const k=v.indexOf(c);if(k<0){c.style.opacity=0;c.style.pointerEvents="none";c.style.transform="translate(-50%,-50%) scale(.6)";c.classList.remove("flip");return}
-    const o=k-ci,a=Math.abs(o);c.style.opacity=a>3?0:1-a*.18;c.style.pointerEvents=a>3?"none":"auto";c.style.zIndex=10-a;
-    c.style.transform=`translate(-50%,-50%) translateX(${o*205}px) translateZ(${-a*140}px) rotateY(${-o*30}deg)`;
-    c.classList.toggle("act",o===0);if(o)c.classList.remove("flip");c.tabIndex=o?-1:0});
-  pdots.innerHTML=v.map((c,k)=>`<i class="${k===ci?"on":""}"></i>`).join("")}
-cards.forEach(c=>c.addEventListener("click",e=>{if(e.target.closest("a"))return;const v=vis(),k=v.indexOf(c);if(k===ci)c.classList.toggle("flip");else{ci=k;layout()}}));
-cards.forEach(c=>c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();c.click()}}));
+  cards.forEach(c=>{c.hidden=!v.includes(c)});
+  const w=pfull.clientWidth,sw=v[0]?v[0].offsetWidth:w,gap=18,x=(w-sw)/2-ci*(sw+gap);
+  pcar.style.transform=`translateX(${x}px)`;
+  v.forEach((c,k)=>{c.classList.toggle("act",k===ci);c.classList.toggle("prev",k<ci);c.classList.toggle("next",k>ci);c.setAttribute("aria-hidden",k!==ci);c.inert=k!==ci});pfull.scrollLeft=0;
+  const a=v[ci];if(a){pfull.style.setProperty("--pb",a.style.getPropertyValue("--pb"));pfull.style.setProperty("--pk",a.style.getPropertyValue("--pk"))}
+  pdots.innerHTML=v.map((c,k)=>`<button class="${k===ci?"on":""}" aria-label="Night ${k+1}"></button>`).join("");
+  [...pdots.children].forEach((d,k)=>d.onclick=()=>{ci=k;layout()})}
+cards.forEach(c=>c.addEventListener("click",e=>{if(e.target.closest("a"))return;const k=vis().indexOf(c);if(k!==ci){ci=k;layout()}}));
 document.getElementById("pprev").onclick=()=>{ci--;layout()};document.getElementById("pnext").onclick=()=>{ci++;layout()};
-ov.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{ov.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));pf=b.dataset.f;ci=0;layout()});
-let tx=null;pcar.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
-pcar.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40){ci+=dx<0?1:-1;layout()}tx=null});
+pfull.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{pfull.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));pf=b.dataset.f;ci=0;layout()});
+let tx=null;pcar.addEventListener("pointerdown",e=>{tx=e.clientX});
+addEventListener("pointerup",e=>{if(tx===null)return;const dx=e.clientX-tx;if(Math.abs(dx)>50){ci+=dx<0?1:-1;layout()}tx=null});
+addEventListener("resize",layout);pfull.addEventListener("scroll",()=>{pfull.scrollLeft=0});
 addEventListener("keydown",e=>{if(seq[Math.round(cur)]!=="plays"||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==="ArrowRight"){ci++;layout()}if(e.key==="ArrowLeft"){ci--;layout()}});
 layout();
 document.getElementById("nl").addEventListener("submit",e=>{e.preventDefault();const f=e.target;if(!f.checkValidity()){f.reportValidity();return}f.hidden=true;f.nextElementSibling.hidden=false});
