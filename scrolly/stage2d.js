@@ -20,7 +20,7 @@ let BACK,FRAME,DL,DR,VAL,SEATS;
 function buildBack(){const o=mk(VW,VH),g=o.getContext("2d");
   const sky=g.createLinearGradient(0,0,0,520);sky.addColorStop(0,"#16382a");sky.addColorStop(.5,"#2f6a3c");sky.addColorStop(1,"#a9c46a");g.fillStyle=sky;g.fillRect(0,0,VW,VH);
   // low warm sun filtering through the trees
-  let r=g.createRadialGradient(1060,300,10,1060,300,520);r.addColorStop(0,"rgba(255,236,160,.95)");r.addColorStop(.18,"rgba(255,214,120,.55)");r.addColorStop(.5,"rgba(200,230,120,.18)");r.addColorStop(1,"rgba(120,190,100,0)");g.fillStyle=r;g.fillRect(0,0,VW,700);
+  let r=g.createRadialGradient(1060,300,10,1060,300,640);r.addColorStop(0,"rgba(255,244,190,1)");r.addColorStop(.16,"rgba(255,222,130,.7)");r.addColorStop(.5,"rgba(220,236,130,.28)");r.addColorStop(1,"rgba(120,190,100,0)");g.fillStyle=r;g.fillRect(0,0,VW,700);
   // forest in four depths: pale and hazy far away, dark and bold near
   for(let L=0;L<4;L++){const n=16-L*3,fog=[.62,.46,.3,.14][L],col=[[70,118,70],[44,92,52],[28,70,40],[16,48,30]][L];
     for(let i=0;i<n*3;i++){const x=rnd()*VW,y=20+rnd()*210+L*26,sz=70+rnd()*110+L*18;const rg=g.createRadialGradient(x,y,2,x,y,sz);rg.addColorStop(0,`rgba(${col[0]+14},${col[1]+24},${col[2]+10},.95)`);rg.addColorStop(.6,`rgba(${col[0]},${col[1]},${col[2]},.55)`);rg.addColorStop(1,`rgba(${col[0]},${col[1]},${col[2]},0)`);g.fillStyle=rg;g.fillRect(x-sz,y-sz,sz*2,sz*2)}
@@ -31,7 +31,7 @@ function buildBack(){const o=mk(VW,VH),g=o.getContext("2d");
   // fern and shrub mass along the ground line
   for(let i=0;i<90;i++){const x=rnd()*VW,y=500+rnd()*60,sz=30+rnd()*50;const rg=g.createRadialGradient(x,y,1,x,y,sz);rg.addColorStop(0,"rgba(34,84,40,.95)");rg.addColorStop(1,"rgba(20,60,30,0)");g.fillStyle=rg;g.fillRect(x-sz,y-sz,sz*2,sz*2)}
   // sun shafts
-  g.globalCompositeOperation="lighter";for(let i=0;i<7;i++){const x=700+i*95,gr=g.createLinearGradient(x,0,x-260,560);gr.addColorStop(0,"rgba(255,238,170,.16)");gr.addColorStop(1,"rgba(255,238,170,0)");g.fillStyle=gr;g.beginPath();g.moveTo(x,0);g.lineTo(x+34,0);g.lineTo(x-210,560);g.lineTo(x-290,560);g.fill()}g.globalCompositeOperation="source-over";
+  g.globalCompositeOperation="lighter";for(let i=0;i<7;i++){const x=700+i*95,gr=g.createLinearGradient(x,0,x-260,560);gr.addColorStop(0,"rgba(255,240,175,.26)");gr.addColorStop(1,"rgba(255,238,170,0)");g.fillStyle=gr;g.beginPath();g.moveTo(x,0);g.lineTo(x+34,0);g.lineTo(x-210,560);g.lineTo(x-290,560);g.fill()}g.globalCompositeOperation="source-over";
   const mist=g.createLinearGradient(0,380,0,580);mist.addColorStop(0,"rgba(190,226,150,0)");mist.addColorStop(1,"rgba(190,226,150,.4)");g.fillStyle=mist;g.fillRect(0,380,VW,200);
   BACK=o}
 function buildFrame(){const o=mk(VW,VH),g=o.getContext("2d");
@@ -130,10 +130,10 @@ function draw(t){
     pts.forEach(([x,y,k])=>{c.fillStyle="#3a2b18";c.fillRect(x-1.5,y,3,6)});
     c.globalCompositeOperation="lighter";const PN=pts.length;pts.forEach(([x,y,k],pi)=>{const lit=cl((up-.12)/.88*1.9-pi/PN*.9);const fl=(.88+.12*Math.sin(tt*3+k*1.9))*lit;c.globalAlpha=.9*fl;c.drawImage(glow,x-30,y-18,60,60);c.globalAlpha=1;c.fillStyle=`rgba(255,${230+(k%3)*8},${170+(k%4)*10},${.25+.7*lit})`;c.beginPath();c.arc(x,y+11,4.2,0,7);c.fill()});c.globalCompositeOperation="source-over"}
   // 6b · mist hangs between the willows and the stage until the curtain of vines opens
-  {const ma=1-ease(cl((pv-.08)/.62));if(ma>.01){c.setTransform(s*dpr,0,0,s*dpr,ox*dpr,oy*dpr);c.fillStyle=`rgba(168,198,160,${ma*.9})`;c.fillRect(-100,-100,VW+200,VH+200);
-    c.globalCompositeOperation="lighter";for(let i=0;i<7;i++){const x=((tt*14*(i%3+1)+i*260)%2000)-200,y=260+i*85;c.globalAlpha=ma*.35;c.drawImage(glow,x-380,y-150,760,300)}c.globalAlpha=1;c.globalCompositeOperation="source-over"}}
-  // 7 · audience, nearest, leaves the frame as the camera pushes in
-  cam(1.6,1.8);c.drawImage(SEATS,0,VH-250+d*170,VW,360);
+  {const ma=1-ease(cl((pv-.08)/.62));if(ma>.01){c.setTransform(s*dpr,0,0,s*dpr,ox*dpr,oy*dpr);c.fillStyle=`rgba(190,212,150,${ma*.8})`;c.fillRect(-100,-100,VW+200,VH+200);
+    c.globalCompositeOperation="lighter";for(let i=0;i<7;i++){const x=((tt*14*(i%3+1)+i*260)%2000)-200,y=260+i*85;c.globalAlpha=ma*.35;c.drawImage(glow,x-380,y-150,760,300)}c.globalAlpha=ma*.7;c.drawImage(glow,1060-700,300-520,1400,1040);c.globalAlpha=1;c.globalCompositeOperation="source-over"}}
+  // sun shafts drifting across everything
+  if(tier<2){c.setTransform(s*dpr,0,0,s*dpr,ox*dpr,oy*dpr);c.globalCompositeOperation="lighter";for(let i=0;i<5;i++){const x=520+i*190+Math.sin(tt*.2+i)*30,a=.07+.03*Math.sin(tt*.5+i*2);const gr=c.createLinearGradient(x,0,x-300,VH);gr.addColorStop(0,`rgba(255,240,170,${a})`);gr.addColorStop(1,"rgba(255,240,170,0)");c.fillStyle=gr;c.beginPath();c.moveTo(x,-20);c.lineTo(x+70,-20);c.lineTo(x-230,VH);c.lineTo(x-370,VH);c.fill()}c.globalCompositeOperation="source-over"}
 }
 
 /* film grain, vignette and haze are CSS overlays (GPU), not per-frame canvas fills */

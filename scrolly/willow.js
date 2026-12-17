@@ -23,10 +23,10 @@ const FLOW=[flower("rgba(240,196,210,.85)","#a85a78"),flower("rgba(250,244,240,.
 const PET=[petal("#e8b6c6"),petal("#f4e8e6"),petal("#d99ab0")];
 
 /* ---------- strands (verlet ropes) ---------- */
-const LAYERS=[{n:292,len:[.6,.95],nodes:12,thin:1,skip:2,scale:.5,stem:"rgba(48,84,62,.55)",li:3,depth:.35,bloom:.006,alpha:.55},
-              {n:270,len:[.68,1],nodes:14,thin:1,scale:.72,stem:"rgba(34,58,44,.85)",li:0,depth:.6,bloom:.008,alpha:.85},
-              {n:213,len:[.76,1.05],nodes:17,scale:.95,stem:"rgba(36,62,34,.95)",li:1,depth:.85,bloom:.012,alpha:1},
-              {n:63,len:[.88,1.15],nodes:20,scale:1.7,stem:"#16261a",li:4,depth:1.15,bloom:.006,alpha:1}];
+const LAYERS=[{n:292,len:[.6,.95],nodes:12,thin:1,skip:2,scale:.5,stem:"rgba(48,84,62,.55)",li:3,depth:.35,bloom:.028,alpha:.55},
+              {n:270,len:[.68,1],nodes:14,thin:1,scale:.72,stem:"rgba(34,58,44,.85)",li:0,depth:.6,bloom:.04,alpha:.85},
+              {n:213,len:[.76,1.05],nodes:17,scale:.95,stem:"rgba(36,62,34,.95)",li:1,depth:.85,bloom:.065,alpha:1},
+              {n:63,len:[.88,1.15],nodes:20,scale:1.7,stem:"#16261a",li:4,depth:1.15,bloom:.028,alpha:1}];
 let strands=[];
 function build(){strands=LAYERS.map(L=>Array.from({length:L.n},()=>{const x0=R()*1.08-.04,len=L.len[0]+R()*(L.len[1]-L.len[0]);
   const nd=Array.from({length:L.nodes},(_,i)=>({x:x0*W,y:-10+i*(len*H/(L.nodes-1)),px:x0*W,py:-10+i*(len*H/(L.nodes-1))}));
@@ -131,7 +131,7 @@ function drawStrands(layer,t){const L=layer[0].L,img=LEAF[L.li],lw=img.width*.5*
       for(let j=(L.li&&!L.thin)?0:1;j<2;j++){const lr=s.lr[i*2+j],side=j?1:-1,tt=j?.35:.8,x=lerp(a.x,b.x,tt),y=lerp(a.y,b.y,tt),an=ang+side*(.42+lr.a)+Math.sin(t*.002+i+s.ph)*.08;
         const co=Math.cos(an)*dpr,si=Math.sin(an)*dpr,sc=lr.s*(1-i/n*.25);c.setTransform(co*sc,si*sc,-si*sc,co*sc,x*dpr,y*dpr);c.drawImage(img,0,-lh/2,lw,lh)}}
     
-    s.blooms.forEach(bl=>{const q=nd[bl.i];if(!q)return;const f=FLOW[bl.k],z=13*bl.s*L.scale;c.setTransform(dpr,0,0,dpr,q.x*dpr+bl.side*4*dpr,q.y*dpr);c.drawImage(f,-z/2,-z/2,z,z)})});
+    s.blooms.forEach(bl=>{const q=nd[bl.i];if(!q)return;const f=FLOW[bl.k],z=11*bl.s*L.scale;c.setTransform(dpr,0,0,dpr,q.x*dpr+bl.side*4*dpr,q.y*dpr);c.drawImage(f,-z/2,-z/2,z,z)})});
   c.globalAlpha=1;c.setTransform(dpr,0,0,dpr,0,0)}
 const fleaves=Array.from({length:14},()=>({x:Math.random(),y:Math.random(),r:Math.random()*6,ph:Math.random()*6,s:.7+Math.random()*.6,k:Math.floor(Math.random()*3)}));
 function drawLeaves(t,dt){const br=Math.sin(t*.00013)*Math.sin(t*.00007+1.3);fleaves.forEach(q=>{q.ph+=.015*dt;q.x+=(.0004+Math.max(0,br)*.002+Math.sin(q.ph)*.0007+gf*.0018)*dt;q.y+=(.0006+Math.cos(q.ph*.7)*.0004)*dt;q.r+=.02*dt*Math.sin(q.ph);
@@ -149,52 +149,27 @@ function drawGust(t){if(gf<.02)return;const u=(t-gustT)/2800;c.save();c.lineCap=
   for(let i=0;i<20;i++){const y=H*(.08+(i*.047)%.86)+Math.sin(u*6+i)*14,len=W*(.18+(i%5)*.05),x=(u*1.5-.2+(i%7)*.045)*(W+len)-len*.5;
     const g=c.createLinearGradient(x-len,y,x,y);g.addColorStop(0,"rgba(255,244,214,0)");g.addColorStop(1,`rgba(255,244,214,${Math.min(.5,gf*.16)})`);c.strokeStyle=g;c.lineWidth=1+(i%3)*.6;
     c.beginPath();c.moveTo(x-len,y+Math.sin(u*5+i)*6);c.bezierCurveTo(x-len*.6,y-10,x-len*.3,y+10,x,y);c.stroke()}c.restore()}
-function note(x,y,a,sz){c.save();c.globalAlpha=a;c.translate(x,y);c.fillStyle="#fff7d8";c.strokeStyle="#fff7d8";c.lineWidth=1.4;c.beginPath();c.ellipse(0,0,sz*.55,sz*.4,-.4,0,7);c.fill();
-  c.beginPath();c.moveTo(sz*.5,-sz*.15);c.lineTo(sz*.5,-sz*1.5);c.quadraticCurveTo(sz*1.3,-sz*1.1,sz*1.1,-sz*.5);c.stroke();c.restore()}
-function drawBee(t){const bt=t*.00011,x=W*(.5+.4*Math.sin(bt*1.3)+.06*Math.sin(bt*7)),y=H*(.46+.2*Math.sin(bt*2.1+1)+.035*Math.sin(bt*11));
-  const dx=Math.cos(bt*1.3)*1.3,face=dx>=0?1:-1,tr=bee.tr;bee.x=x;bee.y=y;tr.push({x,y});if(tr.length>70)tr.shift();
-  /* a soft dotted flight trail, like a storybook bee */
-  c.save();c.lineCap="round";for(let i=2;i<tr.length;i+=2){const a=i/tr.length;c.strokeStyle=`rgba(255,236,170,${a*.32})`;c.lineWidth=.8+a*1.2;c.beginPath();c.moveTo(tr[i-2].x,tr[i-2].y);c.lineTo(tr[i].x,tr[i].y);c.stroke()}c.restore();
-  const bob=Math.sin(t*.011)*1.6;c.save();c.translate(x,y+bob);c.scale(face*1.35,1.35);c.rotate(Math.sin(t*.008)*.1-face*.05);
-  const gl=c.createRadialGradient(0,0,2,0,0,22);gl.addColorStop(0,"rgba(255,225,140,.28)");gl.addColorStop(1,"rgba(255,225,140,0)");c.fillStyle=gl;c.beginPath();c.arc(0,0,22,0,7);c.fill();
-  /* legs and antennae */
-  c.strokeStyle="#241b12";c.lineWidth=.8;c.beginPath();[-2,1.5,5].forEach((lx,i)=>{c.moveTo(lx,4);c.lineTo(lx-1.5,8+Math.sin(t*.02+i)*.8)});c.moveTo(10,-3);c.quadraticCurveTo(14,-8,17,-7);c.moveTo(10,-2);c.quadraticCurveTo(15,-5,18,-3);c.stroke();
-  /* wings: two layers, blurred by the beat */
-  const fl=Math.sin(t*.11);[[-3,-5,-.7,.5],[2,-6,-.1,.75]].forEach(([wx,wy,a0,al])=>{c.save();c.translate(wx,wy);c.rotate(a0-.2+fl*.55);c.fillStyle=`rgba(240,250,255,${.55*al})`;c.strokeStyle=`rgba(150,170,190,${.7*al})`;c.lineWidth=.6;
-    c.beginPath();c.ellipse(0,-6.5,3.4,8,0,0,7);c.fill();c.stroke();c.beginPath();c.moveTo(0,0);c.lineTo(0,-13);c.moveTo(0,-4);c.lineTo(-2,-9);c.stroke();c.restore()});
-  /* abdomen with stripes, fuzzy thorax, head */
-  const g=c.createLinearGradient(0,-6,0,6);g.addColorStop(0,"#f2c04a");g.addColorStop(1,"#b9822a");c.fillStyle=g;c.beginPath();c.ellipse(-3,0,9,5.6,0,0,7);c.fill();
-  c.save();c.beginPath();c.ellipse(-3,0,9,5.6,0,0,7);c.clip();c.fillStyle="#2a2018";[-7,-2.5].forEach(sx=>{c.beginPath();c.ellipse(sx,0,1.7,7,0,0,7);c.fill()});c.restore();
-  const th=c.createRadialGradient(6,-1,1,6,-1,5.5);th.addColorStop(0,"#f6d377");th.addColorStop(1,"#c18a2c");c.fillStyle=th;c.beginPath();c.arc(6,-.5,4.8,0,7);c.fill();
-  c.fillStyle="#2a2018";c.beginPath();c.arc(10.8,0,3.1,0,7);c.fill();c.fillStyle="#fff";c.beginPath();c.arc(11.8,-.8,.8,0,7);c.fill();
-  c.beginPath();c.moveTo(-11.5,0);c.lineTo(-14.5,.6);c.lineTo(-11.5,1.4);c.fill();c.restore()}
-/* the bird: swoops in, perches on a willow twig and sings (notes drift up), then flies on */
-const NT=[];
-function drawSongbird(pose,fl,sing,tilt){/* faces +x; origin = body centre */
-  c.save();c.rotate(tilt);
-  if(pose==="fly"){c.fillStyle="#2c2018";c.save();c.rotate(-.1+fl*.9);c.beginPath();c.moveTo(0,-2);c.quadraticCurveTo(-4,-22-fl*4,-15,-19-fl*5);c.quadraticCurveTo(-8,-9,4,-1);c.fill();c.restore()}
-  /* tail */c.fillStyle="#3f2f23";c.beginPath();c.moveTo(-9,-1);c.lineTo(-24,pose==="perch"?7:2);c.lineTo(-22,pose==="perch"?10:5);c.lineTo(-8,3);c.fill();
-  /* body, breast, head */c.fillStyle="#6b4f37";c.beginPath();c.ellipse(0,0,13,8,.05,0,7);c.fill();
-  const br=c.createRadialGradient(6,3,1,6,3,10);br.addColorStop(0,"#f08b4a");br.addColorStop(1,"#c9622e");c.fillStyle=br;c.beginPath();c.ellipse(5,2.5,8.5,6,.2,0,7);c.fill();
-  c.fillStyle="#6b4f37";c.beginPath();c.arc(11.5,-5,5.2,0,7);c.fill();c.fillStyle="#d77a3d";c.beginPath();c.ellipse(13.4,-3.2,3.2,2.4,.3,0,7);c.fill();
-  /* beak (opens while singing) */const o=sing?Math.abs(Math.sin(performance.now()*.02))*2.6:0;c.fillStyle="#d8b457";c.beginPath();c.moveTo(16,-6.4);c.lineTo(21,-5.2-o*.3);c.lineTo(16,-5);c.fill();c.beginPath();c.moveTo(16,-4.6);c.lineTo(20,-3.4+o);c.lineTo(15.5,-3.6);c.fill();
-  c.fillStyle="#120d09";c.beginPath();c.arc(12.8,-6.2,1.25,0,7);c.fill();c.fillStyle="#fff";c.beginPath();c.arc(13.2,-6.6,.4,0,7);c.fill();
-  if(pose==="perch"){c.fillStyle="#2c2018";c.beginPath();c.ellipse(-2,1.5,8,4.2,.2,0,7);c.fill();c.strokeStyle="#4a3a2a";c.lineWidth=1.1;c.beginPath();c.moveTo(0,7);c.lineTo(0,12);c.moveTo(3,7);c.lineTo(3,12);c.stroke()}
-  c.restore()}
-function drawBird(t,dt){
-  if(bird.st===0){bird.next-=dt*16;if(bird.next<=0){bird.st=1;bird.t=0;bird.dir=R()<.5?1:-1;bird.px=W*(bird.dir>0?.58+R()*.16:.26+R()*.16);bird.py=H*(.3+R()*.12);bird.sx=bird.dir>0?-70:W+70;bird.sy=H*(.06+R()*.1)}if(!NT.length)return}
-  let x=0,y=0,pose="fly",tilt=0,sing=false,vis=bird.st>0;
-  if(bird.st===1){bird.t+=dt*16/2800;const k=Math.min(1,bird.t),e=ease(k);x=lerp(bird.sx,bird.px,e);y=lerp(bird.sy,bird.py,e)+Math.sin(k*8)*6*(1-k);tilt=(.3*(1-k)-.15*k)*bird.dir;if(k>=1){bird.st=2;bird.t=0;if(soundOn)song()}}
-  else if(bird.st===2){bird.t+=dt*16/4600;const k=bird.t;x=bird.px;y=bird.py;pose="perch";sing=k>.08&&k<.8;tilt=-.12+Math.sin(t*.004)*.03;
-    if(sing&&(bird.nt=(bird.nt||0)-dt*16)<=0){bird.nt=420;NT.push({x:x+bird.dir*24,y:y-10,a:1,vx:bird.dir*(.25+R()*.2),s:5+R()*2});if(soundOn&&R()<.5)song()}
-    if(k>=1){bird.st=3;bird.t=0}}
-  else if(bird.st===3){bird.t+=dt*16/2200;const k=Math.min(1,bird.t),e=k*k;x=bird.px+bird.dir*e*(W*.7);y=bird.py-e*H*.3-Math.sin(k*6)*5*k;tilt=-.35*bird.dir*k;if(k>=1){bird.st=0;bird.next=6000+R()*8000}}
-  for(let i=NT.length-1;i>=0;i--){const n=NT[i];n.x+=n.vx*dt;n.y-=.45*dt;n.vx+=Math.sin(t*.003+i)*.004;n.a-=.0065*dt;if(n.a<=0){NT.splice(i,1);continue}note(n.x,n.y,n.a,n.s)}
-  if(!vis)return;
-  /* the twig it perches on, fading in as the bird nears */
-  const tw=bird.st===1?ease(cl((bird.t-.5)/.5)):bird.st===2?1:1-cl(bird.t*2);if(tw>.01){c.save();c.globalAlpha=tw;c.translate(bird.px,bird.py+13);c.scale(bird.dir,1);c.strokeStyle="#2a1f16";c.lineWidth=3.2;c.lineCap="round";c.beginPath();c.moveTo(-90,-5);c.quadraticCurveTo(-30,4,40,0);c.stroke();c.lineWidth=1.6;c.beginPath();c.moveTo(-20,2);c.quadraticCurveTo(0,14,20,22);c.stroke();
-    [[-55,-4,-.5],[-10,2,.5],[28,0,-.3],[18,20,.9]].forEach(([lx,ly,la])=>{c.save();c.translate(lx,ly);c.rotate(la);c.drawImage(LEAF[1],0,-LEAF[1].height*.2,LEAF[1].width*.4,LEAF[1].height*.4);c.restore()});c.restore()}
-  c.save();c.translate(x,y);c.scale(bird.dir*1.25,1.25);drawSongbird(pose,Math.sin(t*.035),sing,tilt*(bird.dir>0?1:1));c.restore()}
+/* occasional wildlife, kept naturalistic: a small bee working across the frame and a distant songbird crossing */
+const crit={bee:{on:0,next:7000},bird:{st:0,next:12000}};
+function drawBee(t,dt){const b=crit.bee;if(!b.on){b.next-=dt*16;if(b.next<=0){b.on=1;b.t=0;b.dir=R()<.5?1:-1;b.y0=.34+R()*.3;b.sd=R()*100;b.dur=12000+R()*4000}return}
+  b.t+=dt*16/b.dur;const k=b.t;if(k>=1){b.on=0;b.next=35000+R()*30000;return}
+  const x=W*((b.dir>0?-.04:1.04)+b.dir*1.08*k+.025*Math.sin(k*30+b.sd)+.015*Math.sin(k*77)),y=H*(b.y0+.1*Math.sin(k*8+b.sd)+.012*Math.sin(k*90+b.sd)),al=Math.min(1,k*14,(1-k)*14);
+  c.save();c.setTransform(dpr,0,0,dpr,0,0);c.translate(x,y);c.scale(b.dir,1);c.rotate(Math.sin(k*40)*.12);c.globalAlpha=al*.92;
+  const fl=Math.sin(t*.14);c.fillStyle="rgba(230,240,250,.38)";c.strokeStyle="rgba(120,130,140,.35)";c.lineWidth=.5;
+  [[-.7,.6],[-.2,.35],[.3,.18]].forEach(([a0,al2])=>{c.save();c.translate(-1,-2.4);c.rotate(a0+fl*.55);c.globalAlpha*=al2+.2;c.beginPath();c.ellipse(0,-4,1.7,4.6,0,0,7);c.fill();c.stroke();c.restore()});
+  c.fillStyle="#d8a238";c.beginPath();c.ellipse(-3.2,.4,4.4,2.7,.05,0,7);c.fill();
+  c.save();c.beginPath();c.ellipse(-3.2,.4,4.4,2.7,.05,0,7);c.clip();c.fillStyle="#241a10";[-5.6,-3.4,-1.2].forEach(sx=>c.fillRect(sx,-4,1.1,8));c.restore();
+  c.fillStyle="#6a4a1c";c.beginPath();c.ellipse(1.2,-.3,2.6,2.4,0,0,7);c.fill();c.fillStyle="#1c1410";c.beginPath();c.arc(4,-.1,1.5,0,7);c.fill();
+  c.strokeStyle="#1c1410";c.lineWidth=.5;c.beginPath();c.moveTo(0,2);c.lineTo(-1,4.6);c.moveTo(1.6,2);c.lineTo(1.6,4.8);c.stroke();c.restore()}
+function drawBird(t,dt){const b=crit.bird;if(!b.st){b.next-=dt*16;if(b.next<=0){b.st=1;b.t=0;b.dir=R()<.5?1:-1;b.y=H*(.14+R()*.2);b.dur=8000+R()*2500;b.c2=false;if(soundOn)song()}return}
+  b.t+=dt*16/b.dur;const k=b.t;if(k>=1){b.st=0;b.next=30000+R()*30000;return}if(k>.5&&!b.c2){b.c2=true;if(soundOn&&R()<.6)song()}
+  const x=b.dir>0?lerp(-50,W+50,k):lerp(W+50,-50,k),y=b.y+Math.sin(k*6)*H*.03-k*H*.05,al=Math.min(1,k*10,(1-k)*10)*.72;
+  // bursts of flapping between short glides
+  const burst=Math.max(0,Math.sin(t*.0016+b.y)),fl=Math.sin(t*.024)*(.25+.75*Math.min(1,burst*2.2));
+  c.save();c.setTransform(dpr,0,0,dpr,0,0);c.translate(x,y);c.scale(b.dir,1);c.rotate(-.05+Math.cos(k*6)*.08);c.globalAlpha=al;c.fillStyle="#1a1d16";
+  c.beginPath();c.ellipse(0,0,8.5,2.9,0,0,7);c.fill();c.beginPath();c.arc(8.2,-.8,2.3,0,7);c.fill();c.beginPath();c.moveTo(10,-1);c.lineTo(12.6,-.4);c.lineTo(10,.2);c.fill();
+  c.beginPath();c.moveTo(-8,0);c.lineTo(-15,-1.8);c.lineTo(-14.6,1.6);c.fill();
+  [1,.55].forEach((s2,i)=>{c.globalAlpha=al*(i?.5:1);c.beginPath();c.moveTo(-3,-.6);c.quadraticCurveTo(-5,-14*fl*s2-2,-15,-9*fl*s2-1);c.quadraticCurveTo(-9,-3*fl*s2-1,3,-.6);c.fill()});c.restore()}
 
 /* ---------- loop ---------- */
 function frame(t){requestAnimationFrame(frame);if(!sec.offsetParent||!W){if(cv.clientWidth)size();if(soundOn&&A)fxBus.gain.setTargetAtTime(0,A.currentTime,.3);return}
@@ -215,6 +190,8 @@ function frame(t){requestAnimationFrame(frame);if(!sec.offsetParent||!W){if(cv.c
   if(!RM)sim(tt,dt,e);else sim(0,1,e);
   c.setTransform(dpr,0,0,dpr,0,0);bg(e,tt);
   drawStrands(strands[0],tt);drawStrands(strands[1],tt);
+  if(!RM&&TIER()<2)drawBird(tt,dt);
+  if(!RM&&TIER()<2)drawBee(tt,dt);
   drawStrands(strands[2],tt);
   if(!RM)drawLeaves(tt,dt);
   drawGust(tt);
