@@ -146,10 +146,13 @@ function draw(t){
 let first=true,parity=0;
 function frame(t){requestAnimationFrame(frame);
   const r=world.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){lastT=0;return}
+  // The stage belongs to the first beat: behind the closed willows there is only the green glade; it fades in as the vines part.
+  const pvv=window.__pv||0,rv=Math.min(1,Math.max(0,(pvv-.2)/.4)),rs=rv*rv*(3-2*rv);cv.style.opacity=rs.toFixed(3);window.__s2d=rs>.004;
+  if(rs<=.004&&!first)return;
   // measure real frame time and step quality down if the machine is struggling
   if(lastT){const dt=t-lastT;ema+=(Math.min(dt,120)-ema)*.06;if(t>cool&&ema>26&&tier<2){tier++;cool=t+2500;window.__tier=tier;q=tier>=2?.75:1;ema=18}}lastT=t;
   {const cu=window.__cur||0,m=cu>2.2?3:(cu>1.6||tier>=1)?1:0;if(m&&(parity++&m))return}
   if(!size())return;if(dirty||!BACK)rebuild();
-  draw(t);if(first){first=false;window.__s2d=true;document.dispatchEvent(new Event("sgs:stage"))}}
+  draw(t);if(first){first=false;document.dispatchEvent(new Event("sgs:stage"))}}
 requestAnimationFrame(frame);
 })();

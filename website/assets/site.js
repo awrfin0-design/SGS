@@ -338,3 +338,22 @@ total();})();
   const grp=new Map();
   document.querySelectorAll("main .card,main .feat,main .stat,main .person,main .tile,main .night").forEach(el=>{if(el.closest("#story,#world"))return;const par=el.parentElement,k=grp.get(par)||0;grp.set(par,k+1);el.style.setProperty("--d",Math.min(k,8)*70+"ms");el.classList.add("fx-rv");io.observe(el)});
 })();
+
+
+/* ===== Cast & Crew directory: view toggle, role chips, play filter, search ===== */
+(function(){
+  function init(root){if(root.dataset.cd)return;root.dataset.cd="1";
+    const cards=[...root.querySelectorAll(".cc")],cnt=root.querySelector(".cast-count"),empty=root.querySelector(".cast-empty"),chips=root.querySelector(".chips");
+    const q=root.querySelector("input[type=search]"),sel=root.querySelector("select");let view="person",role="all";
+    function render(){const term=(q.value||"").trim().toLowerCase();let n=0;
+      cards.forEach(c=>{let ok=c.dataset.kind===view;if(ok&&view==="person"&&role!=="all")ok=c.dataset.role===role;
+        if(ok&&sel.value!=="all")ok=c.dataset.play==="both"||c.dataset.play===sel.value;
+        if(ok&&term)ok=c.textContent.toLowerCase().includes(term)||c.dataset.role.includes(term);
+        c.hidden=!ok;if(ok)n++});
+      chips.style.display=view==="person"?"":"none";
+      cnt.textContent="Showing "+n+" "+(view==="person"?"people":"characters")+" · all pending announcement";empty.hidden=n>0}
+    root.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{view=b.dataset.view;root.querySelectorAll(".seg button").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on)});render()}));
+    chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;role=b.dataset.role;chips.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));render()});
+    q.addEventListener("input",render);sel.addEventListener("change",render);render()}
+  const go=()=>document.querySelectorAll(".cast-dir").forEach(init);go();addEventListener("hashchange",()=>setTimeout(go,50))
+})();

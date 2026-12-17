@@ -60,7 +60,7 @@ NAV = [
     ("Explore", [("Performances", "performances.html", 2), ("Get Involved", "get-involved.html", 1),
                  ("Partners & Supporters", "partners.html", 1), ("Vote", "vote.html", 1), ("Gallery", "gallery.html", 3)], ("stage", "dusk", 5)),
     ("About", [("About", "about.html", 1), ("East Goshen", "east-goshen.html", 1), ("Vision & Mission", "vision-mission.html", 1),
-               ("Our Team", "team.html", 1), ("Contact Us", "contact.html", 1), ("Press", "press.html", 3),
+               ("Our Team", "team.html", 1), ("Cast &amp; Crew", "cast.html", 1), ("Contact Us", "contact.html", 1), ("Press", "press.html", 3),
                ("Privacy Policy", "privacy.html", 1)], ("trail", "day", 6)),
 ]
 
@@ -380,6 +380,7 @@ def team():
 {page_title("Our Team", "About", "forest", "golden", 140)}
 <section class="band birch"><div class="wrap">{h2("Executive")}{grid(300, 4)}</div></section>
 <section class="band birch2">{edge("#e6dac3")}<div class="wrap">{h2("Administration")}{grid(310, 4)}</div></section>
+<section class="band birch"><div class="wrap split"><div>{h2("Cast &amp; Crew")}{gk(2)}</div><div>{btn("Browse the cast &amp; crew", "cast.html", "", "users")}</div></div></section>
 {cta_band("stage", "dusk", 141, btn("Work with us", "get-involved.html#work", "", "work") + btn("Contact Us", "contact.html", "timber", "mail"))}
 <dialog class="bio" id="bio" aria-label="Team member"><button class="x" type="button" aria-label="Close">{ico("x")}</button>
   <div class="bio-in"><div class="art" data-art="portrait" data-pal="dusk" data-seed="1"></div>

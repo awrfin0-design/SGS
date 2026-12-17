@@ -279,9 +279,12 @@ function boot(root) {
   setTime("dusk").then(() => { status.textContent = ""; }); frame();
 }
 
+function hasGL() { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } }
+function showStill(root) { const fb = root.querySelector(".amp3d-fb"); if (fb) fb.hidden = false; root.classList.add("nogl"); const st = root.querySelector(".amp3d-status"); if (st) st.textContent = ""; }
 function start() {
   document.querySelectorAll(".amp3d:not([data-booted])").forEach((root) => {
-    const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { io.disconnect(); root.dataset.booted = "1"; try { boot(root); } catch (err) { root.querySelector(".amp3d-status").textContent = "3D view needs WebGL: " + err.message; } } }, { rootMargin: "300px" });
+    if (!hasGL()) { root.dataset.booted = "1"; showStill(root); return; }
+    const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { io.disconnect(); root.dataset.booted = "1"; try { boot(root); } catch (err) { showStill(root); } } }, { rootMargin: "300px" });
     io.observe(root);
   });
 }

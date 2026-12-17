@@ -294,6 +294,39 @@ def day_guides(title="Day Guides", intro=True):
   <details class="sheet-wrap"><summary class="btn timber">{ico("doc")}<span>Preview a Day Guide</span></summary>{guide_sheet()}</details>
 </div></section>'''
 
+def cast_dir():
+    roles = [("Producers", 3), ("Event planners", 3), ("Directors", 2), ("Designers", 4), ("Actors", 12), ("Storytellers", 4), ("Crew", 8)]
+    chips = '<button type="button" class="chip on" data-role="all">All</button>' + "".join(f'<button type="button" class="chip" data-role="{r.lower().replace(" ", "-")}">{r}</button>' for r, _ in roles)
+    cards, seed = [], 400
+    for r, n in roles:
+        for k in range(n):
+            seed += 1
+            play = "" if r in ("Producers", "Event planners", "Crew") else (" play1" if k % 2 == 0 else " play2")
+            cards.append(f'<li class="cc" data-kind="person" data-role="{r.lower().replace(" ", "-")}" data-play="{"both" if not play else play.strip()}"><button class="person fade" type="button" data-seed="{seed}" aria-haspopup="dialog" aria-label="Open profile">{art("portrait", "dusk", seed)}<span class="role">{r[:-1] if r.endswith("s") else r}</span>{gk(1)}<span class="pend">Pending</span><span class="more">{ico("plus")}View profile</span></button></li>')
+    for pl in ("1", "2"):
+        for k in range(8):
+            seed += 1
+            cards.append(f'<li class="cc" data-kind="character" data-role="characters" data-play="play{pl}" hidden><button class="person fade" type="button" data-seed="{seed}" aria-haspopup="dialog" aria-label="Open character">{art("portrait", "golden", seed)}<span class="role">Character · Play {"One" if pl == "1" else "Two"}</span>{gk(1)}<span class="pend">Pending</span><span class="more">{ico("plus")}View character</span></button></li>')
+    body = f'''
+{page_title("Cast & Crew", "About", "stage", "dusk", 410)}
+<section class="band birch"><div class="wrap cast-dir" id="castdir">
+  <div class="cast-bar">
+    <div class="seg" role="tablist" aria-label="View"><button type="button" class="on" data-view="person" role="tab" aria-selected="true">People</button><button type="button" data-view="character" role="tab" aria-selected="false">Characters</button></div>
+    <label class="srch"><span class="sr">Search</span><input type="search" placeholder="Search name or role" aria-label="Search cast and crew"></label>
+    <label class="sel"><span class="sr">Play</span><select aria-label="Filter by play"><option value="all">Both plays</option><option value="play1">Play One</option><option value="play2">Play Two</option></select></label>
+  </div>
+  <div class="chips" role="group" aria-label="Role">{chips}</div>
+  <p class="cast-count" aria-live="polite"></p>
+  <ul class="grid g4 cast-grid">{"".join(cards)}</ul>
+  <p class="cast-empty" hidden>No one matches yet. Names are pending announcement.</p>
+</div></section>
+<dialog class="bio" id="bio" aria-label="Profile"><button class="x" type="button" aria-label="Close">{ico("x")}</button>
+  <div class="bio-in"><div class="art" data-art="portrait" data-pal="dusk" data-seed="1"></div>
+  <div class="tx">{gk(1, "lg")}{gk(1, "sm")}{gk(6)}<a class="btn sm timber" href="#">{ico("mail")}<span>Email</span></a></div></div></dialog>
+'''
+    page("cast.html", "Cast & Crew", body, "SGS cast and crew directory: e-commerce style cards for producers, event planners, directors, designers, actors, storytellers, crew and characters, filterable and searchable, all pending.")
+
+
 def performance_detail():
     groups = [("Directors", 2), ("Designers", 4), ("Cast", 12), ("Storytellers", 4), ("Crew", 8)]
     tabs = "".join(f'<button role="tab" id="t-g{i}" data-hash="{g.lower()}" aria-controls="p-g{i}" aria-selected="{str(i == 0).lower()}" tabindex="{0 if i == 0 else -1}">{g}</button>' for i, (g, _) in enumerate(groups))
@@ -591,7 +624,7 @@ def vision():
 '''
     page("vision-mission.html", "Vision & Mission", body, "SGS Vision and Mission: professional outdoor theater in East Goshen Park, free and affordable tickets, local talent, respect for the land, digital-free evenings.")
 
-MORE = MORE + (checkout, checkout_flow, vision)
+MORE = MORE + (checkout, checkout_flow, vision, cast_dir)
 
 # ------------------------------------------------------------ ABOUT + EAST GOSHEN (deck content, 3D amphitheater)
 def _feats(items, cols="g3"):
@@ -637,6 +670,8 @@ GROUND_PLAN = '''<svg class="gplan" viewBox="0 0 600 420" role="img" aria-label=
 <rect x="420" y="18" width="150" height="30" fill="#fff" stroke="#777"/><text x="495" y="37" text-anchor="middle">8 Staff &amp; cast (fenced)</text></g>
 <path d="M300 300 l0 -18 m-6 6 l6 -6 6 6" stroke="#333" fill="none"/></svg>'''
 
+FB64 = open(__import__("pathlib").Path(__file__).parent / "scrolly/amp3d/fallback.b64").read()
+
 def east_goshen():
     partner = [("hands", "Free & affordable", "Free and affordable programming, with a potential East Goshen resident discount."),
                ("users", "Local jobs & volunteers", "Volunteer roles for all ages; skilled locals can audition or apply for paid positions."),
@@ -654,7 +689,7 @@ def east_goshen():
 <section class="band wood-d" id="amphitheater"><div class="wrap">
   <div class="head">{h2("See our Amphitheater")}</div>
   <div class="amp3d" tabindex="0" aria-label="Interactive 3D model of the amphitheater">
-    <div class="amp3d-view"></div><div class="amp3d-labels" hidden></div><p class="amp3d-status">Loading 3D…</p>
+    <div class="amp3d-view"></div><div class="amp3d-fb" hidden><img alt="Still view of the amphitheater: stage, lawn seating, string lights and sycamores at dusk" src="data:image/jpeg;base64,{FB64}"><p>Your browser has WebGL turned off, so the interactive 3D model can't run. This is a still of the same scene. Turn on hardware acceleration in your browser settings to explore it.</p></div><div class="amp3d-labels" hidden></div><p class="amp3d-status">Loading 3D…</p>
     <div class="amp3d-bar">
       <div class="seg" role="group" aria-label="View"><button type="button" data-view="perch" aria-pressed="true">Lookout</button><button type="button" data-view="inside" aria-pressed="false">Go inside</button><button type="button" data-view="stage" aria-pressed="false">From the stage</button><button type="button" data-view="map" aria-pressed="false">Map</button></div>
       <div class="seg" role="group" aria-label="Time"><button type="button" data-time="dusk" aria-pressed="true">8 PM</button><button type="button" data-time="night" aria-pressed="false">8:30 PM</button></div>

@@ -8,7 +8,7 @@ ROOT = Path(__file__).parent
 SITE, DEL = ROOT / "website", ROOT / "deliverables"
 CSS = (SITE / "assets/site.css").read_text()
 SITEJS = (SITE / "assets/site.js").read_text()
-LIVE = ["index", "get-involved", "partners", "about", "east-goshen", "vision-mission", "team", "contact", "vote", "tickets", "checkout", "checkout-flow",
+LIVE = ["index", "get-involved", "partners", "about", "east-goshen", "vision-mission", "team", "cast", "contact", "vote", "tickets", "checkout", "checkout-flow",
         "privacy", "terms", "cookies", "modules", "404"]
 PREVIEW = [("schedule", "Schedule / Calendar"), ("getting-there", "Getting There & Location"), ("dining", "Dining"), ("faqs", "FAQs"),
            ("performances", "Performances"), ("performance-detail", "Performance detail (sub-page)"), ("gallery", "Gallery"), ("press", "Press")]
@@ -50,7 +50,7 @@ def bundle(setname, out):
     router = ROUTER % repr(titles).replace("'", '"')
     html = (f"{head}<style>\n{CSS}\n{extra_css}</style>\n</head><body>\n{relink(top)}<main id=\"main\">\n"
             + relink("\n".join(views)) + f"\n</main>\n{relink(bot)}<script>\n{SITEJS}\n</script>\n"
-            + (f"<script>\n{extra_js}\n</script>\n" if extra_js else "") + f"<script>{router}</script>\n{panel}</body></html>\n")
+            + (f"<script>\n{extra_js}\n</script>\n" if extra_js else "") + f"<script>{router}</script>\n<script>\n{(ROOT / 'scrolly/layout.js').read_text()}\n</script>\n{panel}</body></html>\n")
     (DEL / out).write_text(html)
     print(out, len(html) // 1024, "KB")
 
