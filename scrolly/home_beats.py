@@ -127,7 +127,7 @@ EDITOR = '''<aside class="bed" id="bed" aria-label="Beat editor">
 
 
 def parts():
-    return (overlay(), EDITOR, (HERE / "beats.css").read_text(), (HERE / "beats.js").read_text() + "\n" + (HERE / "waltz.js").read_text() + "\n" + (HERE / "willow.js").read_text())
+    return (overlay(), EDITOR, (HERE / "beats.css").read_text(), (HERE / "tree_data.js").read_text() + "\n" + (HERE / "beats.js").read_text() + "\n" + (HERE / "waltz.js").read_text() + "\n" + (HERE / "willow.js").read_text())
 
 WILLOW = '''<div id="world">
   <div class="w-stage"><canvas id="wcv" aria-hidden="true"></canvas>

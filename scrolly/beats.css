@@ -89,9 +89,9 @@ body.away .scrub,body.nostory .scrub,body.nostory .bed{opacity:0;pointer-events:
 @media (prefers-reduced-motion:reduce){#story .pc,#story .pc-in{transition:none}}
 
 /* full-bleed nights carousel */
-#story .pfull{position:absolute;inset:0;overflow:hidden;background:var(--pb);color:var(--pk);transition:background .9s var(--ease),color .6s;touch-action:pan-y;user-select:none}
-#story .pf-track{position:absolute;top:0;bottom:0;left:0;display:flex;gap:18px;transition:transform .9s var(--ease);will-change:transform}
-#story .ps{position:relative;flex:0 0 calc(100vw - 110px);height:100%;overflow:hidden;color:var(--pk);cursor:pointer;transition:filter .9s,transform .9s var(--ease)}
+#story .pfull{position:absolute;inset:clamp(76px,12vh,120px) clamp(14px,5.5vw,84px) clamp(22px,5vh,54px);border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);overflow:hidden;background:var(--pb);color:var(--pk);transition:background .9s var(--ease),color .6s;touch-action:pan-y;user-select:none}
+#story .pf-track{position:absolute;top:0;bottom:0;left:0;width:100%;display:flex;gap:18px;transition:transform .9s var(--ease);will-change:transform}
+#story .ps{position:relative;flex:0 0 calc(100% - 96px);height:100%;overflow:hidden;color:var(--pk);cursor:pointer;transition:filter .9s,transform .9s var(--ease)}
 #story .ps.prev,#story .ps.next{filter:brightness(.7) saturate(.8);transform:scale(.94)}
 #story .ps.act{cursor:default}
 #story .ps-sky{position:absolute;inset:0;width:100%;height:100%}
@@ -99,7 +99,7 @@ body.away .scrub,body.nostory .scrub,body.nostory .bed{opacity:0;pointer-events:
 #story .ps.prev .hl3,#story .ps.next .hl3{transform:translateX(80px)}#story .ps.prev .hl2,#story .ps.next .hl2{transform:translateX(40px)}
 #story .ps.prev .ps-sun,#story .ps.next .ps-sun{transform:translateY(140px)}
 #story .tw{animation:tw 2.8s ease-in-out infinite}@keyframes tw{50%{opacity:.2}}
-#story .ps-c{position:absolute;left:clamp(28px,7vw,120px);bottom:clamp(70px,13vh,140px);max-width:640px;opacity:0;transform:translateY(30px);transition:opacity .6s .25s,transform .9s .25s var(--ease)}
+#story .ps-c{position:absolute;left:clamp(24px,5vw,90px);bottom:clamp(70px,12vh,120px);max-width:640px;opacity:0;transform:translateY(30px);transition:opacity .6s .25s,transform .9s .25s var(--ease)}
 #story .ps.act .ps-c{opacity:1;transform:none}
 #story .ps-tag{display:inline-block;border:1.5px solid currentColor;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 #story .ps-d{margin:18px 0 4px;font-size:clamp(15px,1.4vw,20px);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
@@ -116,7 +116,7 @@ body.away .scrub,body.nostory .scrub,body.nostory .bed{opacity:0;pointer-events:
 #story .pf-ar:hover{background:var(--pk);color:var(--pb)}
 #story .pfull .pdots{display:flex;gap:9px}#story .pfull .pdots button{width:9px;height:9px;padding:0;border-radius:50%;border:1.5px solid currentColor;background:transparent;cursor:pointer;transition:transform .3s,background .3s}
 #story .pfull .pdots button.on{background:currentColor;transform:scale(1.35)}
-@media (max-width:700px){#story .ps{flex-basis:calc(100vw - 44px)}#story .pf-top{top:68px}#story .pf-top b{display:none}}
+@media (max-width:700px){#story .ps{flex-basis:calc(100% - 34px)}#story .pf-top{top:18px}#story .pf-top b{display:none}}
 /* willow-branch curtain intro */
 #willow{pointer-events:none;height:300vh}
 #world{position:relative;background:#0a160c}

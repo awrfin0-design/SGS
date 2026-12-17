@@ -63,11 +63,14 @@ const txt="Something is stirring . . .";kick.setAttribute("aria-label",txt);
 kick.innerHTML=[...txt].map((ch,i)=>`<span class="ch" aria-hidden="true" style="--i:${i};--r:${(Math.sin(i*7.3)*70).toFixed(0)}deg;--y:${(Math.sin(i*2.1)*110).toFixed(0)}px">${ch===" "?"&nbsp;":ch}</span>`).join("");
 function blow(now){gustT=now;kick.classList.remove("blow");void kick.offsetWidth;kick.classList.add("blow");if(A&&soundOn){windG.gain.setTargetAtTime(.25,A.currentTime,.2);windG.gain.setTargetAtTime(.04,A.currentTime+1.6,.6)}}
 function span(){return Math.max(1,sec.offsetHeight)}
-function glideTo(frac){const y0=scrollY,y1=sec.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(stage).top)||0)+span()*frac;
-  if(RM){scrollTo(0,y1);return}const d=2800,t0=performance.now();cancelAnimationFrame(glide);
-  const stop=()=>cancelAnimationFrame(glide);addEventListener("wheel",stop,{once:true,passive:true});addEventListener("touchstart",stop,{once:true,passive:true});
-  const step=n=>{const k=Math.min(1,(n-t0)/d);scrollTo(0,y0+(y1-y0)*ease(k));if(k<1)glide=requestAnimationFrame(step)};glide=requestAnimationFrame(step)}
-document.getElementById("wEnter").onclick=()=>{if(!soundOn)setSound(true);glideTo(.6)};
+let chain=0;const root=document.documentElement;
+function glideY(y1,d,done){const y0=scrollY;if(RM){scrollTo({top:y1,behavior:"instant"});done&&done();return}const t0=performance.now();cancelAnimationFrame(glide);root.style.scrollBehavior="auto";
+  const stop=()=>{cancelAnimationFrame(glide);clearTimeout(chain);root.style.scrollBehavior=""};
+  addEventListener("wheel",stop,{once:true,passive:true});addEventListener("touchstart",stop,{once:true,passive:true});addEventListener("keydown",stop,{once:true});
+  const step=n=>{const k=Math.min(1,(n-t0)/d);scrollTo({top:y0+(y1-y0)*ease(k),behavior:"instant"});if(k<1)glide=requestAnimationFrame(step);else{root.style.scrollBehavior="";done&&done()}};glide=requestAnimationFrame(step)}
+function glideTo(frac,d,done){glideY(sec.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(stage).top)||0)+span()*frac,d||2800,done)}
+/* Enter runs the whole intro by itself: curtain parts, the line blows in, a beat of stillness, then the leaves gather into the logo (beat 2) */
+document.getElementById("wEnter").onclick=()=>{if(!soundOn)setSound(true);glideTo(.62,2600,()=>{chain=setTimeout(()=>{const y=window.SGSBeatY&&window.SGSBeatY("coming");if(y!=null)glideY(y,3200)},1500)})};
 function prog(){return cl(((parseFloat(getComputedStyle(stage).top)||0)-sec.getBoundingClientRect().top)/span())}
 document.addEventListener("sgs:gust",()=>{gustT=performance.now()});let fr=0;
 
