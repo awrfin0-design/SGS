@@ -238,25 +238,28 @@
 /* ---------- on-site checkout ---------- */
 (()=>{const f=document.getElementById("co");if(!f)return;
 const P=[...f.querySelectorAll(".co-p")],S=[...document.querySelectorAll(".co-steps li")],next=document.getElementById("co-next"),back=document.getElementById("co-back");
-let s=0,cabs=new Set(),qty={adult:0,student:0,senior:0,military:0},left=600,timer=null;
+let s=0,cabs=new Set(),qty={adult:0,student:0,senior:0,military:0},left=600,timer=null,res=null,grand=0;const RES_MAX=4;
 const money=v=>"$"+v.toFixed(2);
 const night=()=>f.querySelector("input[name=night]:checked");
-function total(){const n=night(),we=n&&n.dataset.we==="1";let sub=0,lines=[];
+function total(){const n=night(),we=n&&n.dataset.we==="1";let sub=0,lines=[],tk=[];
   if(n)lines.push(["Night",n.dataset.lbl+", 2027"]);
-  if(document.getElementById("lottery").checked)lines.push(["Resident lottery","Entered"]);
   cabs.forEach(c=>{const p=we?667.09:446;sub+=p;lines.push(["VIP Cabana "+c,money(p)])});
   f.querySelectorAll(".co-tix").forEach(r=>{const k=r.querySelector("output").dataset.k,q=qty[k];const p=+(we?r.dataset.we:r.dataset.wd);r.querySelector(".pr").textContent=money(p);
-    if(q){sub+=q*p;lines.push([`${q} × ${r.querySelector("b").textContent}`,money(q*p)])}});
-  const fee=sub?Math.round(sub*.06*100)/100:0;
+    if(q){sub+=q*p;lines.push([`${q} × ${r.querySelector("b").textContent}`,money(q*p)]);tk.push([p,q])}});
+  let disc=0,left2=RES_MAX,over=0;if(res){tk.sort((a,b)=>b[0]-a[0]).forEach(([p,q])=>{const u=Math.min(q,left2);disc+=u*p;left2-=u});over=Math.max(0,Object.values(qty).reduce((a,b)=>a+b,0)-RES_MAX);
+    if(disc)lines.push(["Resident code "+res,"−"+money(disc)]);sub-=disc}
+  const note=document.getElementById("co-rnote");if(note){note.hidden=!res;note.textContent=res?(over?`Resident rate covers up to ${RES_MAX} tickets. The other ${over} are charged at the standard price.`:`Resident rate applied: up to ${RES_MAX} free lawn tickets with this code.`):""}
+  const fee=sub>0?Math.round(sub*.06*100)/100:0;grand=sub+fee;
   document.getElementById("co-lines").innerHTML=(lines.length?lines:[["Night","—"]]).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
-  document.getElementById("co-fee").textContent=money(fee);document.getElementById("co-total").textContent=money(sub+fee);return sub}
+  document.getElementById("co-fee").textContent=money(fee);document.getElementById("co-total").textContent=money(sub+fee);const fr=document.getElementById("co-free"),pf=document.getElementById("co-payfields");if(fr){const free=grand<=0&&(cabs.size||Object.values(qty).some(Boolean));fr.hidden=!free;pf.hidden=free;pf.querySelectorAll("[required]").forEach(e=>e.disabled=free)}return sub}
 function show(i){s=i;P.forEach((p,k)=>p.hidden=k!==i);S.forEach((l,k)=>{l.classList.toggle("cur",k===i);l.classList.toggle("done",k<i)});
-  back.hidden=i===0||i===5;next.hidden=i===5;next.querySelector?next.textContent=i===4?"Pay "+document.getElementById("co-total").textContent:"Continue":0;
+  back.hidden=i===0||i===5;next.hidden=i===5;next.querySelector?next.textContent=i===4?(grand<=0?"Complete order":"Pay "+document.getElementById("co-total").textContent):"Continue":0;
   if(i===1&&!timer)timer=setInterval(()=>{left=Math.max(0,left-1);document.getElementById("co-timer").textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`},1000);
   if(i===5){clearInterval(timer);document.getElementById("co-no").textContent="SGS-27-"+String(Math.floor(1000+Math.random()*9000));document.querySelector(".co-hold").hidden=true}
   f.scrollIntoView({behavior:"smooth",block:"start"})}
 function valid(){const p=P[s];
   if(s===0&&!night()){p.querySelector(".co-night:not(.sold)").animate([{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"none"}],{duration:300});return false}
+  if(s===4&&grand<=0)return true;
   if(s===2){const ok=cabs.size||Object.values(qty).some(Boolean);p.querySelector(".co-err").hidden=ok;return ok}
   const req=[...p.querySelectorAll("[required]")];let ok=true;req.forEach(el=>{const bad=el.type==="checkbox"?!el.checked:!el.value.trim()||(el.type==="email"&&!/.+@.+\..+/.test(el.value));
     el.setAttribute("aria-invalid",bad);(el.closest(".fld")||el.parentNode).classList.toggle("err",bad);if(bad)ok=false});
@@ -265,6 +268,16 @@ next.onclick=()=>{if(valid())show(s+1)};back.onclick=()=>show(s-1);
 f.addEventListener("change",total);
 f.querySelectorAll(".cab:not(.taken)").forEach(b=>b.onclick=()=>{const c=b.dataset.cab,on=!cabs.has(c);on?cabs.add(c):cabs.delete(c);b.setAttribute("aria-pressed",on);total()});
 f.querySelectorAll(".qty button").forEach(b=>b.onclick=()=>{const o=b.parentNode.querySelector("output"),k=o.dataset.k;qty[k]=Math.max(0,Math.min(10,qty[k]+ +b.dataset.d));o.textContent=qty[k];total()});
+/* resident code: unique per household, one-time use; format EG-XXXX-XXXX */
+const code=document.getElementById("co-code"),rm=document.getElementById("co-res-m");
+if(code){const apply=()=>{const v=code.value.trim().toUpperCase();if(v==="EG-2027-DEMO"){res=v;rm.className="co-res-m ok";rm.textContent="Code accepted. Resident rate applied: up to "+RES_MAX+" free lawn tickets. This code works once.";code.setAttribute("aria-invalid","false")}
+    else if(/^EG-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(v)){res=null;rm.className="co-res-m bad";rm.textContent="That code isn’t on the resident list or was already used. Check it, or request a new one below.";code.setAttribute("aria-invalid","true")}
+    else{res=null;rm.className="co-res-m bad";rm.textContent="Codes look like EG-XXXX-XXXX.";code.setAttribute("aria-invalid","true")}total()};
+  document.getElementById("co-apply").onclick=apply;code.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();apply()}});
+  document.getElementById("co-req").onclick=()=>{const m=document.getElementById("co-req-m");m.className="co-res-m ok";m.textContent="Request received. Your code will be emailed within 2 business days."}}
+/* seating: lawn by default, cabana is an optional upgrade */
+const seat=document.getElementById("co-seat");f.querySelectorAll("input[name=mode]").forEach(r=>r.addEventListener("change",()=>{const cab=f.querySelector("input[name=mode]:checked").value==="cab";seat.hidden=!cab;
+  f.querySelectorAll(".co-mode").forEach(l=>l.classList.toggle("on",l.querySelector("input").checked));if(!cab){cabs.clear();f.querySelectorAll(".cab").forEach(b=>b.setAttribute("aria-pressed","false"))}total()}));
 total();})();
 
 /* When the footer's own Buy Tickets button is on screen, the header one steps aside (no duplicate pair) */

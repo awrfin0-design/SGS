@@ -717,6 +717,18 @@ body.ftr-tix .hdr .cta{opacity:0;transform:translateY(-6px);pointer-events:none}
 @media (max-width:1000px){.fm-steps,.fm-brs{grid-template-columns:1fr 1fr}.fm-step::after{display:none}.fm-after{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.fm-steps,.fm-brs,.fm-after{grid-template-columns:1fr}}
 
+/* checkout: resident code + optional cabana */
+.co-res{margin-top:22px;border:1.5px solid currentColor;border-radius:14px;padding:16px 18px}.co-res-h{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}.co-res-h small{opacity:.7}
+.co-res-f{display:flex;gap:10px;flex-wrap:wrap}.co-res-f .inp{flex:1;min-width:180px;text-transform:uppercase;letter-spacing:.08em}
+.co-res-m{margin:10px 0 0;font-size:14px;min-height:1px}.co-res-m.ok{color:#146c2e;font-weight:600}.co-res-m.bad{color:#b3261e;font-weight:600}
+.co-res-r{margin-top:12px}.co-res-r summary{cursor:pointer;font-weight:600}.co-res-r .row2{margin-top:12px}
+.co-modes{display:grid;grid-template-columns:1fr 1fr;gap:14px}.co-mode{display:block;cursor:pointer}.co-mode input{position:absolute;opacity:0}
+.co-mode span{display:flex;flex-direction:column;gap:6px;height:100%;border:1.5px solid #bbb;border-radius:14px;padding:18px;transition:border-color .2s,box-shadow .2s}.co-mode.on span{border-color:#111;box-shadow:0 0 0 2px #111}
+.co-mode small{opacity:.75;line-height:1.4}.co-mode i{font-style:normal;font-weight:700;margin-top:auto}.co-mode em{font-style:normal;font-size:12px;font-weight:600;border:1px solid currentColor;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle;opacity:.8}
+.co-mode input:focus-visible+span{outline:3px solid #2a6df4;outline-offset:2px}.co-seat{margin-top:20px}
+.co-rnote{margin:14px 0 0;font-weight:600;color:#146c2e}.co-free{border:1.5px dashed currentColor;border-radius:12px;padding:14px 16px}
+@media (max-width:640px){.co-modes{grid-template-columns:1fr}}
+
 </style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -733,7 +745,7 @@ body.ftr-tix .hdr .cta{opacity:0;transform:translateY(-6px);pointer-events:none}
 
 <section class="page-title birch2"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden='true'>/</span><span>Buy Tickets</span></nav><h1>Buy Tickets</h1><p>July 12–18, 2027 · East Goshen Park Amphitheatre</p><div class="btns"><a class="btn ghost" href="checkout-flow.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>See the checkout flow map</span></a></div></div></section>
 <section class="band birch co"><div class="wrap">
-  <ol class="co-steps"><li data-s="0" class="cur"><b>1</b><span>Night</span></li><li data-s="1"><b>2</b><span>Seats</span></li><li data-s="2"><b>3</b><span>Tickets</span></li><li data-s="3"><b>4</b><span>Details</span></li><li data-s="4"><b>5</b><span>Payment</span></li><li data-s="5"><b>6</b><span>Done</span></li></ol>
+  <ol class="co-steps"><li data-s="0" class="cur"><b>1</b><span>Night</span></li><li data-s="1"><b>2</b><span>Seating</span></li><li data-s="2"><b>3</b><span>Tickets</span></li><li data-s="3"><b>4</b><span>Details</span></li><li data-s="4"><b>5</b><span>Payment</span></li><li data-s="5"><b>6</b><span>Done</span></li></ol>
   <div class="co-grid">
   <form class="co-main" id="co" novalidate>
     <fieldset class="co-p" data-p="0"><legend><h2 class="sh "><span>Choose a night</span></h2></legend><div class="co-nights"><label class="co-night"><input type="radio" name="night" value="0" data-we="0" data-lbl="Mon July 12" data-aud="Family">
@@ -744,29 +756,38 @@ body.ftr-tix .hdr .cta{opacity:0;transform:translateY(-6px);pointer-events:none}
   <span class="cn-d">Fri</span><b>16</b><small>Play One · Family</small><small>Weekend</small></label><label class="co-night sold"><input type="radio" name="night" value="5" data-we="1" data-lbl="Sat July 17" data-aud="Adult" disabled>
   <span class="cn-d">Sat</span><b>17</b><small>Play Two · Adult</small><small>Sold out</small></label><label class="co-night"><input type="radio" name="night" value="6" data-we="1" data-lbl="Sun July 18" data-aud="Family">
   <span class="cn-d">Sun</span><b>18</b><small>Play One · Family</small><small>Weekend</small></label></div>
-      <label class="chk" style="margin-top:20px"><input type="checkbox" id="lottery"><span>I’m an East Goshen resident: enter the free-ticket lottery (50 per night)</span></label></fieldset>
-    <fieldset class="co-p" data-p="1" hidden><legend><h2 class="sh "><span>Choose seats</span></h2></legend>
-      <div class="co-seat"><div class="co-map" role="group" aria-label="Seating map"><div class="stage-bar">Stage</div><div class="cabs"><button type="button" class="cab" data-cab="C1" aria-pressed="false" aria-label="Cabana C1">C1</button><button type="button" class="cab" data-cab="C2" aria-pressed="false" aria-label="Cabana C2">C2</button><button type="button" class="cab taken" data-cab="C3" disabled aria-pressed="false" aria-label="Cabana C3">C3</button><button type="button" class="cab" data-cab="C4" aria-pressed="false" aria-label="Cabana C4">C4</button><button type="button" class="cab" data-cab="C5" aria-pressed="false" aria-label="Cabana C5">C5</button><button type="button" class="cab" data-cab="C6" aria-pressed="false" aria-label="Cabana C6">C6</button><button type="button" class="cab" data-cab="C7" aria-pressed="false" aria-label="Cabana C7">C7</button><button type="button" class="cab taken" data-cab="C8" disabled aria-pressed="false" aria-label="Cabana C8">C8</button><button type="button" class="cab" data-cab="C9" aria-pressed="false" aria-label="Cabana C9">C9</button><button type="button" class="cab" data-cab="C10" aria-pressed="false" aria-label="Cabana C10">C10</button></div>
-        <button type="button" class="lawn" aria-pressed="true">Lawn · general admission<small>Bring a blanket or low chair</small></button></div>
+      <div class="co-res" id="co-res"><div class="co-res-h"><b>East Goshen resident?</b><small>Enter your resident code for the resident rate</small></div>
+        <div class="co-res-f"><input class="inp" id="co-code" placeholder="EG-XXXX-XXXX" autocomplete="off" aria-label="Resident code" maxlength="14"><button type="button" class="btn timber sm" id="co-apply">Apply code</button></div>
+        <p class="co-res-m" id="co-res-m" role="status"></p>
+        <details class="co-res-r"><summary>Don’t have a code? Request one</summary>
+          <div class="row2"><div class="fld"><label for="f32">Full name</label><input type="text" id="f32" autocomplete="name"></div><div class="fld"><label for="f33">Email</label><input type="email" id="f33" autocomplete="email"></div></div>
+          <div class="row2"><div class="fld"><label for="f34">Street address in East Goshen</label><input type="text" id="f34" autocomplete="street-address"></div><div class="fld"><label for="f35">ZIP code</label><input type="text" id="f35" autocomplete="postal-code"></div></div>
+          <p><small>One code per household, checked against the Township’s address list. Your code is emailed within 2 business days. Demo code: <b>EG-2027-DEMO</b></small></p>
+          <button type="button" class="btn ghost sm" id="co-req">Send my request</button><p class="co-res-m" id="co-req-m" role="status"></p></details></div></fieldset>
+    <fieldset class="co-p" data-p="1" hidden><legend><h2 class="sh "><span>Where would you like to sit?</span></h2></legend>
+      <div class="co-modes" role="radiogroup" aria-label="Seating type">
+        <label class="co-mode on"><input type="radio" name="mode" value="lawn" checked><span><b>Lawn · general admission</b><small>Bring a blanket or low chair. Pick your ticket types next.</small><i>From $11.77</i></span></label>
+        <label class="co-mode"><input type="radio" name="mode" value="cab"><span><b>VIP Cabana <em>optional upgrade</em></b><small>A private pod for 4–6 guests near the stage.</small><i>$446.00 weekday · $667.09 weekend</i></span></label></div>
+      <div class="co-seat" id="co-seat" hidden><div class="co-map" role="group" aria-label="Cabana map"><div class="stage-bar">Stage</div><div class="cabs"><button type="button" class="cab" data-cab="C1" aria-pressed="false" aria-label="Cabana C1">C1</button><button type="button" class="cab" data-cab="C2" aria-pressed="false" aria-label="Cabana C2">C2</button><button type="button" class="cab taken" data-cab="C3" disabled aria-pressed="false" aria-label="Cabana C3">C3</button><button type="button" class="cab" data-cab="C4" aria-pressed="false" aria-label="Cabana C4">C4</button><button type="button" class="cab" data-cab="C5" aria-pressed="false" aria-label="Cabana C5">C5</button><button type="button" class="cab" data-cab="C6" aria-pressed="false" aria-label="Cabana C6">C6</button><button type="button" class="cab" data-cab="C7" aria-pressed="false" aria-label="Cabana C7">C7</button><button type="button" class="cab taken" data-cab="C8" disabled aria-pressed="false" aria-label="Cabana C8">C8</button><button type="button" class="cab" data-cab="C9" aria-pressed="false" aria-label="Cabana C9">C9</button><button type="button" class="cab" data-cab="C10" aria-pressed="false" aria-label="Cabana C10">C10</button></div></div>
       <div class="legend"><span><i class="sw0"></i>Available</span><span><i class="sw1"></i>Selected</span><span><i class="sw2"></i>Taken</span></div>
-      <p><small>VIP Cabanas seat 4–6 people: $446.00 weekday, $667.09 weekend. Lawn tickets are chosen in the next step.</small></p></div></fieldset>
-    <fieldset class="co-p" data-p="2" hidden><legend><h2 class="sh "><span>Lawn tickets</span></h2></legend><div class="co-tixl"><div class="co-tix" data-wd="15.64" data-we="20.6"><div><b>Adult</b><small class="pr">$15.64</small></div>
+      <p><small>Pick the cabana(s) you want. Changed your mind? Switch back to Lawn above.</small></p></div></fieldset>
+    <fieldset class="co-p" data-p="2" hidden><legend><h2 class="sh "><span>Tickets</span></h2></legend><div class="co-tixl"><div class="co-tix" data-wd="15.64" data-we="20.6"><div><b>Adult</b><small class="pr">$15.64</small></div>
   <div class="qty"><button type="button" data-d="-1" aria-label="Fewer Adult tickets">−</button><output data-k="adult">0</output><button type="button" data-d="1" aria-label="More Adult tickets">+</button></div></div><div class="co-tix" data-wd="11.77" data-we="13.98"><div><b>Student</b><small>21 and under</small><small class="pr">$11.77</small></div>
   <div class="qty"><button type="button" data-d="-1" aria-label="Fewer Student tickets">−</button><output data-k="student">0</output><button type="button" data-d="1" aria-label="More Student tickets">+</button></div></div><div class="co-tix" data-wd="11.77" data-we="13.98"><div><b>Senior</b><small>65 and older</small><small class="pr">$11.77</small></div>
   <div class="qty"><button type="button" data-d="-1" aria-label="Fewer Senior tickets">−</button><output data-k="senior">0</output><button type="button" data-d="1" aria-label="More Senior tickets">+</button></div></div><div class="co-tix" data-wd="11.77" data-we="13.98"><div><b>Military</b><small class="pr">$11.77</small></div>
-  <div class="qty"><button type="button" data-d="-1" aria-label="Fewer Military tickets">−</button><output data-k="military">0</output><button type="button" data-d="1" aria-label="More Military tickets">+</button></div></div></div><p class="co-err" hidden role="alert">Add at least one ticket or a cabana.</p></fieldset>
+  <div class="qty"><button type="button" data-d="-1" aria-label="Fewer Military tickets">−</button><output data-k="military">0</output><button type="button" data-d="1" aria-label="More Military tickets">+</button></div></div></div><p class="co-rnote" id="co-rnote" hidden></p><p class="co-err" hidden role="alert">Add at least one ticket or a cabana.</p></fieldset>
     <fieldset class="co-p" data-p="3" hidden><legend><h2 class="sh "><span>Your details</span></h2></legend>
-      <div class="row2"><div class="fld"><label for="f32">First name <span class="req" aria-hidden="true">*</span></label><input type="text" id="f32" required autocomplete="given-name" aria-describedby="f32m"><span class="msg" id="f32m">Required</span></div><div class="fld"><label for="f33">Last name <span class="req" aria-hidden="true">*</span></label><input type="text" id="f33" required autocomplete="family-name" aria-describedby="f33m"><span class="msg" id="f33m">Required</span></div></div>
-      <div class="row2"><div class="fld"><label for="f34">Email <span class="req" aria-hidden="true">*</span></label><input type="email" id="f34" required autocomplete="email" aria-describedby="f34m"><span class="msg" id="f34m">Required</span></div><div class="fld"><label for="f35">Phone</label><input type="tel" id="f35" autocomplete="tel"></div></div>
-      <div class="fld"><label for="f36">ZIP code <span class="req" aria-hidden="true">*</span></label><input type="text" id="f36" required autocomplete="postal-code" aria-describedby="f36m"><span class="msg" id="f36m">Required</span></div>
+      <div class="row2"><div class="fld"><label for="f36">First name <span class="req" aria-hidden="true">*</span></label><input type="text" id="f36" required autocomplete="given-name" aria-describedby="f36m"><span class="msg" id="f36m">Required</span></div><div class="fld"><label for="f37">Last name <span class="req" aria-hidden="true">*</span></label><input type="text" id="f37" required autocomplete="family-name" aria-describedby="f37m"><span class="msg" id="f37m">Required</span></div></div>
+      <div class="row2"><div class="fld"><label for="f38">Email <span class="req" aria-hidden="true">*</span></label><input type="email" id="f38" required autocomplete="email" aria-describedby="f38m"><span class="msg" id="f38m">Required</span></div><div class="fld"><label for="f39">Phone</label><input type="tel" id="f39" autocomplete="tel"></div></div>
+      <div class="fld"><label for="f40">ZIP code <span class="req" aria-hidden="true">*</span></label><input type="text" id="f40" required autocomplete="postal-code" aria-describedby="f40m"><span class="msg" id="f40m">Required</span></div>
       <label class="chk"><input type="checkbox"><span>Send me the newsletter</span></label></fieldset>
-    <fieldset class="co-p" data-p="4" hidden><legend><h2 class="sh "><span>Payment</span></h2></legend>
+    <fieldset class="co-p" data-p="4" hidden><legend><h2 class="sh "><span>Payment</span></h2></legend><p class="co-free" id="co-free" hidden><b>No payment due.</b> Your resident rate covers this order.</p><div id="co-payfields">
       <div class="co-pay"><button type="button" class="btn timber wallet">Apple Pay</button><button type="button" class="btn timber wallet">Google Pay</button></div>
       <p class="co-or"><span>or pay by card</span></p>
-      <div class="fld"><label for="f37">Name on card <span class="req" aria-hidden="true">*</span></label><input type="text" id="f37" required autocomplete="cc-name" aria-describedby="f37m"><span class="msg" id="f37m">Required</span></div><div class="fld"><label for="f38">Card number <span class="req" aria-hidden="true">*</span></label><input type="text" id="f38" required autocomplete="cc-number" aria-describedby="f38m"><span class="msg" id="f38m">Required</span></div>
-      <div class="row2"><div class="fld"><label for="f39">Expiry (MM/YY) <span class="req" aria-hidden="true">*</span></label><input type="text" id="f39" required autocomplete="cc-exp" aria-describedby="f39m"><span class="msg" id="f39m">Required</span></div><div class="fld"><label for="f40">Security code <span class="req" aria-hidden="true">*</span></label><input type="text" id="f40" required autocomplete="cc-csc" aria-describedby="f40m"><span class="msg" id="f40m">Required</span></div></div>
+      <div class="fld"><label for="f41">Name on card <span class="req" aria-hidden="true">*</span></label><input type="text" id="f41" required autocomplete="cc-name" aria-describedby="f41m"><span class="msg" id="f41m">Required</span></div><div class="fld"><label for="f42">Card number <span class="req" aria-hidden="true">*</span></label><input type="text" id="f42" required autocomplete="cc-number" aria-describedby="f42m"><span class="msg" id="f42m">Required</span></div>
+      <div class="row2"><div class="fld"><label for="f43">Expiry (MM/YY) <span class="req" aria-hidden="true">*</span></label><input type="text" id="f43" required autocomplete="cc-exp" aria-describedby="f43m"><span class="msg" id="f43m">Required</span></div><div class="fld"><label for="f44">Security code <span class="req" aria-hidden="true">*</span></label><input type="text" id="f44" required autocomplete="cc-csc" aria-describedby="f44m"><span class="msg" id="f44m">Required</span></div></div>
       <label class="chk"><input type="checkbox" required><span>I accept the weather policy: no refund if my ticket can move to another night that week; 50% refund otherwise.</span></label>
-      <p><small><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg> Secure payment processed inside this page by the ticketing platform (TBD). No redirect.</small></p></fieldset>
+      <p><small><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg> Secure payment processed inside this page by the ticketing platform (TBD). No redirect.</small></p></div></fieldset>
     <div class="co-p co-done" data-p="5" hidden><span class="co-ok"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h2 class="sh "><span>You’re going!</span></h2><p>Order <b id="co-no">SGS-27-0000</b> · tickets sent to your email.</p>
       <div class="co-qr" aria-label="Ticket QR code"></div>
       <div class="btns"><a class="btn timber" href="#"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Add to Apple Wallet</span></a><a class="btn timber" href="#"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Add to Google Wallet</span></a><a class="btn " href="#"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 19h16"/></svg><span>Day Guide PDF</span></a></div></div>
@@ -1050,25 +1071,28 @@ body.ftr-tix .hdr .cta{opacity:0;transform:translateY(-6px);pointer-events:none}
 /* ---------- on-site checkout ---------- */
 (()=>{const f=document.getElementById("co");if(!f)return;
 const P=[...f.querySelectorAll(".co-p")],S=[...document.querySelectorAll(".co-steps li")],next=document.getElementById("co-next"),back=document.getElementById("co-back");
-let s=0,cabs=new Set(),qty={adult:0,student:0,senior:0,military:0},left=600,timer=null;
+let s=0,cabs=new Set(),qty={adult:0,student:0,senior:0,military:0},left=600,timer=null,res=null,grand=0;const RES_MAX=4;
 const money=v=>"$"+v.toFixed(2);
 const night=()=>f.querySelector("input[name=night]:checked");
-function total(){const n=night(),we=n&&n.dataset.we==="1";let sub=0,lines=[];
+function total(){const n=night(),we=n&&n.dataset.we==="1";let sub=0,lines=[],tk=[];
   if(n)lines.push(["Night",n.dataset.lbl+", 2027"]);
-  if(document.getElementById("lottery").checked)lines.push(["Resident lottery","Entered"]);
   cabs.forEach(c=>{const p=we?667.09:446;sub+=p;lines.push(["VIP Cabana "+c,money(p)])});
   f.querySelectorAll(".co-tix").forEach(r=>{const k=r.querySelector("output").dataset.k,q=qty[k];const p=+(we?r.dataset.we:r.dataset.wd);r.querySelector(".pr").textContent=money(p);
-    if(q){sub+=q*p;lines.push([`${q} × ${r.querySelector("b").textContent}`,money(q*p)])}});
-  const fee=sub?Math.round(sub*.06*100)/100:0;
+    if(q){sub+=q*p;lines.push([`${q} × ${r.querySelector("b").textContent}`,money(q*p)]);tk.push([p,q])}});
+  let disc=0,left2=RES_MAX,over=0;if(res){tk.sort((a,b)=>b[0]-a[0]).forEach(([p,q])=>{const u=Math.min(q,left2);disc+=u*p;left2-=u});over=Math.max(0,Object.values(qty).reduce((a,b)=>a+b,0)-RES_MAX);
+    if(disc)lines.push(["Resident code "+res,"−"+money(disc)]);sub-=disc}
+  const note=document.getElementById("co-rnote");if(note){note.hidden=!res;note.textContent=res?(over?`Resident rate covers up to ${RES_MAX} tickets. The other ${over} are charged at the standard price.`:`Resident rate applied: up to ${RES_MAX} free lawn tickets with this code.`):""}
+  const fee=sub>0?Math.round(sub*.06*100)/100:0;grand=sub+fee;
   document.getElementById("co-lines").innerHTML=(lines.length?lines:[["Night","—"]]).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
-  document.getElementById("co-fee").textContent=money(fee);document.getElementById("co-total").textContent=money(sub+fee);return sub}
+  document.getElementById("co-fee").textContent=money(fee);document.getElementById("co-total").textContent=money(sub+fee);const fr=document.getElementById("co-free"),pf=document.getElementById("co-payfields");if(fr){const free=grand<=0&&(cabs.size||Object.values(qty).some(Boolean));fr.hidden=!free;pf.hidden=free;pf.querySelectorAll("[required]").forEach(e=>e.disabled=free)}return sub}
 function show(i){s=i;P.forEach((p,k)=>p.hidden=k!==i);S.forEach((l,k)=>{l.classList.toggle("cur",k===i);l.classList.toggle("done",k<i)});
-  back.hidden=i===0||i===5;next.hidden=i===5;next.querySelector?next.textContent=i===4?"Pay "+document.getElementById("co-total").textContent:"Continue":0;
+  back.hidden=i===0||i===5;next.hidden=i===5;next.querySelector?next.textContent=i===4?(grand<=0?"Complete order":"Pay "+document.getElementById("co-total").textContent):"Continue":0;
   if(i===1&&!timer)timer=setInterval(()=>{left=Math.max(0,left-1);document.getElementById("co-timer").textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`},1000);
   if(i===5){clearInterval(timer);document.getElementById("co-no").textContent="SGS-27-"+String(Math.floor(1000+Math.random()*9000));document.querySelector(".co-hold").hidden=true}
   f.scrollIntoView({behavior:"smooth",block:"start"})}
 function valid(){const p=P[s];
   if(s===0&&!night()){p.querySelector(".co-night:not(.sold)").animate([{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"none"}],{duration:300});return false}
+  if(s===4&&grand<=0)return true;
   if(s===2){const ok=cabs.size||Object.values(qty).some(Boolean);p.querySelector(".co-err").hidden=ok;return ok}
   const req=[...p.querySelectorAll("[required]")];let ok=true;req.forEach(el=>{const bad=el.type==="checkbox"?!el.checked:!el.value.trim()||(el.type==="email"&&!/.+@.+\..+/.test(el.value));
     el.setAttribute("aria-invalid",bad);(el.closest(".fld")||el.parentNode).classList.toggle("err",bad);if(bad)ok=false});
@@ -1077,6 +1101,16 @@ next.onclick=()=>{if(valid())show(s+1)};back.onclick=()=>show(s-1);
 f.addEventListener("change",total);
 f.querySelectorAll(".cab:not(.taken)").forEach(b=>b.onclick=()=>{const c=b.dataset.cab,on=!cabs.has(c);on?cabs.add(c):cabs.delete(c);b.setAttribute("aria-pressed",on);total()});
 f.querySelectorAll(".qty button").forEach(b=>b.onclick=()=>{const o=b.parentNode.querySelector("output"),k=o.dataset.k;qty[k]=Math.max(0,Math.min(10,qty[k]+ +b.dataset.d));o.textContent=qty[k];total()});
+/* resident code: unique per household, one-time use; format EG-XXXX-XXXX */
+const code=document.getElementById("co-code"),rm=document.getElementById("co-res-m");
+if(code){const apply=()=>{const v=code.value.trim().toUpperCase();if(v==="EG-2027-DEMO"){res=v;rm.className="co-res-m ok";rm.textContent="Code accepted. Resident rate applied: up to "+RES_MAX+" free lawn tickets. This code works once.";code.setAttribute("aria-invalid","false")}
+    else if(/^EG-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(v)){res=null;rm.className="co-res-m bad";rm.textContent="That code isn’t on the resident list or was already used. Check it, or request a new one below.";code.setAttribute("aria-invalid","true")}
+    else{res=null;rm.className="co-res-m bad";rm.textContent="Codes look like EG-XXXX-XXXX.";code.setAttribute("aria-invalid","true")}total()};
+  document.getElementById("co-apply").onclick=apply;code.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();apply()}});
+  document.getElementById("co-req").onclick=()=>{const m=document.getElementById("co-req-m");m.className="co-res-m ok";m.textContent="Request received. Your code will be emailed within 2 business days."}}
+/* seating: lawn by default, cabana is an optional upgrade */
+const seat=document.getElementById("co-seat");f.querySelectorAll("input[name=mode]").forEach(r=>r.addEventListener("change",()=>{const cab=f.querySelector("input[name=mode]:checked").value==="cab";seat.hidden=!cab;
+  f.querySelectorAll(".co-mode").forEach(l=>l.classList.toggle("on",l.querySelector("input").checked));if(!cab){cabs.clear();f.querySelectorAll(".cab").forEach(b=>b.setAttribute("aria-pressed","false"))}total()}));
 total();})();
 
 /* When the footer's own Buy Tickets button is on screen, the header one steps aside (no duplicate pair) */

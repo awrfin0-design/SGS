@@ -127,10 +127,10 @@ EDITOR = '''<aside class="bed" id="bed" aria-label="Beat editor">
 
 
 def parts():
-    return (overlay(), EDITOR, (HERE / "beats.css").read_text(), (HERE / "tree_data.js").read_text() + "\n" + (HERE / "beats.js").read_text() + "\n" + (HERE / "waltz.js").read_text() + "\n" + (HERE / "willow.js").read_text())
+    return (overlay(), EDITOR, (HERE / "beats.css").read_text(), (HERE / "tree_data.js").read_text() + "\n" + (HERE / "beats.js").read_text() + "\n" + (HERE / "waltz.js").read_text() + "\n" + (HERE / "willow.js").read_text() + "\n" + (HERE / "stage2d.js").read_text())
 
 WILLOW = '''<div id="world">
-  <div class="w-stage"><canvas id="wcv" aria-hidden="true"></canvas>
+  <div class="w-stage"><canvas id="s2d" aria-hidden="true"></canvas><canvas id="wcv" aria-hidden="true"></canvas>
     <div class="w-ui"><button type="button" id="wEnter">Enter</button><small>or scroll to part the willows</small></div>
     <div class="w-kick" id="wKick"></div></div>
   <section id="willow" aria-label="Intro: willow curtain"></section>'''

@@ -432,7 +432,7 @@ def tickets():
 </div></section>
 <section class="band birch" id="buy"><div class="wrap">
   <div class="head">{h2("Buy Tickets")}<span class="pill">{ico("shield")}<span>Ticket platform — vendor TBD</span></span></div>
-  <div class="embed fade"><div class="embed-bar"><i></i><i></i><i></i></div><div class="embed-in">{ico("ticket")}<div class="btns" style="justify-content:center">{btn("Resident lottery", "#", "timber", "users")}{btn("Continue to checkout", "checkout.html", "", "ar")}</div></div></div>
+  <div class="embed fade"><div class="embed-bar"><i></i><i></i><i></i></div><div class="embed-in">{ico("ticket")}<div class="btns" style="justify-content:center">{btn("Resident code", "checkout.html", "timber", "users")}{btn("Continue to checkout", "checkout.html", "", "ar")}</div></div></div>
 </div></section>
 <section class="band birch2"><div class="wrap">{h2("Ticket FAQs")}{acc_items(["Free resident tickets", "Rain & weather", "Exchanges & upgrades", "Cabanas"])}<div class="btns" style="margin-top:24px">{btn("All FAQs", "faqs.html", "timber", "ar")}</div></div></section>
 '''
@@ -461,7 +461,7 @@ MORE = tuple({"schedule": schedule, "getting_there": getting_there, "tickets": t
 TIX = [("adult", "Adult", "", 15.64, 20.60), ("student", "Student", "21 and under", 11.77, 13.98), ("senior", "Senior", "65 and older", 11.77, 13.98), ("military", "Military", "", 11.77, 13.98)]
 
 def checkout():
-    steps = ["Night", "Seats", "Tickets", "Details", "Payment", "Done"]
+    steps = ["Night", "Seating", "Tickets", "Details", "Payment", "Done"]
     stepper = '<ol class="co-steps">' + "".join(f'<li data-s="{i}"{" class=\"cur\"" if i == 0 else ""}><b>{i + 1}</b><span>{s}</span></li>' for i, s in enumerate(steps)) + "</ol>"
     nights = "".join(f'''<label class="co-night{" sold" if i == 5 else ""}"><input type="radio" name="night" value="{i}" data-we="{1 if d in ("Fri", "Sat", "Sun") else 0}" data-lbl="{d} {dt}" data-aud="{a}"{" disabled" if i == 5 else ""}>
   <span class="cn-d">{d}</span><b>{dt.split()[1]}</b><small>{PLAYNAME[a]} · {a}</small><small>{"Sold out" if i == 5 else ("Weekend" if d in ("Fri", "Sat", "Sun") else "Weekday")}</small></label>''' for i, (d, dt, st, a) in enumerate(NIGHTS))
@@ -475,25 +475,34 @@ def checkout():
   <div class="co-grid">
   <form class="co-main" id="co" novalidate>
     <fieldset class="co-p" data-p="0"><legend>{h2("Choose a night")}</legend><div class="co-nights">{nights}</div>
-      <label class="chk" style="margin-top:20px"><input type="checkbox" id="lottery"><span>I’m an East Goshen resident: enter the free-ticket lottery (50 per night)</span></label></fieldset>
-    <fieldset class="co-p" data-p="1" hidden><legend>{h2("Choose seats")}</legend>
-      <div class="co-seat"><div class="co-map" role="group" aria-label="Seating map"><div class="stage-bar">Stage</div><div class="cabs">{cabanas}</div>
-        <button type="button" class="lawn" aria-pressed="true">Lawn · general admission<small>Bring a blanket or low chair</small></button></div>
+      <div class="co-res" id="co-res"><div class="co-res-h"><b>East Goshen resident?</b><small>Enter your resident code for the resident rate</small></div>
+        <div class="co-res-f"><input class="inp" id="co-code" placeholder="EG-XXXX-XXXX" autocomplete="off" aria-label="Resident code" maxlength="14"><button type="button" class="btn timber sm" id="co-apply">Apply code</button></div>
+        <p class="co-res-m" id="co-res-m" role="status"></p>
+        <details class="co-res-r"><summary>Don’t have a code? Request one</summary>
+          <div class="row2">{fld("Full name", req=False, auto="name")}{fld("Email", "email", False, auto="email")}</div>
+          <div class="row2">{fld("Street address in East Goshen", auto="street-address")}{fld("ZIP code", auto="postal-code")}</div>
+          <p><small>One code per household, checked against the Township’s address list. Your code is emailed within 2 business days. Demo code: <b>EG-2027-DEMO</b></small></p>
+          <button type="button" class="btn ghost sm" id="co-req">Send my request</button><p class="co-res-m" id="co-req-m" role="status"></p></details></div></fieldset>
+    <fieldset class="co-p" data-p="1" hidden><legend>{h2("Where would you like to sit?")}</legend>
+      <div class="co-modes" role="radiogroup" aria-label="Seating type">
+        <label class="co-mode on"><input type="radio" name="mode" value="lawn" checked><span><b>Lawn · general admission</b><small>Bring a blanket or low chair. Pick your ticket types next.</small><i>From $11.77</i></span></label>
+        <label class="co-mode"><input type="radio" name="mode" value="cab"><span><b>VIP Cabana <em>optional upgrade</em></b><small>A private pod for 4–6 guests near the stage.</small><i>$446.00 weekday · $667.09 weekend</i></span></label></div>
+      <div class="co-seat" id="co-seat" hidden><div class="co-map" role="group" aria-label="Cabana map"><div class="stage-bar">Stage</div><div class="cabs">{cabanas}</div></div>
       <div class="legend"><span><i class="sw0"></i>Available</span><span><i class="sw1"></i>Selected</span><span><i class="sw2"></i>Taken</span></div>
-      <p><small>VIP Cabanas seat 4–6 people: $446.00 weekday, $667.09 weekend. Lawn tickets are chosen in the next step.</small></p></div></fieldset>
-    <fieldset class="co-p" data-p="2" hidden><legend>{h2("Lawn tickets")}</legend><div class="co-tixl">{tix}</div><p class="co-err" hidden role="alert">Add at least one ticket or a cabana.</p></fieldset>
+      <p><small>Pick the cabana(s) you want. Changed your mind? Switch back to Lawn above.</small></p></div></fieldset>
+    <fieldset class="co-p" data-p="2" hidden><legend>{h2("Tickets")}</legend><div class="co-tixl">{tix}</div><p class="co-rnote" id="co-rnote" hidden></p><p class="co-err" hidden role="alert">Add at least one ticket or a cabana.</p></fieldset>
     <fieldset class="co-p" data-p="3" hidden><legend>{h2("Your details")}</legend>
       <div class="row2">{fld("First name", req=True, auto="given-name")}{fld("Last name", req=True, auto="family-name")}</div>
       <div class="row2">{fld("Email", "email", True, auto="email")}{fld("Phone", "tel", auto="tel")}</div>
       {fld("ZIP code", req=True, auto="postal-code")}
       <label class="chk"><input type="checkbox"><span>Send me the newsletter</span></label></fieldset>
-    <fieldset class="co-p" data-p="4" hidden><legend>{h2("Payment")}</legend>
+    <fieldset class="co-p" data-p="4" hidden><legend>{h2("Payment")}</legend><p class="co-free" id="co-free" hidden><b>No payment due.</b> Your resident rate covers this order.</p><div id="co-payfields">
       <div class="co-pay"><button type="button" class="btn timber wallet">Apple Pay</button><button type="button" class="btn timber wallet">Google Pay</button></div>
       <p class="co-or"><span>or pay by card</span></p>
       {fld("Name on card", req=True, auto="cc-name")}{fld("Card number", req=True, auto="cc-number")}
       <div class="row2">{fld("Expiry (MM/YY)", req=True, auto="cc-exp")}{fld("Security code", req=True, auto="cc-csc")}</div>
       <label class="chk"><input type="checkbox" required><span>I accept the weather policy: no refund if my ticket can move to another night that week; 50% refund otherwise.</span></label>
-      <p><small>{ico("shield")} Secure payment processed inside this page by the ticketing platform (TBD). No redirect.</small></p></fieldset>
+      <p><small>{ico("shield")} Secure payment processed inside this page by the ticketing platform (TBD). No redirect.</small></p></div></fieldset>
     <div class="co-p co-done" data-p="5" hidden><span class="co-ok">{ico("check")}</span>{h2("You’re going!")}<p>Order <b id="co-no">SGS-27-0000</b> · tickets sent to your email.</p>
       <div class="co-qr" aria-label="Ticket QR code"></div>
       <div class="btns">{btn("Add to Apple Wallet", "#", "timber", "phone")}{btn("Add to Google Wallet", "#", "timber", "phone")}{btn("Day Guide PDF", "#", "", "dl")}</div></div>
@@ -521,14 +530,14 @@ def checkout_flow():
         return '<div class="fw fw-ok"><span class="fw-c"></span><div class="fw-qr"></div><div class="fw-2"><b class="fw-btn"></b><b class="fw-btn"></b></div></div>'
     steps = [
         ("Night", "Pick one of the 7 nights (Mon–Sun). The play, audience tag and weekday or weekend price show on each tile.",
-         ["Sold-out nights are disabled, not hidden", "Resident? Tick the lottery box for the 50 free tickets per night", "Rain dates are not sold here"], "Choose a night"),
-        ("Seats", "VIP cabanas are chosen on a map. Lawn is general admission, so there is nothing to pick.",
-         ["Cabana seats 4–6 · $446 weekday, $667.09 weekend (placeholder)", "Taken cabanas are greyed out", "Seats are held for 10 minutes once chosen"], "Choose seats"),
-        ("Tickets", "Set how many Adult, Student, Senior and Military lawn tickets. Total updates live.",
-         ["Student: 21 and under · Senior: 65+", "Cannot continue with zero tickets and no cabana", "Max per order and per ticket type is set by the venue"], "Lawn tickets"),
+         ["Sold-out nights are disabled, not hidden", "Resident? Enter your unique code for the resident rate (up to 4 free lawn tickets per code, 50 per night)", "Rain dates are not sold here"], "Choose a night"),
+        ("Seating", "Lawn is selected by default. A VIP cabana is an optional upgrade: choosing it reveals the map, and switching back to Lawn clears it.",
+         ["Nobody is steered to the cabana: both options show their price up front", "Cabana seats 4–6 · $446 weekday, $667.09 weekend (placeholder)", "Taken cabanas are greyed out · seats are held 10 minutes once chosen"], "Choose seats"),
+        ("Tickets", "Set how many Adult, Student, Senior and Military tickets. A cabana can be bought with zero lawn tickets. Total updates live.",
+         ["Student: 21 and under · Senior: 65+", "A valid resident code takes the lawn price to $0.00 for up to 4 tickets and shows the discount line", "Cannot continue with nothing selected"], "Lawn tickets"),
         ("Details", "Name, email, phone and ZIP. Email is where the tickets go.",
          ["Guest checkout only, no account", "Optional newsletter tick-box", "Errors appear under the field and move focus"], "Your details"),
-        ("Payment", "Apple Pay, Google Pay or card, all inside this page.",
+        ("Payment", "Apple Pay, Google Pay or card, all inside this page. A fully free resident order skips card entry.",
          ["Weather policy must be accepted before paying", "Button reads Pay + the total", "Fees are shown before this step, not after"], "Payment"),
         ("Done", "Order number, ticket QR code, wallet buttons and the Day Guide PDF for the chosen night.",
          ["Tickets are also emailed", "Add to Apple Wallet and Google Wallet", "Links to exchange and to the Day Guide"], "You’re going"),
@@ -538,7 +547,7 @@ def checkout_flow():
     entries = ["Header · Buy Tickets (every page)", "Homepage · Tickets beat", "Homepage · Plays carousel (per night)", "Seating / Tickets page", "Performance detail · Buy Tickets", "Day Guide · Buy for this date", "Partners · sponsor ticket link"]
     ent = "".join(f'<li>{e}</li>' for e in entries)
     branches = [
-        ("Resident lottery", "Free tickets, up to 50 per night", ["Tick the box on step 1", "Short form: name, email, ZIP, proof of East Goshen residency", "Skips Seats and Payment", "Result email after the draw"]),
+        ("East Goshen resident code", "The resident rate", ["Each household gets one unique, single-use code, emailed after the Township checks the address", "Entered on step 1 and checked straight away: valid, already used, or not on the list", "Valid code: up to 4 free lawn tickets, 50 per night, discount shown as its own line", "No code? Request one from the same step, no account needed", "Free orders skip card entry and say No payment due"]),
         ("Night sold out", "Nothing left to buy", ["Tile is disabled with Sold out", "Offer the waitlist: email only", "Suggest the next available night"]),
         ("Seat hold expired", "10-minute timer runs out", ["Banner explains what happened", "Cabana goes back on the map", "Choices are kept, one tap to re-hold"]),
         ("Payment declined", "Card or wallet failed", ["Stay on Payment with a clear message", "Nothing is charged, hold keeps running", "Try another card or wallet"]),

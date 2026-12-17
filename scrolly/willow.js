@@ -23,10 +23,10 @@ const FLOW=[flower("rgba(240,196,210,.85)","#a85a78"),flower("rgba(250,244,240,.
 const PET=[petal("#e8b6c6"),petal("#f4e8e6"),petal("#d99ab0")];
 
 /* ---------- strands (verlet ropes) ---------- */
-const LAYERS=[{n:292,len:[.6,.95],nodes:12,thin:1,skip:2,scale:.5,stem:"rgba(48,84,62,.55)",li:3,depth:.35,bloom:.03,alpha:.55},
-              {n:270,len:[.68,1],nodes:14,thin:1,scale:.72,stem:"rgba(34,58,44,.85)",li:0,depth:.6,bloom:.05,alpha:.85},
-              {n:213,len:[.76,1.05],nodes:17,scale:.95,stem:"rgba(36,62,34,.95)",li:1,depth:.85,bloom:.08,alpha:1},
-              {n:63,len:[.88,1.15],nodes:20,scale:1.7,stem:"#16261a",li:4,depth:1.15,bloom:.04,alpha:1}];
+const LAYERS=[{n:292,len:[.6,.95],nodes:12,thin:1,skip:2,scale:.5,stem:"rgba(48,84,62,.55)",li:3,depth:.35,bloom:.006,alpha:.55},
+              {n:270,len:[.68,1],nodes:14,thin:1,scale:.72,stem:"rgba(34,58,44,.85)",li:0,depth:.6,bloom:.008,alpha:.85},
+              {n:213,len:[.76,1.05],nodes:17,scale:.95,stem:"rgba(36,62,34,.95)",li:1,depth:.85,bloom:.012,alpha:1},
+              {n:63,len:[.88,1.15],nodes:20,scale:1.7,stem:"#16261a",li:4,depth:1.15,bloom:.006,alpha:1}];
 let strands=[];
 function build(){strands=LAYERS.map(L=>Array.from({length:L.n},()=>{const x0=R()*1.08-.04,len=L.len[0]+R()*(L.len[1]-L.len[0]);
   const nd=Array.from({length:L.nodes},(_,i)=>({x:x0*W,y:-10+i*(len*H/(L.nodes-1)),px:x0*W,py:-10+i*(len*H/(L.nodes-1))}));
@@ -35,7 +35,7 @@ function build(){strands=LAYERS.map(L=>Array.from({length:L.n},()=>{const x0=R()
 function size(){dpr=Math.min(2,devicePixelRatio||1);const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;W=w;H=h;cv.width=W*dpr;cv.height=H*dpr;seed=11;build();for(let i=0;i<200;i++)sim(0,1,0)}
 
 /* ---------- petals, bee, bird, fireflies of light ---------- */
-const petals=Array.from({length:45},()=>({x:R(),y:R(),vx:0,vy:.2+R()*.5,r:R()*6.28,vr:(R()-.5)*.06,k:Math.floor(R()*3),s:.6+R()*.7,ph:R()*6}));
+const petals=Array.from({length:16},()=>({x:R(),y:R(),vx:0,vy:.2+R()*.5,r:R()*6.28,vr:(R()-.5)*.06,k:Math.floor(R()*3),s:.6+R()*.7,ph:R()*6}));
 const bee={tr:[]},bird={st:0,t:0,next:2500};
 let gustT=-1e9,gf=0,mvx=0,mvy=0,mx=-1e4,my=0,p=0,pv=0,lastY=scrollY,vel=0,last=0;
 
@@ -109,7 +109,7 @@ function backdrop(){const o=document.createElement("canvas");o.width=W*dpr;o.hei
   const id=g.getImageData(0,0,o.width,o.height),d=id.data;for(let i=0;i<d.length;i+=4){const n=(r()-.5)*18;d[i]+=n;d[i+1]+=n;d[i+2]+=n}g.putImageData(id,0,0);
   const v=g.createRadialGradient(W/2,H*.5,H*.2,W/2,H*.5,Math.max(W,H)*.75);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(1,10,4,.65)");g.fillStyle=v;g.fillRect(0,0,W,H);return o}
 const motes=Array.from({length:28},()=>({x:Math.random(),y:Math.random(),s:.5+Math.random()*1.6,ph:Math.random()*6}));
-function bg(e,t){if(!BD||BD.width!==Math.round(W*dpr))BD=backdrop();c.setTransform(1,0,0,1,0,0);c.drawImage(BD,0,0);c.setTransform(dpr,0,0,dpr,0,0);
+function bg(e,t){if(window.__s2d){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.setTransform(dpr,0,0,dpr,0,0);return}if(!BD||BD.width!==Math.round(W*dpr))BD=backdrop();c.setTransform(1,0,0,1,0,0);c.drawImage(BD,0,0);c.setTransform(dpr,0,0,dpr,0,0);
   // the clearing glows warmer as the curtain parts
   const gx=W/2,gy=H*.6,glow=c.createRadialGradient(gx,gy,10,gx,gy,Math.max(W,H)*.6);glow.addColorStop(0,`rgba(255,214,120,${.38+.4*e})`);glow.addColorStop(.35,`rgba(160,210,110,${.12+.14*e})`);glow.addColorStop(1,"rgba(0,0,0,0)");
   c.globalCompositeOperation="screen";c.fillStyle=glow;c.fillRect(0,0,W,H);
@@ -204,7 +204,7 @@ function frame(t){requestAnimationFrame(frame);if(!sec.offsetParent||!W){if(cv.c
     if(vis){chirpT-=dt;if(chirpT<=0){song();chirpT=420+Math.random()*700}}}
   if(r.bottom<0||r.top>innerHeight)return;
   if((window.__cur||0)>1.6&&(fr++&1))return;
-  p=prog();pv=RM?p:pv+(p-pv)*.1;const e=ease(cl(pv/.4)),tt=RM?0:t;
+  p=prog();pv=RM?p:pv+(p-pv)*.1;window.__pv=pv;const e=ease(cl(pv/.4)),tt=RM?0:t;
   cv.style.transform=`scale(${1+.55*ease(cl(pv/.55))}) translateX(${(window.__camx||0)*-.06}px)`;cv.style.transformOrigin="50% 64%";
   if(pv>.5&&!kShown){kShown=true;if(RM)kick.classList.add("blow","still");else blow(t)}if(pv<.34&&kShown){kShown=false;kick.classList.remove("blow","still");gustT=-1e9}
 
@@ -212,8 +212,6 @@ function frame(t){requestAnimationFrame(frame);if(!sec.offsetParent||!W){if(cv.c
   if(!RM)sim(tt,dt,e);else sim(0,1,e);
   c.setTransform(dpr,0,0,dpr,0,0);bg(e,tt);
   drawStrands(strands[0],tt);drawStrands(strands[1],tt);
-  drawBird(tt,dt);
-  if(!RM){drawBee(tt);drawMidge(tt)}
   drawStrands(strands[2],tt);
   if(!RM)drawLeaves(tt,dt);
   drawGust(tt);
