@@ -8,7 +8,7 @@ ROOT = Path(__file__).parent
 SITE, DEL = ROOT / "website", ROOT / "deliverables"
 CSS = (SITE / "assets/site.css").read_text()
 SITEJS = (SITE / "assets/site.js").read_text()
-LIVE = ["index", "get-involved", "partners", "about", "east-goshen", "vision-mission", "team", "contact", "vote", "tickets", "checkout",
+LIVE = ["index", "get-involved", "partners", "about", "east-goshen", "vision-mission", "team", "contact", "vote", "tickets", "checkout", "checkout-flow",
         "privacy", "terms", "cookies", "modules", "404"]
 PREVIEW = [("schedule", "Schedule / Calendar"), ("getting-there", "Getting There & Location"), ("dining", "Dining"), ("faqs", "FAQs"),
            ("performances", "Performances"), ("performance-detail", "Performance detail (sub-page)"), ("gallery", "Gallery"), ("press", "Press")]
@@ -45,7 +45,7 @@ def bundle(setname, out):
         h = (folder / f"{p}.html").read_text()
         titles[NAME(p)] = title(h)
         views.append(f'<div class="pg" data-pg="{NAME(p)}"{"" if p == "index" else " hidden"}>{main_of(h)}</div>')
-    panel = ('<details class="p2"><summary>Preview locked pages</summary><div><small>Review only · locked in the live nav</small>'
+    panel = ('<details class="p2"><summary>Review tools</summary><div><small>Client review · not part of the live nav</small><a href="#checkout-flow" onclick="this.closest(\'details\').open=false"><b>Checkout flow map</b></a><a href="#checkout" onclick="this.closest(\'details\').open=false"><b>Try the live checkout</b></a><small>Locked pages</small>'
              + "".join(f'<a href="#{p}" onclick="this.closest(\'details\').open=false">{t}</a>' for p, t in PREVIEW) + "</div></details>\n")
     router = ROUTER % repr(titles).replace("'", '"')
     html = (f"{head}<style>\n{CSS}\n{extra_css}</style>\n</head><body>\n{relink(top)}<main id=\"main\">\n"

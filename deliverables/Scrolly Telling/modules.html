@@ -694,6 +694,29 @@ body.ftr-tix .hdr .cta{opacity:0;transform:translateY(-6px);pointer-events:none}
 .fx-rv.in{opacity:1;translate:0 0}
 @media (prefers-reduced-motion:reduce){.bw .ch,.fx-rv{opacity:1;translate:none;animation:none}}
 
+/* checkout flow map */
+.fm-in{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}.fm-in li{border:1.5px solid currentColor;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600}
+.fm-arrow{margin:22px 0 0;font-weight:700;letter-spacing:.04em}.fm-lead{max-width:720px;margin:14px 0 0}
+.fm-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
+.fm-step{background:#fff;color:#111;border:1.5px solid #111;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;position:relative}
+.fm-step header{display:flex;align-items:center;gap:12px}.fm-step h3{margin:0;font-size:22px}
+.fm-n{width:34px;height:34px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-weight:800}
+.fm-step p{margin:0;font-size:15px;line-height:1.5}.fm-step ul,.fm-br ul{margin:0;padding-left:18px;font-size:14px;line-height:1.55;color:#333}
+.fm-step:not(:nth-child(3n))::after{content:"→";position:absolute;right:-19px;top:46px;font-size:22px;font-weight:800;color:#111;background:var(--bg,#f3f3f3);width:18px;text-align:center}
+.fw{background:#f3f3f3;border:1px dashed #aaa;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:9px;min-height:150px;justify-content:center}
+.fb{display:block;background:#cfcfcf;border-radius:4px}.fw-r{display:flex;gap:6px}.fw-sq{flex:1;aspect-ratio:1;border-radius:6px;background:#d9d9d9;border:1.5px solid #bbb}.fw-sq.on{background:#111;border-color:#111}.fw-sq.dim{background:repeating-linear-gradient(45deg,#e6e6e6 0 4px,#d0d0d0 4px 8px);opacity:.7}
+.fw-chk{width:14px;height:14px;border:1.5px solid #888;border-radius:3px}
+.fw-stage{background:#bdbdbd;border-radius:4px;text-align:center;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:3px}.fw-g{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.fw-g .fw-sq{border-radius:5px}
+.fw-lawn{border:1.5px dashed #999;border-radius:6px;text-align:center;font-size:11px;padding:8px;color:#555}
+.fw-row{display:flex;justify-content:space-between;align-items:center}.fw-q{display:flex;align-items:center;gap:6px}.fw-q u,.fw-q em{display:grid;place-items:center;width:22px;height:22px;border:1.5px solid #888;border-radius:50%;font-size:13px;text-decoration:none;font-style:normal}.fw-q em{border:0;width:16px}
+.fw-2{display:flex;gap:8px}.fw-2>*{flex:1}.fw-btn{display:block;height:24px;border-radius:999px;background:#d0d0d0}.fw-btn.pay{background:#111;height:28px}
+.fw-ok{align-items:center}.fw-c{width:34px;height:34px;border-radius:50%;background:#111}.fw-qr{width:64px;height:64px;background:repeating-conic-gradient(#222 0 25%,#fff 0 50%) 0 0/16px 16px;border:3px solid #fff;outline:1.5px solid #222}
+.fm-brs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px}.fm-br{background:#fff;color:#111;border:1.5px solid #111;border-radius:16px;padding:20px}.fm-br h3{margin:0 0 2px}.fm-br small{display:block;margin-bottom:10px;color:#555}
+.fm-after{counter-reset:a;list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.fm-after li{counter-increment:a;border:1.5px solid currentColor;border-radius:14px;padding:16px;font-size:14px;line-height:1.45}.fm-after li::before{content:counter(a);display:grid;place-items:center;width:28px;height:28px;margin-bottom:10px;border-radius:50%;background:currentColor}.fm-after li::before{color:#fff;mix-blend-mode:normal}
+.fm-dec{margin-top:34px;border:1.5px dashed currentColor;border-radius:16px;padding:20px 24px}.fm-dec h3{margin:0 0 8px}.fm-dec ul{margin:0;padding-left:20px;line-height:1.7}
+@media (max-width:1000px){.fm-steps,.fm-brs{grid-template-columns:1fr 1fr}.fm-step::after{display:none}.fm-after{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.fm-steps,.fm-brs,.fm-after{grid-template-columns:1fr}}
+
 </style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>

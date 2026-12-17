@@ -469,7 +469,7 @@ def checkout():
     tix = "".join(f'''<div class="co-tix" data-wd="{wd}" data-we="{we}"><div><b>{t}</b>{f"<small>{n}</small>" if n else ""}<small class="pr">${wd:.2f}</small></div>
   <div class="qty"><button type="button" data-d="-1" aria-label="Fewer {t} tickets">−</button><output data-k="{k}">0</output><button type="button" data-d="1" aria-label="More {t} tickets">+</button></div></div>''' for k, t, n, wd, we in TIX)
     body = f'''
-<section class="page-title birch2"><div class="wrap">{crumbs("Buy Tickets")}<h1>Buy Tickets</h1><p>July 12–18, 2027 · East Goshen Park Amphitheatre</p></div></section>
+<section class="page-title birch2"><div class="wrap">{crumbs("Buy Tickets")}<h1>Buy Tickets</h1><p>July 12–18, 2027 · East Goshen Park Amphitheatre</p><div class="btns">{btn("See the checkout flow map", "checkout-flow.html", "ghost", "ar")}</div></div></section>
 <section class="band birch co"><div class="wrap">
   {stepper}
   <div class="co-grid">
@@ -508,6 +508,59 @@ def checkout():
 '''
     page("checkout.html", "Buy Tickets", body, "SGS on-site checkout: choose a night, VIP cabana or lawn seats, ticket types, details, payment and confirmation with mobile tickets. No outside links.")
 
+
+# ------------------------------------------------------------ checkout flow map (review page for clients)
+def checkout_flow():
+    bar = lambda w="100%", h=8, c="": f'<i class="fb {c}" style="width:{w};height:{h}px"></i>'
+    def wire(k):
+        if k == 0: return '<div class="fw"><div class="fw-r">' + "".join(f'<b class="fw-sq{" dim" if i == 5 else (" on" if i == 1 else "")}"></b>' for i in range(7)) + '</div>' + bar("70%") + '<span class="fw-chk"></span></div>'
+        if k == 1: return '<div class="fw"><div class="fw-stage">Stage</div><div class="fw-g">' + "".join(f'<b class="fw-sq s{" dim" if i in (2, 7) else (" on" if i == 4 else "")}"></b>' for i in range(10)) + '</div><div class="fw-lawn">Lawn</div></div>'
+        if k == 2: return '<div class="fw">' + "".join(f'<div class="fw-row">{bar("46%")}<span class="fw-q"><u>−</u><em>{n}</em><u>+</u></span></div>' for n in (2, 1, 0, 0)) + '</div>'
+        if k == 3: return '<div class="fw"><div class="fw-2">' + bar("100%", 20) + bar("100%", 20) + '</div><div class="fw-2">' + bar("100%", 20) + bar("100%", 20) + '</div>' + bar("48%", 20) + '</div>'
+        if k == 4: return '<div class="fw"><div class="fw-2"><b class="fw-btn"></b><b class="fw-btn"></b></div>' + bar("100%", 20) + bar("100%", 20) + '<div class="fw-2">' + bar("100%", 20) + bar("100%", 20) + '</div><b class="fw-btn pay"></b></div>'
+        return '<div class="fw fw-ok"><span class="fw-c"></span><div class="fw-qr"></div><div class="fw-2"><b class="fw-btn"></b><b class="fw-btn"></b></div></div>'
+    steps = [
+        ("Night", "Pick one of the 7 nights (Mon–Sun). The play, audience tag and weekday or weekend price show on each tile.",
+         ["Sold-out nights are disabled, not hidden", "Resident? Tick the lottery box for the 50 free tickets per night", "Rain dates are not sold here"], "Choose a night"),
+        ("Seats", "VIP cabanas are chosen on a map. Lawn is general admission, so there is nothing to pick.",
+         ["Cabana seats 4–6 · $446 weekday, $667.09 weekend (placeholder)", "Taken cabanas are greyed out", "Seats are held for 10 minutes once chosen"], "Choose seats"),
+        ("Tickets", "Set how many Adult, Student, Senior and Military lawn tickets. Total updates live.",
+         ["Student: 21 and under · Senior: 65+", "Cannot continue with zero tickets and no cabana", "Max per order and per ticket type is set by the venue"], "Lawn tickets"),
+        ("Details", "Name, email, phone and ZIP. Email is where the tickets go.",
+         ["Guest checkout only, no account", "Optional newsletter tick-box", "Errors appear under the field and move focus"], "Your details"),
+        ("Payment", "Apple Pay, Google Pay or card, all inside this page.",
+         ["Weather policy must be accepted before paying", "Button reads Pay + the total", "Fees are shown before this step, not after"], "Payment"),
+        ("Done", "Order number, ticket QR code, wallet buttons and the Day Guide PDF for the chosen night.",
+         ["Tickets are also emailed", "Add to Apple Wallet and Google Wallet", "Links to exchange and to the Day Guide"], "You’re going"),
+    ]
+    cards = "".join(f'''<article class="fm-step"><header><span class="fm-n">{i + 1}</span><h3>{t}</h3></header>{wire(i)}<p>{d}</p>
+  <ul>{"".join(f"<li>{n}</li>" for n in notes)}</ul></article>''' for i, (t, d, notes, _) in enumerate(steps))
+    entries = ["Header · Buy Tickets (every page)", "Homepage · Tickets beat", "Homepage · Plays carousel (per night)", "Seating / Tickets page", "Performance detail · Buy Tickets", "Day Guide · Buy for this date", "Partners · sponsor ticket link"]
+    ent = "".join(f'<li>{e}</li>' for e in entries)
+    branches = [
+        ("Resident lottery", "Free tickets, up to 50 per night", ["Tick the box on step 1", "Short form: name, email, ZIP, proof of East Goshen residency", "Skips Seats and Payment", "Result email after the draw"]),
+        ("Night sold out", "Nothing left to buy", ["Tile is disabled with Sold out", "Offer the waitlist: email only", "Suggest the next available night"]),
+        ("Seat hold expired", "10-minute timer runs out", ["Banner explains what happened", "Cabana goes back on the map", "Choices are kept, one tap to re-hold"]),
+        ("Payment declined", "Card or wallet failed", ["Stay on Payment with a clear message", "Nothing is charged, hold keeps running", "Try another card or wallet"]),
+        ("Weather and exchanges", "Rain, or a change of plans", ["Link from the confirmation email", "Move to another night that week, pending availability", "Upgrade charge shown before confirming", "Otherwise 50% refund per policy"]),
+        ("Accessibility and help", "Always available", ["Accessible seating is requested in Details", "Phone and email help in the summary column", "Keyboard-only and screen-reader friendly"]),
+    ]
+    br = "".join(f'''<article class="fm-br"><h3>{t}</h3><small>{sub}</small><ul>{"".join(f"<li>{n}</li>" for n in notes)}</ul></article>''' for t, sub, notes in branches)
+    after = ["Confirmation page (step 6)", "Email within a minute: tickets, QR, order number", "Reminder 24 hours before the night", "Day-of: Day Guide PDF, parking, gates open", "After: thank you plus newsletter and the vote"]
+    af = "".join(f'<li>{a}</li>' for a in after)
+    body = f'''
+<section class="page-title birch2"><div class="wrap">{crumbs("Checkout flow")}<h1>Checkout flow</h1><p>Every screen and state of buying tickets, all inside the site. Nothing sends people to an outside vendor.</p>
+  <div class="btns">{btn("Try the live checkout", "checkout.html", "", "ticket")}{btn("See Seating / Tickets", "tickets.html", "ghost", "ar")}</div></div></section>
+<section class="band birch"><div class="wrap">{h2("Ways in")}
+  <ul class="fm-in">{ent}</ul><p class="fm-arrow" aria-hidden="true">↓ all of them land on step 1 of the same checkout</p></div></section>
+<section class="band birch2"><div class="wrap">{h2("The path to a ticket")}<p class="fm-lead">Six steps with an order summary on the right the whole way: night, seats, price and total update as you go, plus a 10-minute seat timer.</p>
+  <div class="fm-steps">{cards}</div></div></section>
+<section class="band birch"><div class="wrap">{h2("Other paths and edge cases")}<div class="fm-brs">{br}</div></div></section>
+<section class="band birch2"><div class="wrap">{h2("After you buy")}<ol class="fm-after">{af}</ol>
+  <div class="fm-dec"><h3>Open decisions</h3><ul><li>Ticketing platform to power the embedded checkout: not chosen yet (Leap recommended)</li><li>Whether Seating / Tickets stays locked in February while Buy Tickets works</li><li>Fee model: shown inside the price, or added on top</li><li>How East Goshen residency is checked for the free tickets</li><li>Prices on these pages are placeholders</li></ul></div></div></section>
+'''
+    page("checkout-flow.html", "Checkout flow", body, "SGS checkout flow map: entry points, the six-step on-site purchase path, other paths and edge cases, and what happens after purchase.")
+
 def vision():
     vals = [("users", "Free & affordable", "A blend of free and affordable tickets so the whole community can come."),
             ("mask", "Local talent", "Local talent on stage and behind the scenes."),
@@ -529,7 +582,7 @@ def vision():
 '''
     page("vision-mission.html", "Vision & Mission", body, "SGS Vision and Mission: professional outdoor theater in East Goshen Park, free and affordable tickets, local talent, respect for the land, digital-free evenings.")
 
-MORE = MORE + (checkout, vision)
+MORE = MORE + (checkout, checkout_flow, vision)
 
 # ------------------------------------------------------------ ABOUT + EAST GOSHEN (deck content, 3D amphitheater)
 def _feats(items, cols="g3"):
