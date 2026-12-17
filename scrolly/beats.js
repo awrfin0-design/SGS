@@ -54,7 +54,7 @@ let seq=[],N=1,cur=0,W=0,H=0,dpr=1;
 function apply(){
   cfg.order=["teaser",...cfg.order.filter(b=>b!=="teaser")];cfg.hide=cfg.hide.filter(b=>b!=="teaser");
   seq=cfg.order.filter(b=>!cfg.hide.includes(b));if(!seq.length){seq=["teaser"]}
-  N=seq.length;story.style.height=(N*105+45)+"vh";
+  N=seq.length;story.style.height=(N*96+40)+"vh";
   scrub.innerHTML="";seq.forEach((b,i)=>{const d=document.createElement("button");d.title=`${i+1}. ${BEATS[b].n}`;d.setAttribute("aria-label",d.title);d.onclick=()=>go(b);scrub.appendChild(d)});
   blocks.forEach(el=>{el.hidden=!seq.includes(el.dataset.b)});
   save();renderList();
@@ -164,7 +164,7 @@ function frame(time){
   const shown=!!story.offsetParent;document.body.classList.toggle("nostory",!shown);
   if(!shown){slotEl&&slotEl.classList.remove("docked");return}
   if(cv.clientWidth!==W||cv.clientHeight!==H)size();
-  const target=prog();cur=RM?target:lerp(cur,target,.14);if(Math.abs(cur-target)<1e-4)cur=target;window.__cur=cur;
+  const target=prog();cur=RM?target:lerp(cur,target,.17);if(Math.abs(cur-target)<1e-4)cur=target;window.__cur=cur;
   if(cur===lastCur&&cur>2.3)return;lastCur=cur;if(cur>.55&&!gustSent){gustSent=true;document.dispatchEvent(new CustomEvent("sgs:gust"))}if(cur<.3)gustSent=false;
   const cr=cv.getBoundingClientRect(),sr=slotEl?slotEl.getBoundingClientRect():{left:0,top:-80,width:40,height:40},s0=Math.min(W/DW,H/DH),ox0=(W-DW*s0)/2,oy0=(H-DH*s0)/2;
   const slot={x:(sr.left-cr.left+sr.width/2-ox0)/s0,y:(sr.top-cr.top+sr.height/2-oy0)/s0,r:sr.width*.36/s0};

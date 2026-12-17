@@ -118,7 +118,7 @@ body.away .scrub,body.nostory .scrub,body.nostory .bed{opacity:0;pointer-events:
 #story .pfull .pdots button.on{background:currentColor;transform:scale(1.35)}
 @media (max-width:700px){#story .ps{flex-basis:calc(100% - 34px)}#story .pf-top{top:18px}#story .pf-top b{display:none}}
 /* willow-branch curtain intro */
-#willow{pointer-events:none;height:300vh}
+#willow{pointer-events:none;height:250vh}
 #world{position:relative;background:#0a160c}
 #world .w-stage{position:sticky;top:var(--hdr);height:calc(100vh - var(--hdr));margin-bottom:calc(var(--hdr) - 100vh);overflow:hidden}
 #world canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
@@ -158,3 +158,7 @@ body.away .scrub,body.nostory .scrub,body.nostory .bed{opacity:0;pointer-events:
 /* entrance: just the curtain; the site's chrome arrives once you step in */
 .hdr>*,#bedT,#scrub,.p2{transition:opacity .9s ease}
 body.intro .hdr>*,body.intro #bedT,body.intro #scrub,body.intro .p2{opacity:0;pointer-events:none}
+
+#world .w-kick .k2{display:block;margin-top:.9em;font-size:.32em;letter-spacing:.2em;text-transform:uppercase;font-weight:500;opacity:0;transform:translateY(10px);transition:opacity 1.6s 2.4s,transform 1.6s 2.4s}
+#world .w-kick.blow .k2{opacity:.82;transform:none}
+#story .eyebrow{display:block;margin:0 0 14px;font-size:13px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;opacity:.85}

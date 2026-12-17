@@ -851,7 +851,7 @@ body.away .scrub,body.nostory .scrub,body.nostory .bed{opacity:0;pointer-events:
 #story .pfull .pdots button.on{background:currentColor;transform:scale(1.35)}
 @media (max-width:700px){#story .ps{flex-basis:calc(100% - 34px)}#story .pf-top{top:18px}#story .pf-top b{display:none}}
 /* willow-branch curtain intro */
-#willow{pointer-events:none;height:300vh}
+#willow{pointer-events:none;height:250vh}
 #world{position:relative;background:#0a160c}
 #world .w-stage{position:sticky;top:var(--hdr);height:calc(100vh - var(--hdr));margin-bottom:calc(var(--hdr) - 100vh);overflow:hidden}
 #world canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
@@ -891,6 +891,10 @@ body.away .scrub,body.nostory .scrub,body.nostory .bed{opacity:0;pointer-events:
 /* entrance: just the curtain; the site's chrome arrives once you step in */
 .hdr>*,#bedT,#scrub,.p2{transition:opacity .9s ease}
 body.intro .hdr>*,body.intro #bedT,body.intro #scrub,body.intro .p2{opacity:0;pointer-events:none}
+
+#world .w-kick .k2{display:block;margin-top:.9em;font-size:.32em;letter-spacing:.2em;text-transform:uppercase;font-weight:500;opacity:0;transform:translateY(10px);transition:opacity 1.6s 2.4s,transform 1.6s 2.4s}
+#world .w-kick.blow .k2{opacity:.82;transform:none}
+#story .eyebrow{display:block;margin:0 0 14px;font-size:13px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;opacity:.85}
 </style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -1026,6 +1030,7 @@ body.intro .hdr>*,body.intro #bedT,body.intro #scrub,body.intro .p2{opacity:0;po
   <div class="b c" data-b="teaser" style="left:620px;top:640px"><p class="kick">Something is stirring . . .</p></div>
 
   <div class="b c" data-b="coming" style="left:620px;top:600px;width:820px;text-align:center">
+    <span class="eyebrow">East Goshen Park · Sycamore Grove</span>
     <h2 class="h" data-blow>Performances Coming in July 2027</h2>
     <p class="sub">Sign up for our newsletter to ensure you don’t miss any announcements regarding schedule &amp; purchasing tickets.</p>
     <div class="row" style="justify-content:center;margin-top:22px"><a class="btn" href="#" data-go="newsletter">Join the newsletter</a></div>
@@ -6247,7 +6252,7 @@ let seq=[],N=1,cur=0,W=0,H=0,dpr=1;
 function apply(){
   cfg.order=["teaser",...cfg.order.filter(b=>b!=="teaser")];cfg.hide=cfg.hide.filter(b=>b!=="teaser");
   seq=cfg.order.filter(b=>!cfg.hide.includes(b));if(!seq.length){seq=["teaser"]}
-  N=seq.length;story.style.height=(N*105+45)+"vh";
+  N=seq.length;story.style.height=(N*96+40)+"vh";
   scrub.innerHTML="";seq.forEach((b,i)=>{const d=document.createElement("button");d.title=`${i+1}. ${BEATS[b].n}`;d.setAttribute("aria-label",d.title);d.onclick=()=>go(b);scrub.appendChild(d)});
   blocks.forEach(el=>{el.hidden=!seq.includes(el.dataset.b)});
   save();renderList();
@@ -6357,7 +6362,7 @@ function frame(time){
   const shown=!!story.offsetParent;document.body.classList.toggle("nostory",!shown);
   if(!shown){slotEl&&slotEl.classList.remove("docked");return}
   if(cv.clientWidth!==W||cv.clientHeight!==H)size();
-  const target=prog();cur=RM?target:lerp(cur,target,.14);if(Math.abs(cur-target)<1e-4)cur=target;window.__cur=cur;
+  const target=prog();cur=RM?target:lerp(cur,target,.17);if(Math.abs(cur-target)<1e-4)cur=target;window.__cur=cur;
   if(cur===lastCur&&cur>2.3)return;lastCur=cur;if(cur>.55&&!gustSent){gustSent=true;document.dispatchEvent(new CustomEvent("sgs:gust"))}if(cur<.3)gustSent=false;
   const cr=cv.getBoundingClientRect(),sr=slotEl?slotEl.getBoundingClientRect():{left:0,top:-80,width:40,height:40},s0=Math.min(W/DW,H/DH),ox0=(W-DW*s0)/2,oy0=(H-DH*s0)/2;
   const slot={x:(sr.left-cr.left+sr.width/2-ox0)/s0,y:(sr.top-cr.top+sr.height/2-oy0)/s0,r:sr.width*.36/s0};
@@ -6474,7 +6479,7 @@ addEventListener("resize",size);size();
 addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect(),nx=e.clientX-r.left,ny=e.clientY-r.top;if(mx>-1e3){mvx=cl((nx-mx)*.2,-4,4);mvy=cl((ny-my)*.2,-4,4)}mx=nx;my=ny});document.addEventListener("pointerleave",()=>{mx=-1e4});
 const kick=document.getElementById("wKick");let kShown=false,glide=0;
 const txt="Something is stirring . . .";kick.setAttribute("aria-label",txt);
-kick.innerHTML=[...txt].map((ch,i)=>`<span class="ch" aria-hidden="true" style="--i:${i};--r:${(Math.sin(i*7.3)*70).toFixed(0)}deg;--y:${(Math.sin(i*2.1)*110).toFixed(0)}px">${ch===" "?"&nbsp;":ch}</span>`).join("");
+const sub2="Under the sycamores, the lights are coming on.";kick.innerHTML=[...txt].map((ch,i)=>`<span class="ch" aria-hidden="true" style="--i:${i};--r:${(Math.sin(i*7.3)*70).toFixed(0)}deg;--y:${(Math.sin(i*2.1)*110).toFixed(0)}px">${ch===" "?"&nbsp;":ch}</span>`).join("")+`<small class="k2">${sub2}</small>`;
 function blow(now){gustT=now;kick.classList.remove("blow");void kick.offsetWidth;kick.classList.add("blow");if(A&&soundOn){windG.gain.setTargetAtTime(.25,A.currentTime,.2);windG.gain.setTargetAtTime(.04,A.currentTime+1.6,.6)}}
 function span(){return Math.max(1,sec.offsetHeight)}
 let chain=0;const root=document.documentElement;
@@ -6538,8 +6543,8 @@ function bg(e,t){if(window.__s2d){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv
   for(let i=0;i<4;i++){const y=H*(.62+i*.08),x=((t*.00002*(i+1)+i*.3)%1.4-.2)*W,m=c.createRadialGradient(x,y,5,x,y,W*.35);m.addColorStop(0,"rgba(170,215,150,.08)");m.addColorStop(1,"rgba(170,215,150,0)");c.fillStyle=m;c.fillRect(0,0,W,H)}
   motes.forEach(q=>{q.ph+=.01;const x=(q.x+Math.sin(q.ph)*.01)*W,y=((q.y-t*.000012*q.s)%1+1)%1*H,a=.35+.35*Math.sin(t*.002+q.ph*3);c.fillStyle=`rgba(255,226,160,${a})`;c.beginPath();c.arc(x,y,q.s,0,7);c.fill()});
   c.globalCompositeOperation="source-over"}
-function drawStrands(layer,t){const L=layer[0].L,img=LEAF[L.li],lw=img.width*.5*L.scale,lh=img.height*.5*L.scale;
-  c.globalAlpha=L.alpha;layer.forEach((s,si)=>{if(TIER()>=1&&L.depth<.9&&(si&1)||TIER()>=2&&L.depth<.4)return;const nd=s.nd,n=nd.length;c.setTransform(dpr,0,0,dpr,0,0);c.strokeStyle=L.stem;c.lineWidth=1.1*L.scale;c.beginPath();c.moveTo(nd[0].x,nd[0].y);
+function drawStrands(layer,t){const L=layer[0].L,img=LEAF[L.li],lw=img.width*.5*L.scale*(L.depth>.8?1.25:1.1),lh=img.height*.5*L.scale*(L.depth>.8?1.25:1.1);
+  c.globalAlpha=L.alpha;layer.forEach((s,si)=>{if(TIER()>=1&&L.depth<.9&&(si&1)||TIER()>=2&&L.depth<.4)return;const nd=s.nd,n=nd.length;c.setTransform(dpr,0,0,dpr,0,0);c.strokeStyle=L.stem;c.lineWidth=(L.depth>.8?2.5:1.6)*L.scale;c.beginPath();c.moveTo(nd[0].x,nd[0].y);
     for(let i=1;i<n-1;i++){const mxp=(nd[i].x+nd[i+1].x)/2,myp=(nd[i].y+nd[i+1].y)/2;c.quadraticCurveTo(nd[i].x,nd[i].y,mxp,myp)}c.stroke();
     for(let i=1;i<n;i++){if(L.skip&&i%L.skip)continue;const a=nd[i-1],b=nd[i],ang=Math.atan2(b.y-a.y,b.x-a.x);
       for(let j=(L.li&&!L.thin)?0:1;j<2;j++){const lr=s.lr[i*2+j],side=j?1:-1,tt=j?.35:.8,x=lerp(a.x,b.x,tt),y=lerp(a.y,b.y,tt),an=ang+side*(.42+lr.a)+Math.sin(t*.002+i+s.ph)*.08;
@@ -6620,10 +6625,10 @@ function frame(t){requestAnimationFrame(frame);if(!sec.offsetParent||!W){if(cv.c
     if(vis){chirpT-=dt;if(chirpT<=0){song();chirpT=420+Math.random()*700}}}
   if(r.bottom<0||r.top>innerHeight)return;
   if(((window.__cur||0)>1.6||TIER()>=2)&&(fr++&1))return;
-  p=prog();pv=RM?p:pv+(p-pv)*.1;window.__pv=pv;
-  if((window.__cur||0)>2.2&&pv>.97){if(frozen)return;frozen=true}else frozen=false;const e=ease(cl(pv/.4)),tt=RM?0:t;
-  cv.style.transform=`scale(${1+.55*ease(cl(pv/.55))}) translateX(${(window.__camx||0)*-.06}px)`;cv.style.transformOrigin="50% 64%";
-  if(pv>.5&&!kShown){kShown=true;if(RM)kick.classList.add("blow","still");else blow(t)}if(pv<.34&&kShown){kShown=false;kick.classList.remove("blow","still");gustT=-1e9}
+  p=prog();pv=RM?p:pv+(p-pv)*.13;window.__pv=pv;
+  if((window.__cur||0)>2.2&&pv>.97){if(frozen)return;frozen=true}else frozen=false;const e=ease(cl(pv/.55)),tt=RM?0:t;
+  cv.style.transform=`scale(${1+.5*ease(cl(pv/.85))}) translateX(${(window.__camx||0)*-.06}px)`;cv.style.transformOrigin="50% 64%";
+  if(pv>.62&&!kShown){kShown=true;if(RM)kick.classList.add("blow","still");else blow(t)}if(pv<.46&&kShown){kShown=false;kick.classList.remove("blow","still");gustT=-1e9}
 
   {const k=ease(cl(((window.__cur||0)-.1)/.42));kick.style.opacity=1-k;kick.style.transform=`translate(-50%,-50%) translateX(${k*46}vw)`;kick.style.filter=k>.02?`blur(${k*9}px)`:"none"}
   if(!RM)sim(tt,dt,e);else sim(0,1,e);
@@ -6634,7 +6639,7 @@ function frame(t){requestAnimationFrame(frame);if(!sec.offsetParent||!W){if(cv.c
   drawGust(tt);
   drawStrands(strands[3],tt);
   if(!RM)drawPetals(tt,dt,e);
-  ui.style.opacity=1-cl(pv*6);ui.style.transform=`translate(-50%,-50%) translateY(${pv*-60}px)`;
+  ui.style.opacity=1-cl(pv*7);ui.style.transform=`translate(-50%,-50%) translateY(${pv*-60}px)`;
 }
 requestAnimationFrame(frame);})();
 
@@ -6753,14 +6758,10 @@ function draw(t){
   // 3 · the stage floor
   cam(.2,.5);floor(d,up,tt);
   // 3b · candle lanterns along the back of the stage
-  cam(.3,.55);{c.globalCompositeOperation="source-over";for(let i=0;i<9;i++){if(i>2&&i<6)continue;const x=370+i*107,y=590+(i%2)*6,fl=.8+.2*Math.sin(tt*9+i*2.3)*Math.sin(tt*3.1+i);
+  cam(.3,.55);{c.globalCompositeOperation="source-over";for(let i=0;i<9;i++){if(i>1&&i<7)continue;const x=370+i*107,y=590+(i%2)*6,fl=.8+.2*Math.sin(tt*9+i*2.3)*Math.sin(tt*3.1+i);
     c.fillStyle="rgba(20,14,8,.9)";c.fillRect(x-10,y-26,20,26);c.fillStyle="rgba(255,196,110,.85)";c.fillRect(x-7,y-22,14,19);c.fillStyle="#2a1d10";c.fillRect(x-12,y-29,24,4);c.fillRect(x-12,y-2,24,3);
     c.fillStyle="#fff2c8";c.beginPath();c.ellipse(x,y-12,2.2,5*fl,0,0,7);c.fill();
     c.globalCompositeOperation="lighter";c.globalAlpha=.55*fl*(.5+.5*up);c.drawImage(glow,x-52,y-70,104,104);c.globalAlpha=.25*fl*up;c.drawImage(glow,x-110,y-30,220,60);c.globalAlpha=1;c.globalCompositeOperation="source-over"}}
-  // 4 · ghost light
-  cam(.5,.8);{const gx=1090,gy=585;c.fillStyle="#0c0c0d";c.fillRect(gx-2,gy-170,4,170);c.beginPath();c.ellipse(gx,gy,26,6,0,0,7);c.fill();
-    const fl=.88+.12*Math.sin(tt*7)*Math.sin(tt*2.3);c.globalCompositeOperation="lighter";[[200,.5],[90,.9],[28,1]].forEach(([r,a])=>{c.globalAlpha=a*fl*(.6+.4*up);c.drawImage(glow,gx-r,gy-172-r,r*2,r*2)});c.globalAlpha=1;c.globalCompositeOperation="source-over";
-    c.fillStyle="#fff4d6";c.beginPath();c.arc(gx,gy-172,7,0,7);c.fill();c.strokeStyle="rgba(20,20,20,.7)";c.lineWidth=1;c.beginPath();c.arc(gx,gy-172,12,0,7);c.stroke()}
   // 4b · fireflies
   c.globalCompositeOperation="lighter";if(tier<2)FF.forEach(f=>{f.ph+=.012;f.x+=Math.cos(f.ph*.7+f.a)*.5;f.y+=Math.sin(f.ph*.9)*.35;if(f.x<300)f.x=1300;if(f.x>1300)f.x=300;const a=Math.max(0,Math.sin(f.ph*1.7))**3*.9;c.globalAlpha=a;c.drawImage(glow,f.x-14,f.y-14,28,28)});c.globalAlpha=1;c.globalCompositeOperation="source-over";
   // 5 · dust in the beams
@@ -6772,7 +6773,10 @@ function draw(t){
   {const strands=[[288,150,1312,150,78],[288,196,1312,196,62],[288,150,-80,60,40],[1312,150,1680,60,40]];c.globalCompositeOperation="source-over";c.strokeStyle="rgba(10,8,6,.85)";c.lineWidth=2;
     const pts=[];strands.forEach(([x0,y0,x1,y1,sag],si)=>{c.beginPath();const n=Math.round(Math.hypot(x1-x0,y1-y0)/46);for(let k=0;k<=n;k++){const u=k/n,x=lerp(x0,x1,u),y=lerp(y0,y1,u)+sag*4*u*(1-u)+Math.sin(tt*.8+u*6+si)*1.6;if(k)c.lineTo(x,y);else c.moveTo(x,y);if(k&&k<n&&(tier<2||k%2))pts.push([x,y,k+si*3])}c.stroke()});
     pts.forEach(([x,y,k])=>{c.fillStyle="#3a2b18";c.fillRect(x-1.5,y,3,6)});
-    c.globalCompositeOperation="lighter";pts.forEach(([x,y,k])=>{const fl=.88+.12*Math.sin(tt*3+k*1.9);c.globalAlpha=.9*fl*(.45+.55*up);c.drawImage(glow,x-30,y-18,60,60);c.globalAlpha=1;c.fillStyle=`rgba(255,${230+(k%3)*8},${170+(k%4)*10},${.95*fl})`;c.beginPath();c.arc(x,y+11,4.2,0,7);c.fill()});c.globalCompositeOperation="source-over"}
+    c.globalCompositeOperation="lighter";const PN=pts.length;pts.forEach(([x,y,k],pi)=>{const lit=cl((up-.12)/.88*1.9-pi/PN*.9);const fl=(.88+.12*Math.sin(tt*3+k*1.9))*lit;c.globalAlpha=.9*fl;c.drawImage(glow,x-30,y-18,60,60);c.globalAlpha=1;c.fillStyle=`rgba(255,${230+(k%3)*8},${170+(k%4)*10},${.25+.7*lit})`;c.beginPath();c.arc(x,y+11,4.2,0,7);c.fill()});c.globalCompositeOperation="source-over"}
+  // 6b · mist hangs between the willows and the stage until the curtain of vines opens
+  {const ma=1-ease(cl((pv-.08)/.62));if(ma>.01){c.setTransform(s*dpr,0,0,s*dpr,ox*dpr,oy*dpr);c.fillStyle=`rgba(168,198,160,${ma*.9})`;c.fillRect(-100,-100,VW+200,VH+200);
+    c.globalCompositeOperation="lighter";for(let i=0;i<7;i++){const x=((tt*14*(i%3+1)+i*260)%2000)-200,y=260+i*85;c.globalAlpha=ma*.35;c.drawImage(glow,x-380,y-150,760,300)}c.globalAlpha=1;c.globalCompositeOperation="source-over"}}
   // 7 · audience, nearest, leaves the frame as the camera pushes in
   cam(1.6,1.8);c.drawImage(SEATS,0,VH-250+d*170,VW,360);
 }

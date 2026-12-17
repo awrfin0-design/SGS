@@ -113,14 +113,10 @@ function draw(t){
   // 3 · the stage floor
   cam(.2,.5);floor(d,up,tt);
   // 3b · candle lanterns along the back of the stage
-  cam(.3,.55);{c.globalCompositeOperation="source-over";for(let i=0;i<9;i++){if(i>2&&i<6)continue;const x=370+i*107,y=590+(i%2)*6,fl=.8+.2*Math.sin(tt*9+i*2.3)*Math.sin(tt*3.1+i);
+  cam(.3,.55);{c.globalCompositeOperation="source-over";for(let i=0;i<9;i++){if(i>1&&i<7)continue;const x=370+i*107,y=590+(i%2)*6,fl=.8+.2*Math.sin(tt*9+i*2.3)*Math.sin(tt*3.1+i);
     c.fillStyle="rgba(20,14,8,.9)";c.fillRect(x-10,y-26,20,26);c.fillStyle="rgba(255,196,110,.85)";c.fillRect(x-7,y-22,14,19);c.fillStyle="#2a1d10";c.fillRect(x-12,y-29,24,4);c.fillRect(x-12,y-2,24,3);
     c.fillStyle="#fff2c8";c.beginPath();c.ellipse(x,y-12,2.2,5*fl,0,0,7);c.fill();
     c.globalCompositeOperation="lighter";c.globalAlpha=.55*fl*(.5+.5*up);c.drawImage(glow,x-52,y-70,104,104);c.globalAlpha=.25*fl*up;c.drawImage(glow,x-110,y-30,220,60);c.globalAlpha=1;c.globalCompositeOperation="source-over"}}
-  // 4 · ghost light
-  cam(.5,.8);{const gx=1090,gy=585;c.fillStyle="#0c0c0d";c.fillRect(gx-2,gy-170,4,170);c.beginPath();c.ellipse(gx,gy,26,6,0,0,7);c.fill();
-    const fl=.88+.12*Math.sin(tt*7)*Math.sin(tt*2.3);c.globalCompositeOperation="lighter";[[200,.5],[90,.9],[28,1]].forEach(([r,a])=>{c.globalAlpha=a*fl*(.6+.4*up);c.drawImage(glow,gx-r,gy-172-r,r*2,r*2)});c.globalAlpha=1;c.globalCompositeOperation="source-over";
-    c.fillStyle="#fff4d6";c.beginPath();c.arc(gx,gy-172,7,0,7);c.fill();c.strokeStyle="rgba(20,20,20,.7)";c.lineWidth=1;c.beginPath();c.arc(gx,gy-172,12,0,7);c.stroke()}
   // 4b · fireflies
   c.globalCompositeOperation="lighter";if(tier<2)FF.forEach(f=>{f.ph+=.012;f.x+=Math.cos(f.ph*.7+f.a)*.5;f.y+=Math.sin(f.ph*.9)*.35;if(f.x<300)f.x=1300;if(f.x>1300)f.x=300;const a=Math.max(0,Math.sin(f.ph*1.7))**3*.9;c.globalAlpha=a;c.drawImage(glow,f.x-14,f.y-14,28,28)});c.globalAlpha=1;c.globalCompositeOperation="source-over";
   // 5 · dust in the beams
@@ -132,7 +128,10 @@ function draw(t){
   {const strands=[[288,150,1312,150,78],[288,196,1312,196,62],[288,150,-80,60,40],[1312,150,1680,60,40]];c.globalCompositeOperation="source-over";c.strokeStyle="rgba(10,8,6,.85)";c.lineWidth=2;
     const pts=[];strands.forEach(([x0,y0,x1,y1,sag],si)=>{c.beginPath();const n=Math.round(Math.hypot(x1-x0,y1-y0)/46);for(let k=0;k<=n;k++){const u=k/n,x=lerp(x0,x1,u),y=lerp(y0,y1,u)+sag*4*u*(1-u)+Math.sin(tt*.8+u*6+si)*1.6;if(k)c.lineTo(x,y);else c.moveTo(x,y);if(k&&k<n&&(tier<2||k%2))pts.push([x,y,k+si*3])}c.stroke()});
     pts.forEach(([x,y,k])=>{c.fillStyle="#3a2b18";c.fillRect(x-1.5,y,3,6)});
-    c.globalCompositeOperation="lighter";pts.forEach(([x,y,k])=>{const fl=.88+.12*Math.sin(tt*3+k*1.9);c.globalAlpha=.9*fl*(.45+.55*up);c.drawImage(glow,x-30,y-18,60,60);c.globalAlpha=1;c.fillStyle=`rgba(255,${230+(k%3)*8},${170+(k%4)*10},${.95*fl})`;c.beginPath();c.arc(x,y+11,4.2,0,7);c.fill()});c.globalCompositeOperation="source-over"}
+    c.globalCompositeOperation="lighter";const PN=pts.length;pts.forEach(([x,y,k],pi)=>{const lit=cl((up-.12)/.88*1.9-pi/PN*.9);const fl=(.88+.12*Math.sin(tt*3+k*1.9))*lit;c.globalAlpha=.9*fl;c.drawImage(glow,x-30,y-18,60,60);c.globalAlpha=1;c.fillStyle=`rgba(255,${230+(k%3)*8},${170+(k%4)*10},${.25+.7*lit})`;c.beginPath();c.arc(x,y+11,4.2,0,7);c.fill()});c.globalCompositeOperation="source-over"}
+  // 6b · mist hangs between the willows and the stage until the curtain of vines opens
+  {const ma=1-ease(cl((pv-.08)/.62));if(ma>.01){c.setTransform(s*dpr,0,0,s*dpr,ox*dpr,oy*dpr);c.fillStyle=`rgba(168,198,160,${ma*.9})`;c.fillRect(-100,-100,VW+200,VH+200);
+    c.globalCompositeOperation="lighter";for(let i=0;i<7;i++){const x=((tt*14*(i%3+1)+i*260)%2000)-200,y=260+i*85;c.globalAlpha=ma*.35;c.drawImage(glow,x-380,y-150,760,300)}c.globalAlpha=1;c.globalCompositeOperation="source-over"}}
   // 7 · audience, nearest, leaves the frame as the camera pushes in
   cam(1.6,1.8);c.drawImage(SEATS,0,VH-250+d*170,VW,360);
 }
