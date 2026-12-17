@@ -200,7 +200,7 @@ function boot(root) {
     perch: { pos: [0, 30, 78], tgt: [0, 3, 0], orbit: true },
     inside: { pos: [3, 1.7, 22], tgt: [0, 3.5, 0], walk: true },
     stage: { pos: [0, 3.2, 1.5], tgt: [0, 2.5, 30], orbit: false },
-    map: { pos: [0, 125, 12.05], tgt: [0, 0, 12], orbit: false, map: true },
+    map: { pos: [0, 125, 11.95], tgt: [0, 0, 12], orbit: false, map: true },
   };
   let view = "perch", tween = null, yaw = 0, pitch = 0;
   const keys = {};
