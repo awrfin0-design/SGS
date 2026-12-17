@@ -22,10 +22,10 @@ const FLOW=[flower("rgba(240,196,210,.85)","#a85a78"),flower("rgba(250,244,240,.
 const PET=[petal("#e8b6c6"),petal("#f4e8e6"),petal("#d99ab0")];
 
 /* ---------- strands (verlet ropes) ---------- */
-const LAYERS=[{n:95,len:[.55,.85],nodes:16,scale:.5,stem:"rgba(60,52,92,.55)",li:3,depth:.35,bloom:.03,alpha:.55},
-              {n:85,len:[.62,.95],nodes:18,scale:.72,stem:"rgba(34,58,44,.85)",li:0,depth:.6,bloom:.05,alpha:.85},
-              {n:64,len:[.72,1.02],nodes:20,scale:.95,stem:"rgba(36,62,34,.95)",li:1,depth:.85,bloom:.08,alpha:1},
-              {n:20,len:[.85,1.15],nodes:22,scale:1.7,stem:"#16261a",li:4,depth:1.15,bloom:.04,alpha:1}];
+const LAYERS=[{n:130,len:[.6,.95],nodes:16,scale:.5,stem:"rgba(60,52,92,.55)",li:3,depth:.35,bloom:.03,alpha:.55},
+              {n:120,len:[.68,1],nodes:18,scale:.72,stem:"rgba(34,58,44,.85)",li:0,depth:.6,bloom:.05,alpha:.85},
+              {n:95,len:[.76,1.05],nodes:20,scale:.95,stem:"rgba(36,62,34,.95)",li:1,depth:.85,bloom:.08,alpha:1},
+              {n:28,len:[.88,1.15],nodes:22,scale:1.7,stem:"#16261a",li:4,depth:1.15,bloom:.04,alpha:1}];
 let strands=[];
 function build(){strands=LAYERS.map(L=>Array.from({length:L.n},()=>{const x0=R()*1.08-.04,len=L.len[0]+R()*(L.len[1]-L.len[0]);
   const nd=Array.from({length:L.nodes},(_,i)=>({x:x0*W,y:-10+i*(len*H/(L.nodes-1)),px:x0*W,py:-10+i*(len*H/(L.nodes-1))}));
@@ -58,7 +58,12 @@ sndBtn.onclick=()=>setSound(!soundOn);
 /* ---------- input ---------- */
 addEventListener("resize",size);size();
 stage.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect(),nx=e.clientX-r.left,ny=e.clientY-r.top;if(mx>-1e3){mvx=cl((nx-mx)*.25,-6,6);mvy=cl((ny-my)*.25,-6,6)}mx=nx;my=ny});stage.addEventListener("pointerleave",()=>{mx=-1e4});
-document.getElementById("wEnter").onclick=()=>{if(!soundOn)setSound(true);const st=document.getElementById("story");scrollTo({top:st.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(stage).top)||0),behavior:RM?"auto":"smooth"})};
+let push=0,pushT=0;
+function goStory(){const st=document.getElementById("story");scrollTo({top:st.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(stage).top)||0),behavior:"auto"})}
+document.getElementById("wEnter").onclick=()=>{if(!soundOn)setSound(true);if(RM){goStory();return}
+  /* camera dolly: the curtain sweeps open while we move forward into the clearing, then we arrive at the first beat */
+  pushT=performance.now();if(A&&soundOn){windG.gain.setTargetAtTime(.22,A.currentTime,.25);windG.gain.setTargetAtTime(.04,A.currentTime+1.4,.5)}
+  setTimeout(()=>{goStory();document.dispatchEvent(new CustomEvent("sgs:gust"));setTimeout(()=>{pushT=0;push=0;cv.style.transform="";cv.style.filter="";stage.style.opacity=""},600)},1500)};
 function prog(){const r=sec.getBoundingClientRect(),span=Math.max(1,sec.offsetHeight-stage.clientHeight);return cl((stage.getBoundingClientRect().top-r.top)/span)}
 
 /* ---------- simulation ---------- */
@@ -161,7 +166,7 @@ function frame(t){requestAnimationFrame(frame);if(!sec.offsetParent||!W){if(cv.c
     const bd=Math.hypot((bee.x||0)-W/2,(bee.y||0)-H/2)/W;buzzG.gain.setTargetAtTime(.05+.12*(1-bd),A.currentTime,.1);windG.gain.setTargetAtTime(.03+Math.min(.12,Math.abs(vel)*.002),A.currentTime,.2);
     chirpT-=dt;if(chirpT<=0){song();chirpT=90+Math.random()*220}}
   if(r.bottom<0||r.top>innerHeight)return;
-  p=prog();pv=RM?p:pv+(p-pv)*.1;const e=ease(pv),tt=RM?0:t;
+  p=prog();pv=RM?p:pv+(p-pv)*.1;if(pushT){push=cl((t-pushT)/1500);const k=ease(push);pv=Math.max(pv,k);cv.style.transform=`scale(${1+k*.9})`;cv.style.transformOrigin="50% 62%";cv.style.filter=`blur(${Math.max(0,push-.55)*10}px) brightness(${1+k*.6})`;stage.style.opacity=1-Math.max(0,push-.75)*4}const e=ease(pv),tt=RM?0:t;
   if(!RM)sim(tt,dt,e);else sim(0,1,e);
   c.setTransform(dpr,0,0,dpr,0,0);bg(e,tt);
   drawStrands(strands[0],tt);drawStrands(strands[1],tt);
