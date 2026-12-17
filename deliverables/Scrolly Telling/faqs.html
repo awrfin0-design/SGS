@@ -1098,7 +1098,7 @@ total();})();
     const ring=document.createElement("div");ring.className="fx-cur";ring.setAttribute("aria-hidden","true");document.body.appendChild(ring);let rx=0,ry=0,tx=0,ty=0,on=false;
     addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;ring.style.display=isHome()?"none":"";if(!on){on=true;ring.classList.add("on");rx=tx;ry=ty}ring.classList.toggle("big",!!(e.target.closest&&e.target.closest("a,button,.card,.feat,input,summary,label")))},{passive:true});
     document.addEventListener("pointerleave",()=>{on=false;ring.classList.remove("on")});
-    (function loop(){requestAnimationFrame(loop);rx+=(tx-rx)*.2;ry+=(ty-ry)*.2;ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`})()}
+    (function loop(){if(Math.abs(tx-rx)+Math.abs(ty-ry)>.4||ring.dataset.r!=="1"){rx+=(tx-rx)*.2;ry+=(ty-ry)*.2;ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;ring.dataset.r="1"}requestAnimationFrame(loop)})()}
   /* 3 · reading progress, image parallax, count-up numbers */
   const bar=document.createElement("div");bar.className="fx-prog";bar.setAttribute("aria-hidden","true");document.body.appendChild(bar);
   const fr=new Set();
