@@ -1822,6 +1822,9 @@ function drawGust(t){if(gf<.02)return;const u=(t-gustT)/2800;c.save();c.lineCap=
   for(let i=0;i<20;i++){const y=H*(.08+(i*.047)%.86)+Math.sin(u*6+i)*14,len=W*(.18+(i%5)*.05),x=(u*1.5-.2+(i%7)*.045)*(W+len)-len*.5;
     const g=c.createLinearGradient(x-len,y,x,y);g.addColorStop(0,"rgba(255,244,214,0)");g.addColorStop(1,`rgba(255,244,214,${Math.min(.5,gf*.16)})`);c.strokeStyle=g;c.lineWidth=1+(i%3)*.6;
     c.beginPath();c.moveTo(x-len,y+Math.sin(u*5+i)*6);c.bezierCurveTo(x-len*.6,y-10,x-len*.3,y+10,x,y);c.stroke()}c.restore()}
+const FFS=(()=>{const o=document.createElement("canvas");o.width=o.height=64;const g=o.getContext("2d"),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,"rgba(255,244,200,1)");r.addColorStop(.18,"rgba(255,196,100,.7)");r.addColorStop(.5,"rgba(255,160,70,.18)");r.addColorStop(1,"rgba(255,140,60,0)");g.fillStyle=r;g.fillRect(0,0,64,64);return o})();
+const flies=Array.from({length:12},()=>({x:Math.random(),y:.25+Math.random()*.6,ph:Math.random()*6,s:.7+Math.random()*.8}));
+function drawFlies(t,dt){c.setTransform(dpr,0,0,dpr,0,0);c.globalCompositeOperation="lighter";flies.forEach(f=>{f.ph+=.011*dt;f.x+=Math.cos(f.ph*.6)*.00028*dt;f.y+=Math.sin(f.ph*.8)*.0002*dt;if(f.x<-.05)f.x=1.05;if(f.x>1.05)f.x=-.05;const a=Math.pow(Math.max(0,Math.sin(f.ph*1.6)),2.5);c.globalAlpha=a*.95;const z=34*f.s;c.drawImage(FFS,f.x*W-z/2,f.y*H-z/2,z,z)});c.globalAlpha=1;c.globalCompositeOperation="source-over"}
 /* occasional wildlife, kept naturalistic: a small bee working across the frame and a distant songbird crossing */
 const crit={bee:{on:0,next:7000},bird:{st:0,next:12000}};
 function drawBee(t,dt){const b=crit.bee;if(!b.on){b.next-=dt*16;if(b.next<=0){b.on=1;b.t=0;b.dir=R()<.5?1:-1;b.y0=.34+R()*.3;b.sd=R()*100;b.dur=12000+R()*4000}return}
@@ -1868,6 +1871,7 @@ function frame(t){requestAnimationFrame(frame);if(!sec.offsetParent||!W){if(cv.c
   drawStrands(strands[2],tt);
   if(!RM)drawLeaves(tt,dt);
   drawGust(tt);
+  if(!RM&&TIER()<2)drawFlies(tt,dt);
   drawStrands(strands[3],tt);
   if(!RM)drawPetals(tt,dt,e);
   ui.style.opacity=1-cl(pv*7);ui.style.transform=`translate(-50%,-50%) translateY(${pv*-60}px)`;
@@ -1888,27 +1892,30 @@ const T={};let dirty=false,pending=3;const settle=()=>{if(--pending<=0)dirty=tru
 const mk=(w,h)=>{const o=document.createElement("canvas");o.width=w;o.height=h;return o};
 const grain=(()=>{const o=mk(256,256),g=o.getContext("2d"),id=g.createImageData(256,256);for(let i=0;i<id.data.length;i+=4){const v=rnd()*255;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255}g.putImageData(id,0,0);return o})();
 const glow=(()=>{const o=mk(128,128),g=o.getContext("2d"),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,"rgba(255,255,255,1)");r.addColorStop(.35,"rgba(255,255,255,.4)");r.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=r;g.fillRect(0,0,128,128);return o})();
+const glowA=(()=>{const o=mk(128,128),g=o.getContext("2d");g.drawImage(glow,0,0);g.globalCompositeOperation="source-in";g.fillStyle="#ffb450";g.fillRect(0,0,128,128);return o})();
 const tint=(img,col,w,h,mode)=>{const o=mk(w,h),g=o.getContext("2d");if(img){const p=g.createPattern(img,"repeat");g.save();g.scale(w/img.width*1.6,w/img.width*1.6);g.fillStyle=p;g.fillRect(0,0,w/(w/img.width*1.6)+2,h/(w/img.width*1.6)+2);g.restore()}else{g.fillStyle=col;g.fillRect(0,0,w,h)}
   g.globalCompositeOperation=mode||"multiply";g.fillStyle=col;g.fillRect(0,0,w,h);g.globalCompositeOperation="source-over";return o};
 
 /* ---------- pre-rendered layers (rebuilt when a texture arrives) ---------- */
 let BACK,FRAME,DL,DR,VAL,SEATS;
 function buildBack(){const o=mk(VW,VH),g=o.getContext("2d");
-  const sky=g.createLinearGradient(0,0,0,520);sky.addColorStop(0,"#16382a");sky.addColorStop(.5,"#2f6a3c");sky.addColorStop(1,"#a9c46a");g.fillStyle=sky;g.fillRect(0,0,VW,VH);
-  // low warm sun filtering through the trees
-  let r=g.createRadialGradient(1060,300,10,1060,300,640);r.addColorStop(0,"rgba(255,244,190,1)");r.addColorStop(.16,"rgba(255,222,130,.7)");r.addColorStop(.5,"rgba(220,236,130,.28)");r.addColorStop(1,"rgba(120,190,100,0)");g.fillStyle=r;g.fillRect(0,0,VW,700);
+  const sky=g.createLinearGradient(0,0,0,540);sky.addColorStop(0,"#07142c");sky.addColorStop(.4,"#12335a");sky.addColorStop(.75,"#1f5a5c");sky.addColorStop(1,"#3d7a52");g.fillStyle=sky;g.fillRect(0,0,VW,VH);
+  for(let i=0;i<150;i++){g.fillStyle=`rgba(235,242,255,${.2+rnd()*.6})`;const sz=rnd()<.1?2:1;g.fillRect(rnd()*VW,rnd()*300,sz,sz)}
+  // a soft moon and a warm amber afterglow where the sun just left
+  let r=g.createRadialGradient(1180,150,2,1180,150,200);r.addColorStop(0,"rgba(235,242,255,.95)");r.addColorStop(.14,"rgba(190,215,250,.35)");r.addColorStop(1,"rgba(120,160,220,0)");g.fillStyle=r;g.fillRect(900,0,600,420);
+  r=g.createRadialGradient(800,470,10,800,470,640);r.addColorStop(0,"rgba(255,176,90,.5)");r.addColorStop(.35,"rgba(240,150,80,.2)");r.addColorStop(1,"rgba(200,120,70,0)");g.fillStyle=r;g.fillRect(0,150,VW,500);
   // forest in four depths: pale and hazy far away, dark and bold near
-  for(let L=0;L<4;L++){const n=16-L*3,fog=[.62,.46,.3,.14][L],col=[[70,118,70],[44,92,52],[28,70,40],[16,48,30]][L];
+  for(let L=0;L<4;L++){const n=16-L*3,fog=[.6,.42,.28,.14][L],col=[[46,98,84],[32,84,66],[22,66,48],[14,46,34]][L];
     for(let i=0;i<n*3;i++){const x=rnd()*VW,y=20+rnd()*210+L*26,sz=70+rnd()*110+L*18;const rg=g.createRadialGradient(x,y,2,x,y,sz);rg.addColorStop(0,`rgba(${col[0]+14},${col[1]+24},${col[2]+10},.95)`);rg.addColorStop(.6,`rgba(${col[0]},${col[1]},${col[2]},.55)`);rg.addColorStop(1,`rgba(${col[0]},${col[1]},${col[2]},0)`);g.fillStyle=rg;g.fillRect(x-sz,y-sz,sz*2,sz*2)}
     for(let i=0;i<n;i++){const x=(i+rnd()*.7)/n*VW*1.1-60,w=18+L*17+rnd()*14,top=60+L*10,bot=540;
       const tr=tint(T.bark_platanus,"#b8b49c",Math.ceil(w),bot-top,"multiply");g.drawImage(tr,x,top);
-      const sh=g.createLinearGradient(x,0,x+w,0);sh.addColorStop(0,"rgba(255,226,150,.28)");sh.addColorStop(.35,"rgba(0,0,0,.05)");sh.addColorStop(1,"rgba(0,0,0,.72)");g.fillStyle=sh;g.fillRect(x,top,w,bot-top);
-      const fg=g.createLinearGradient(0,top,0,bot);fg.addColorStop(0,`rgba(60,110,60,${fog*.5})`);fg.addColorStop(1,`rgba(150,190,100,${fog})`);g.fillStyle=fg;g.fillRect(x,top,w,bot-top)}}
+      const sh=g.createLinearGradient(x,0,x+w,0);sh.addColorStop(0,"rgba(255,196,120,.3)");sh.addColorStop(.35,"rgba(0,0,0,.05)");sh.addColorStop(1,"rgba(0,0,0,.72)");g.fillStyle=sh;g.fillRect(x,top,w,bot-top);
+      const fg=g.createLinearGradient(0,top,0,bot);fg.addColorStop(0,`rgba(30,70,70,${fog*.5})`);fg.addColorStop(1,`rgba(110,150,110,${fog})`);g.fillStyle=fg;g.fillRect(x,top,w,bot-top)}}
   // fern and shrub mass along the ground line
   for(let i=0;i<90;i++){const x=rnd()*VW,y=500+rnd()*60,sz=30+rnd()*50;const rg=g.createRadialGradient(x,y,1,x,y,sz);rg.addColorStop(0,"rgba(34,84,40,.95)");rg.addColorStop(1,"rgba(20,60,30,0)");g.fillStyle=rg;g.fillRect(x-sz,y-sz,sz*2,sz*2)}
   // sun shafts
-  g.globalCompositeOperation="lighter";for(let i=0;i<7;i++){const x=700+i*95,gr=g.createLinearGradient(x,0,x-260,560);gr.addColorStop(0,"rgba(255,240,175,.26)");gr.addColorStop(1,"rgba(255,238,170,0)");g.fillStyle=gr;g.beginPath();g.moveTo(x,0);g.lineTo(x+34,0);g.lineTo(x-210,560);g.lineTo(x-290,560);g.fill()}g.globalCompositeOperation="source-over";
-  const mist=g.createLinearGradient(0,380,0,580);mist.addColorStop(0,"rgba(190,226,150,0)");mist.addColorStop(1,"rgba(190,226,150,.4)");g.fillStyle=mist;g.fillRect(0,380,VW,200);
+  g.globalCompositeOperation="lighter";for(let i=0;i<7;i++){const x=700+i*95,gr=g.createLinearGradient(x,0,x-260,560);gr.addColorStop(0,"rgba(255,214,150,.14)");gr.addColorStop(1,"rgba(255,238,170,0)");g.fillStyle=gr;g.beginPath();g.moveTo(x,0);g.lineTo(x+34,0);g.lineTo(x-210,560);g.lineTo(x-290,560);g.fill()}g.globalCompositeOperation="source-over";
+  const mist=g.createLinearGradient(0,380,0,580);mist.addColorStop(0,"rgba(190,226,150,0)");mist.addColorStop(1,"rgba(120,170,150,.32)");g.fillStyle=mist;g.fillRect(0,380,VW,200);
   BACK=o}
 function buildFrame(){const o=mk(VW,VH),g=o.getContext("2d");
   const post=(x,w)=>{const tr=tint(T.bark_platanus,"#a49a80",w,VH,"multiply");g.drawImage(tr,x,0);
@@ -1946,7 +1953,7 @@ function rebuild(){seed=5;buildBack();buildFrame();buildSeats();FC=null;dirty=fa
 
 /* ---------- lamps, dust ---------- */
 const LAMPS=[{x:420,tx:560},{x:560,tx:720},{x:700,tx:800},{x:900,tx:880},{x:1040,tx:1040},{x:1180,tx:1190}];
-const FF=Array.from({length:14},()=>({x:300+rnd()*1000,y:200+rnd()*340,ph:rnd()*6,a:rnd()*6}));
+const FF=Array.from({length:26},()=>({x:300+rnd()*1000,y:200+rnd()*340,ph:rnd()*6,a:rnd()*6}));
 const dust=Array.from({length:110},()=>({x:380+rnd()*840,y:160+rnd()*380,s:.6+rnd()*1.8,ph:rnd()*6,v:.1+rnd()*.3}));
 let W=0,H=0,dpr=1,q=1,qLast=1,tier=(navigator.hardwareConcurrency||8)<=4?1:0,ema=16,lastT=0,cool=0,mx=0,my=0,smx=0,smy=0,skip=0;
 addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
@@ -1954,17 +1961,13 @@ function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w)return false;if(w
 
 let FC=null,FK=-1;
 function floorBase(d){const o=FC||(FC=mk(VW,VH+60)),g=o.getContext("2d");g.clearRect(0,0,VW,VH+60);
-  const hy=300-60*d,rows=[470,VH+30],mat=T.weathered_planks;
-  const widen=1+.55*d;const c=g;
-  for(let y=Math.floor(rows[0]-40*d);y<rows[1];y+=3){const k=(y-hy);if(k<=0)continue;const tt=cl((y-480)/440);
-    const l=HX-(HX-lerp(330,-160,tt))*widen,r=HX+(lerp(1270,1760,tt)-HX)*widen;
-    if(mat){const sc=mat.width/ (520),scale=300/k;const v=((9000/k)*.22+d*mat.height*.9)%mat.height,u0=mat.width/2-(HX-l)/k*300*.45,uw=(r-l)/k*300*.45;
-      const sx=((u0%mat.width)+mat.width)%mat.width;const sw=Math.min(uw,mat.width);c.drawImage(mat,0,Math.floor(v),mat.width,2,l,y,r-l,3.2)}
-    else{c.fillStyle=`rgb(${70+tt*30},${52+tt*20},${36+tt*14})`;c.fillRect(l,y,r-l,3.2)}}
-  // seams converge to the vanishing point
-  c.strokeStyle="rgba(0,0,0,.28)";c.lineWidth=1.2;c.beginPath();for(let i=-9;i<=9;i++){c.moveTo(HX+i*30,470);c.lineTo(HX+i*150*widen,VH+30)}c.stroke();
-  const gr=c.createLinearGradient(0,470,0,VH);gr.addColorStop(0,"rgba(8,20,10,.55)");gr.addColorStop(1,"rgba(6,12,6,.45)");c.fillStyle=gr;c.fillRect(0,470,VW,VH);
-  const bf=c.createLinearGradient(0,462,0,590);bf.addColorStop(0,"rgba(60,110,60,.8)");bf.addColorStop(1,"rgba(60,110,60,0)");c.fillStyle=bf;c.fillRect(0,462,VW,130)}
+  // open mossy lawn under the sycamores: no deck, no boards
+  const y0=Math.floor(412-40*d);const lg=g.createLinearGradient(0,y0,0,VH+60);lg.addColorStop(0,"#1c4a3c");lg.addColorStop(.35,"#235a40");lg.addColorStop(1,"#173b28");g.fillStyle=lg;g.fillRect(0,y0,VW,VH+60-y0);
+  let sd=11;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  for(let i=0;i<2600;i++){const tt=Math.pow(r(),.7),y=y0+tt*(VH+60-y0),x=r()*VW,len=3+tt*16,sw=(r()-.5)*5*(.4+tt);
+    g.strokeStyle=`rgba(${60+r()*60|0},${120+r()*70|0},${60+r()*30|0},${.22+r()*.3})`;g.lineWidth=.7+tt*1.4;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+sw*.4,y-len*.6,x+sw,y-len);g.stroke()}
+  for(let i=0;i<110;i++){const tt=Math.pow(r(),.8),y=y0+20+tt*(VH-y0),x=r()*VW;g.fillStyle=r()<.5?"rgba(255,246,220,.55)":"rgba(255,190,200,.45)";g.beginPath();g.arc(x,y,.8+tt*1.8,0,6.3);g.fill()}
+  const bf=g.createLinearGradient(0,y0-6,0,y0+150);bf.addColorStop(0,"rgba(30,80,80,.85)");bf.addColorStop(1,"rgba(30,80,80,0)");g.fillStyle=bf;g.fillRect(0,y0-6,VW,160)}
 function floor(d,up,t){const k=Math.round(d*70);if(!FC||k!==FK){FK=k;floorBase(k/70)}c.drawImage(FC,0,0);
   c.globalCompositeOperation="lighter";
   LAMPS.forEach((L,i)=>{const px=L.tx,py=560+(i%3)*50+d*30,rx=170+(i%2)*40,ry=46+(i%2)*10,a=.34*up*(.92+.08*Math.sin(t*1.7+i));
@@ -1992,22 +1995,24 @@ function draw(t){
   cam(.3,.55);{c.globalCompositeOperation="source-over";for(let i=0;i<9;i++){if(i>1&&i<7)continue;const x=370+i*107,y=590+(i%2)*6,fl=.8+.2*Math.sin(tt*9+i*2.3)*Math.sin(tt*3.1+i);
     c.fillStyle="rgba(20,14,8,.9)";c.fillRect(x-10,y-26,20,26);c.fillStyle="rgba(255,196,110,.85)";c.fillRect(x-7,y-22,14,19);c.fillStyle="#2a1d10";c.fillRect(x-12,y-29,24,4);c.fillRect(x-12,y-2,24,3);
     c.fillStyle="#fff2c8";c.beginPath();c.ellipse(x,y-12,2.2,5*fl,0,0,7);c.fill();
-    c.globalCompositeOperation="lighter";c.globalAlpha=.55*fl*(.5+.5*up);c.drawImage(glow,x-52,y-70,104,104);c.globalAlpha=.25*fl*up;c.drawImage(glow,x-110,y-30,220,60);c.globalAlpha=1;c.globalCompositeOperation="source-over"}}
+    c.globalCompositeOperation="lighter";c.globalAlpha=.55*fl*(.5+.5*up);c.drawImage(glowA,x-52,y-70,104,104);c.globalAlpha=.3*fl*up;c.drawImage(glowA,x-120,y-30,240,60);c.globalAlpha=1;c.globalCompositeOperation="source-over"}}
   // 4b · fireflies
-  c.globalCompositeOperation="lighter";if(tier<2)FF.forEach(f=>{f.ph+=.012;f.x+=Math.cos(f.ph*.7+f.a)*.5;f.y+=Math.sin(f.ph*.9)*.35;if(f.x<300)f.x=1300;if(f.x>1300)f.x=300;const a=Math.max(0,Math.sin(f.ph*1.7))**3*.9;c.globalAlpha=a;c.drawImage(glow,f.x-14,f.y-14,28,28)});c.globalAlpha=1;c.globalCompositeOperation="source-over";
+  c.globalCompositeOperation="lighter";if(tier<2)FF.forEach(f=>{f.ph+=.012;f.x+=Math.cos(f.ph*.7+f.a)*.5;f.y+=Math.sin(f.ph*.9)*.35;if(f.x<300)f.x=1300;if(f.x>1300)f.x=300;const a=Math.max(0,Math.sin(f.ph*1.7))**3*.9;c.globalAlpha=a;c.drawImage(glowA,f.x-18,f.y-18,36,36);c.globalAlpha=Math.min(1,a*1.2);c.drawImage(glow,f.x-5,f.y-5,10,10)});c.globalAlpha=1;c.globalCompositeOperation="source-over";
   // 5 · dust in the beams
   c.globalCompositeOperation="lighter";if(tier<2)dust.forEach(p=>{p.ph+=.01;p.y-=p.v*.12;if(p.y<150)p.y=560;const a=(.25+.35*Math.sin(p.ph*2+p.x))*up;c.fillStyle=`rgba(255,228,180,${Math.max(0,a)})`;c.beginPath();c.arc(p.x+Math.sin(p.ph)*6,p.y,p.s,0,7);c.fill()});c.globalCompositeOperation="source-over";
   // 6 · proscenium frame (no curtain: the wooden stage is open to the trees)
   cam(.8,1.1);
-  c.drawImage(FRAME,0,0);
+  
   // string lights: warm festoon bulbs on swagged cables between the posts and out to the trees
   {const strands=[[288,150,1312,150,78],[288,196,1312,196,62],[288,150,-80,60,40],[1312,150,1680,60,40]];c.globalCompositeOperation="source-over";c.strokeStyle="rgba(10,8,6,.85)";c.lineWidth=2;
     const pts=[];strands.forEach(([x0,y0,x1,y1,sag],si)=>{c.beginPath();const n=Math.round(Math.hypot(x1-x0,y1-y0)/46);for(let k=0;k<=n;k++){const u=k/n,x=lerp(x0,x1,u),y=lerp(y0,y1,u)+sag*4*u*(1-u)+Math.sin(tt*.8+u*6+si)*1.6;if(k)c.lineTo(x,y);else c.moveTo(x,y);if(k&&k<n&&(tier<2||k%2))pts.push([x,y,k+si*3])}c.stroke()});
     pts.forEach(([x,y,k])=>{c.fillStyle="#3a2b18";c.fillRect(x-1.5,y,3,6)});
     c.globalCompositeOperation="lighter";const PN=pts.length;pts.forEach(([x,y,k],pi)=>{const lit=cl((up-.12)/.88*1.9-pi/PN*.9);const fl=(.88+.12*Math.sin(tt*3+k*1.9))*lit;c.globalAlpha=.9*fl;c.drawImage(glow,x-30,y-18,60,60);c.globalAlpha=1;c.fillStyle=`rgba(255,${230+(k%3)*8},${170+(k%4)*10},${.25+.7*lit})`;c.beginPath();c.arc(x,y+11,4.2,0,7);c.fill()});c.globalCompositeOperation="source-over"}
-  // 6b · mist hangs between the willows and the stage until the curtain of vines opens
-  {const ma=1-ease(cl((pv-.08)/.62));if(ma>.01){c.setTransform(s*dpr,0,0,s*dpr,ox*dpr,oy*dpr);c.fillStyle=`rgba(190,212,150,${ma*.8})`;c.fillRect(-100,-100,VW+200,VH+200);
-    c.globalCompositeOperation="lighter";for(let i=0;i<7;i++){const x=((tt*14*(i%3+1)+i*260)%2000)-200,y=260+i*85;c.globalAlpha=ma*.35;c.drawImage(glow,x-380,y-150,760,300)}c.globalAlpha=ma*.7;c.drawImage(glow,1060-700,300-520,1400,1040);c.globalAlpha=1;c.globalCompositeOperation="source-over"}}
+  // 6b · mist and ground fog hang between the willows and the stage until the vines open
+  {const ma=1-ease(cl((pv-.08)/.62));if(ma>.01){c.setTransform(s*dpr,0,0,s*dpr,ox*dpr,oy*dpr);c.fillStyle=`rgba(26,62,52,${ma*.78})`;c.fillRect(-100,-100,VW+200,VH+200);
+    const fg=c.createLinearGradient(0,380,0,720);fg.addColorStop(0,"rgba(18,48,40,0)");fg.addColorStop(1,`rgba(18,48,40,${ma})`);c.fillStyle=fg;c.fillRect(-100,380,VW+200,VH);
+    c.globalCompositeOperation="lighter";for(let i=0;i<6;i++){const x=((tt*12*(i%3+1)+i*300)%2200)-300,y=240+i*70;c.globalAlpha=ma*.2;c.drawImage(glow,x-380,y-140,760,280)}
+    c.globalAlpha=ma*.55;c.drawImage(glowA,800-620,420-460,1240,920);c.globalAlpha=1;c.globalCompositeOperation="source-over"}}
   // sun shafts drifting across everything
   if(tier<2){c.setTransform(s*dpr,0,0,s*dpr,ox*dpr,oy*dpr);c.globalCompositeOperation="lighter";for(let i=0;i<5;i++){const x=520+i*190+Math.sin(tt*.2+i)*30,a=.07+.03*Math.sin(tt*.5+i*2);const gr=c.createLinearGradient(x,0,x-300,VH);gr.addColorStop(0,`rgba(255,240,170,${a})`);gr.addColorStop(1,"rgba(255,240,170,0)");c.fillStyle=gr;c.beginPath();c.moveTo(x,-20);c.lineTo(x+70,-20);c.lineTo(x-230,VH);c.lineTo(x-370,VH);c.fill()}c.globalCompositeOperation="source-over"}
 }

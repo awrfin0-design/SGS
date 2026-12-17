@@ -149,6 +149,9 @@ function drawGust(t){if(gf<.02)return;const u=(t-gustT)/2800;c.save();c.lineCap=
   for(let i=0;i<20;i++){const y=H*(.08+(i*.047)%.86)+Math.sin(u*6+i)*14,len=W*(.18+(i%5)*.05),x=(u*1.5-.2+(i%7)*.045)*(W+len)-len*.5;
     const g=c.createLinearGradient(x-len,y,x,y);g.addColorStop(0,"rgba(255,244,214,0)");g.addColorStop(1,`rgba(255,244,214,${Math.min(.5,gf*.16)})`);c.strokeStyle=g;c.lineWidth=1+(i%3)*.6;
     c.beginPath();c.moveTo(x-len,y+Math.sin(u*5+i)*6);c.bezierCurveTo(x-len*.6,y-10,x-len*.3,y+10,x,y);c.stroke()}c.restore()}
+const FFS=(()=>{const o=document.createElement("canvas");o.width=o.height=64;const g=o.getContext("2d"),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,"rgba(255,244,200,1)");r.addColorStop(.18,"rgba(255,196,100,.7)");r.addColorStop(.5,"rgba(255,160,70,.18)");r.addColorStop(1,"rgba(255,140,60,0)");g.fillStyle=r;g.fillRect(0,0,64,64);return o})();
+const flies=Array.from({length:12},()=>({x:Math.random(),y:.25+Math.random()*.6,ph:Math.random()*6,s:.7+Math.random()*.8}));
+function drawFlies(t,dt){c.setTransform(dpr,0,0,dpr,0,0);c.globalCompositeOperation="lighter";flies.forEach(f=>{f.ph+=.011*dt;f.x+=Math.cos(f.ph*.6)*.00028*dt;f.y+=Math.sin(f.ph*.8)*.0002*dt;if(f.x<-.05)f.x=1.05;if(f.x>1.05)f.x=-.05;const a=Math.pow(Math.max(0,Math.sin(f.ph*1.6)),2.5);c.globalAlpha=a*.95;const z=34*f.s;c.drawImage(FFS,f.x*W-z/2,f.y*H-z/2,z,z)});c.globalAlpha=1;c.globalCompositeOperation="source-over"}
 /* occasional wildlife, kept naturalistic: a small bee working across the frame and a distant songbird crossing */
 const crit={bee:{on:0,next:7000},bird:{st:0,next:12000}};
 function drawBee(t,dt){const b=crit.bee;if(!b.on){b.next-=dt*16;if(b.next<=0){b.on=1;b.t=0;b.dir=R()<.5?1:-1;b.y0=.34+R()*.3;b.sd=R()*100;b.dur=12000+R()*4000}return}
@@ -195,6 +198,7 @@ function frame(t){requestAnimationFrame(frame);if(!sec.offsetParent||!W){if(cv.c
   drawStrands(strands[2],tt);
   if(!RM)drawLeaves(tt,dt);
   drawGust(tt);
+  if(!RM&&TIER()<2)drawFlies(tt,dt);
   drawStrands(strands[3],tt);
   if(!RM)drawPetals(tt,dt,e);
   ui.style.opacity=1-cl(pv*7);ui.style.transform=`translate(-50%,-50%) translateY(${pv*-60}px)`;
