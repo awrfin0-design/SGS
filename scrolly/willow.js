@@ -32,11 +32,11 @@ function build(){strands=LAYERS.map(L=>Array.from({length:L.n},()=>{const x0=R()
   const nd=Array.from({length:L.nodes},(_,i)=>({x:x0*W,y:-10+i*(len*H/(L.nodes-1)),px:x0*W,py:-10+i*(len*H/(L.nodes-1))}));
   const blooms=[];for(let i=3;i<L.nodes;i++)if(R()<L.bloom)blooms.push({i,k:Math.floor(R()*3),s:.6+R()*.5,side:R()<.5?-1:1});
   return{x0,len,nd,seg:len*H/(L.nodes-1),L,ph:R()*6.28,blooms,lr:Array.from({length:L.nodes*2},()=>({a:(R()-.5)*.5,s:.75+R()*.5}))}}))}
-function size(){dpr=Math.min(2,devicePixelRatio||1);const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;W=w;H=h;cv.width=W*dpr;cv.height=H*dpr;seed=11;build()}
+function size(){dpr=Math.min(2,devicePixelRatio||1);const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;W=w;H=h;cv.width=W*dpr;cv.height=H*dpr;seed=11;build();for(let i=0;i<200;i++)sim(0,1,0)}
 
 /* ---------- petals, bee, bird, fireflies of light ---------- */
 const petals=Array.from({length:45},()=>({x:R(),y:R(),vx:0,vy:.2+R()*.5,r:R()*6.28,vr:(R()-.5)*.06,k:Math.floor(R()*3),s:.6+R()*.7,ph:R()*6}));
-const bee={t:0},bird={t:-1,next:2500};
+const bee={tr:[]},bird={st:0,t:0,next:2500};
 let gustT=-1e9,gf=0,mvx=0,mvy=0,mx=-1e4,my=0,p=0,pv=0,lastY=scrollY,vel=0,last=0;
 
 /* ---------- audio: synthesized birdsong, breeze ---------- */
@@ -69,8 +69,10 @@ function glideY(y1,d,done){const y0=scrollY;if(RM){scrollTo({top:y1,behavior:"in
   addEventListener("wheel",stop,{once:true,passive:true});addEventListener("touchstart",stop,{once:true,passive:true});addEventListener("keydown",stop,{once:true});
   const step=n=>{const k=Math.min(1,(n-t0)/d);scrollTo({top:y0+(y1-y0)*ease(k),behavior:"instant"});if(k<1)glide=requestAnimationFrame(step);else{root.style.scrollBehavior="";done&&done()}};glide=requestAnimationFrame(step)}
 function glideTo(frac,d,done){glideY(sec.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(stage).top)||0)+span()*frac,d||2800,done)}
-/* Enter runs the whole intro by itself: curtain parts, the line blows in, a beat of stillness, then the leaves gather into the logo (beat 2) */
-document.getElementById("wEnter").onclick=()=>{if(!soundOn)setSound(true);glideTo(.62,2600,()=>{chain=setTimeout(()=>{const y=window.SGSBeatY&&window.SGSBeatY("coming");if(y!=null)glideY(y,3200)},1500)})};
+/* Enter is automatic only as far as the first screen: the curtain parts and the line blows in. Everything after is scroll-driven. */
+document.body.classList.add("intro");let introOn=true;const introOut=()=>{if(!introOn)return;introOn=false;document.body.classList.remove("intro")};
+addEventListener("scroll",()=>{if(scrollY>40)introOut()},{passive:true});addEventListener("hashchange",introOut);
+document.getElementById("wEnter").onclick=()=>{introOut();if(!soundOn)setSound(true);glideTo(.62,2600)};
 function prog(){return cl(((parseFloat(getComputedStyle(stage).top)||0)-sec.getBoundingClientRect().top)/span())}
 document.addEventListener("sgs:gust",()=>{gustT=performance.now()});let fr=0;
 
@@ -79,14 +81,14 @@ function sim(t,dt,e){const gb=Math.sin(t*.00013)*Math.sin(t*.00007+1.3),gust=gb>
   strands.forEach(layer=>layer.forEach(s=>{const L=s.L,side=s.x0<.5?-1:1,edge=s.x0<.5?.015+s.x0*.1:.985-(1-s.x0)*.1;
     const pinX=lerp(s.x0,edge,e)*W,tieY=H*.5,tieX=(s.x0<.5?.06+s.x0*.05:.94-(1-s.x0)*.05)*W,nd=s.nd,n=nd.length;
     nd[0].x=pinX;nd[0].y=-10;nd[0].px=pinX;nd[0].py=-10;
-    for(let i=1;i<n;i++){const q=nd[i],k=i/(n-1);let vx=(q.x-q.px)*.935,vy=(q.y-q.py)*.935;q.px=q.x;q.py=q.y;
+    for(let i=1;i<n;i++){const q=nd[i],k=i/(n-1);let vx=(q.x-q.px)*.93,vy=(q.y-q.py)*.9;q.px=q.x;q.py=q.y;
       const wind=(Math.sin(t*.0007+q.y*.003+s.ph)*.5+Math.sin(t*.0013+q.x*.004)*.2)*(.03+gust*.5)*L.depth*.28;
       let fx=wind*k+sv*side*k*.9+gf*(.3+k)*L.depth*(.8+.4*Math.sin(q.y*.01+t*.004+s.ph)),fy=.42-gf*.05;
       const dx=q.x-mx,dy=q.y-my,d2=dx*dx+dy*dy;const RR=52*L.depth+16;if(d2<RR*RR){const d=Math.sqrt(d2)||1,f=1-d/RR;fx+=(dx/d*f*.8+mvx*f*.3)*L.depth;fy+=(dy/d*f*.25+mvy*f*.12)*L.depth}
       if(e>0&&q.y>tieY*.6){fx+=(tieX-q.x)*.012*e*k}
       q.x+=vx+fx*dt;q.y+=vy+fy*dt}
     const seg=s.seg*(1-e*.18);
-    for(let it=0;it<3;it++)for(let i=1;i<n;i++){const a=nd[i-1],b=nd[i],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,df=(d-seg)/d;
+    for(let it=0;it<5;it++)for(let i=1;i<n;i++){const a=nd[i-1],b=nd[i],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,df=(d-seg)/d;
       if(i===1){b.x-=dx*df;b.y-=dy*df}else{a.x+=dx*df*.5;a.y+=dy*df*.5;b.x-=dx*df*.5;b.y-=dy*df*.5}}
   }))}
 
@@ -145,23 +147,52 @@ function drawGust(t){if(gf<.02)return;const u=(t-gustT)/2800;c.save();c.lineCap=
   for(let i=0;i<20;i++){const y=H*(.08+(i*.047)%.86)+Math.sin(u*6+i)*14,len=W*(.18+(i%5)*.05),x=(u*1.5-.2+(i%7)*.045)*(W+len)-len*.5;
     const g=c.createLinearGradient(x-len,y,x,y);g.addColorStop(0,"rgba(255,244,214,0)");g.addColorStop(1,`rgba(255,244,214,${Math.min(.5,gf*.16)})`);c.strokeStyle=g;c.lineWidth=1+(i%3)*.6;
     c.beginPath();c.moveTo(x-len,y+Math.sin(u*5+i)*6);c.bezierCurveTo(x-len*.6,y-10,x-len*.3,y+10,x,y);c.stroke()}c.restore()}
-function drawBee(t){const bt=t*.00012,x=W*(.5+.42*Math.sin(bt*1.3)+.05*Math.sin(bt*7)),y=H*(.45+.22*Math.sin(bt*2.1+1)+.04*Math.sin(bt*11));
-  const dx=Math.cos(bt*1.3)*1.3,face=dx>=0?1:-1;bee.x=x;bee.y=y;
-  c.save();c.translate(x,y);c.scale(face*.95,.95);c.rotate(Math.sin(t*.01)*.08);
-  const fl=Math.sin(t*.09);c.fillStyle="rgba(235,248,255,.7)";c.strokeStyle="rgba(120,140,160,.6)";c.lineWidth=.6;
-  [[-2,-6,-.5],[3,-6,.4]].forEach(([wx,wy,a])=>{c.save();c.translate(wx,wy);c.rotate(a+fl*.5);c.beginPath();c.ellipse(0,-4,3.4,6.5,0,0,7);c.fill();c.stroke();c.restore()});
-  const g=c.createLinearGradient(-9,0,9,0);g.addColorStop(0,"#b07a25");g.addColorStop(1,"#d9a441");c.fillStyle=g;c.beginPath();c.ellipse(0,0,9,6,0,0,7);c.fill();
-  c.fillStyle="#2a2219";[-3.5,1.5].forEach(sx=>{c.beginPath();c.ellipse(sx,0,1.6,5.7,0,0,7);c.fill()});c.beginPath();c.arc(8.5,-.5,3.6,0,7);c.fill();
-  c.beginPath();c.moveTo(-9,0);c.lineTo(-12,1);c.lineTo(-9,2);c.fill();c.restore()}
-function drawBird(t,dt){if(bird.t<0){bird.next-=dt*16;if(bird.next<=0){bird.t=0;bird.dir=R()<.5?1:-1;bird.y=H*(.15+R()*.2);bird.sp=.00055+R()*.0003;if(soundOn)song()}return}
-  bird.t+=bird.sp*dt*16;const k=bird.t,x=bird.dir>0?lerp(-40,W+40,k):lerp(W+40,-40,k),y=bird.y+Math.sin(k*9)*18;
-  if(k>=1){bird.t=-1;bird.next=5000+R()*7000;return}
-  const flap=Math.sin(t*.03);c.save();c.translate(x,y);c.scale(bird.dir,1);
-  c.fillStyle="#3a2c22";c.beginPath();c.ellipse(0,0,11,6,-.1,0,7);c.fill();c.fillStyle="#8a6a4c";c.beginPath();c.ellipse(4,2,6,4.5,0,0,7);c.fill();
-  c.fillStyle="#3a2c22";c.beginPath();c.arc(10,-3,4.3,0,7);c.fill();c.fillStyle="#7a5a3a";c.beginPath();c.moveTo(14,-3);c.lineTo(18,-2);c.lineTo(14,-1);c.fill();
-  c.fillStyle="#fff";c.beginPath();c.arc(11.5,-4,1.1,0,7);c.fill();
-  c.fillStyle="#4a382b";c.beginPath();c.moveTo(-10,-1);c.lineTo(-19,-4);c.lineTo(-18,2);c.fill();
-  c.fillStyle="#2a1f18";c.beginPath();c.moveTo(-3,-2);c.quadraticCurveTo(0,-2-16*flap,8,-3);c.quadraticCurveTo(3,-1,-3,-2);c.fill();c.restore()}
+function note(x,y,a,sz){c.save();c.globalAlpha=a;c.translate(x,y);c.fillStyle="#fff7d8";c.strokeStyle="#fff7d8";c.lineWidth=1.4;c.beginPath();c.ellipse(0,0,sz*.55,sz*.4,-.4,0,7);c.fill();
+  c.beginPath();c.moveTo(sz*.5,-sz*.15);c.lineTo(sz*.5,-sz*1.5);c.quadraticCurveTo(sz*1.3,-sz*1.1,sz*1.1,-sz*.5);c.stroke();c.restore()}
+function drawBee(t){const bt=t*.00011,x=W*(.5+.4*Math.sin(bt*1.3)+.06*Math.sin(bt*7)),y=H*(.46+.2*Math.sin(bt*2.1+1)+.035*Math.sin(bt*11));
+  const dx=Math.cos(bt*1.3)*1.3,face=dx>=0?1:-1,tr=bee.tr;bee.x=x;bee.y=y;tr.push({x,y});if(tr.length>70)tr.shift();
+  /* a soft dotted flight trail, like a storybook bee */
+  c.save();c.lineCap="round";for(let i=2;i<tr.length;i+=2){const a=i/tr.length;c.strokeStyle=`rgba(255,236,170,${a*.32})`;c.lineWidth=.8+a*1.2;c.beginPath();c.moveTo(tr[i-2].x,tr[i-2].y);c.lineTo(tr[i].x,tr[i].y);c.stroke()}c.restore();
+  const bob=Math.sin(t*.011)*1.6;c.save();c.translate(x,y+bob);c.scale(face*1.35,1.35);c.rotate(Math.sin(t*.008)*.1-face*.05);
+  const gl=c.createRadialGradient(0,0,2,0,0,22);gl.addColorStop(0,"rgba(255,225,140,.28)");gl.addColorStop(1,"rgba(255,225,140,0)");c.fillStyle=gl;c.beginPath();c.arc(0,0,22,0,7);c.fill();
+  /* legs and antennae */
+  c.strokeStyle="#241b12";c.lineWidth=.8;c.beginPath();[-2,1.5,5].forEach((lx,i)=>{c.moveTo(lx,4);c.lineTo(lx-1.5,8+Math.sin(t*.02+i)*.8)});c.moveTo(10,-3);c.quadraticCurveTo(14,-8,17,-7);c.moveTo(10,-2);c.quadraticCurveTo(15,-5,18,-3);c.stroke();
+  /* wings: two layers, blurred by the beat */
+  const fl=Math.sin(t*.11);[[-3,-5,-.7,.5],[2,-6,-.1,.75]].forEach(([wx,wy,a0,al])=>{c.save();c.translate(wx,wy);c.rotate(a0-.2+fl*.55);c.fillStyle=`rgba(240,250,255,${.55*al})`;c.strokeStyle=`rgba(150,170,190,${.7*al})`;c.lineWidth=.6;
+    c.beginPath();c.ellipse(0,-6.5,3.4,8,0,0,7);c.fill();c.stroke();c.beginPath();c.moveTo(0,0);c.lineTo(0,-13);c.moveTo(0,-4);c.lineTo(-2,-9);c.stroke();c.restore()});
+  /* abdomen with stripes, fuzzy thorax, head */
+  const g=c.createLinearGradient(0,-6,0,6);g.addColorStop(0,"#f2c04a");g.addColorStop(1,"#b9822a");c.fillStyle=g;c.beginPath();c.ellipse(-3,0,9,5.6,0,0,7);c.fill();
+  c.save();c.beginPath();c.ellipse(-3,0,9,5.6,0,0,7);c.clip();c.fillStyle="#2a2018";[-7,-2.5].forEach(sx=>{c.beginPath();c.ellipse(sx,0,1.7,7,0,0,7);c.fill()});c.restore();
+  const th=c.createRadialGradient(6,-1,1,6,-1,5.5);th.addColorStop(0,"#f6d377");th.addColorStop(1,"#c18a2c");c.fillStyle=th;c.beginPath();c.arc(6,-.5,4.8,0,7);c.fill();
+  c.fillStyle="#2a2018";c.beginPath();c.arc(10.8,0,3.1,0,7);c.fill();c.fillStyle="#fff";c.beginPath();c.arc(11.8,-.8,.8,0,7);c.fill();
+  c.beginPath();c.moveTo(-11.5,0);c.lineTo(-14.5,.6);c.lineTo(-11.5,1.4);c.fill();c.restore()}
+/* the bird: swoops in, perches on a willow twig and sings (notes drift up), then flies on */
+const NT=[];
+function drawSongbird(pose,fl,sing,tilt){/* faces +x; origin = body centre */
+  c.save();c.rotate(tilt);
+  if(pose==="fly"){c.fillStyle="#2c2018";c.save();c.rotate(-.1+fl*.9);c.beginPath();c.moveTo(0,-2);c.quadraticCurveTo(-4,-22-fl*4,-15,-19-fl*5);c.quadraticCurveTo(-8,-9,4,-1);c.fill();c.restore()}
+  /* tail */c.fillStyle="#3f2f23";c.beginPath();c.moveTo(-9,-1);c.lineTo(-24,pose==="perch"?7:2);c.lineTo(-22,pose==="perch"?10:5);c.lineTo(-8,3);c.fill();
+  /* body, breast, head */c.fillStyle="#6b4f37";c.beginPath();c.ellipse(0,0,13,8,.05,0,7);c.fill();
+  const br=c.createRadialGradient(6,3,1,6,3,10);br.addColorStop(0,"#f08b4a");br.addColorStop(1,"#c9622e");c.fillStyle=br;c.beginPath();c.ellipse(5,2.5,8.5,6,.2,0,7);c.fill();
+  c.fillStyle="#6b4f37";c.beginPath();c.arc(11.5,-5,5.2,0,7);c.fill();c.fillStyle="#d77a3d";c.beginPath();c.ellipse(13.4,-3.2,3.2,2.4,.3,0,7);c.fill();
+  /* beak (opens while singing) */const o=sing?Math.abs(Math.sin(performance.now()*.02))*2.6:0;c.fillStyle="#d8b457";c.beginPath();c.moveTo(16,-6.4);c.lineTo(21,-5.2-o*.3);c.lineTo(16,-5);c.fill();c.beginPath();c.moveTo(16,-4.6);c.lineTo(20,-3.4+o);c.lineTo(15.5,-3.6);c.fill();
+  c.fillStyle="#120d09";c.beginPath();c.arc(12.8,-6.2,1.25,0,7);c.fill();c.fillStyle="#fff";c.beginPath();c.arc(13.2,-6.6,.4,0,7);c.fill();
+  if(pose==="perch"){c.fillStyle="#2c2018";c.beginPath();c.ellipse(-2,1.5,8,4.2,.2,0,7);c.fill();c.strokeStyle="#4a3a2a";c.lineWidth=1.1;c.beginPath();c.moveTo(0,7);c.lineTo(0,12);c.moveTo(3,7);c.lineTo(3,12);c.stroke()}
+  c.restore()}
+function drawBird(t,dt){
+  if(bird.st===0){bird.next-=dt*16;if(bird.next<=0){bird.st=1;bird.t=0;bird.dir=R()<.5?1:-1;bird.px=W*(bird.dir>0?.58+R()*.16:.26+R()*.16);bird.py=H*(.3+R()*.12);bird.sx=bird.dir>0?-70:W+70;bird.sy=H*(.06+R()*.1)}if(!NT.length)return}
+  let x=0,y=0,pose="fly",tilt=0,sing=false,vis=bird.st>0;
+  if(bird.st===1){bird.t+=dt*16/2800;const k=Math.min(1,bird.t),e=ease(k);x=lerp(bird.sx,bird.px,e);y=lerp(bird.sy,bird.py,e)+Math.sin(k*8)*6*(1-k);tilt=(.3*(1-k)-.15*k)*bird.dir;if(k>=1){bird.st=2;bird.t=0;if(soundOn)song()}}
+  else if(bird.st===2){bird.t+=dt*16/4600;const k=bird.t;x=bird.px;y=bird.py;pose="perch";sing=k>.08&&k<.8;tilt=-.12+Math.sin(t*.004)*.03;
+    if(sing&&(bird.nt=(bird.nt||0)-dt*16)<=0){bird.nt=420;NT.push({x:x+bird.dir*24,y:y-10,a:1,vx:bird.dir*(.25+R()*.2),s:5+R()*2});if(soundOn&&R()<.5)song()}
+    if(k>=1){bird.st=3;bird.t=0}}
+  else if(bird.st===3){bird.t+=dt*16/2200;const k=Math.min(1,bird.t),e=k*k;x=bird.px+bird.dir*e*(W*.7);y=bird.py-e*H*.3-Math.sin(k*6)*5*k;tilt=-.35*bird.dir*k;if(k>=1){bird.st=0;bird.next=6000+R()*8000}}
+  for(let i=NT.length-1;i>=0;i--){const n=NT[i];n.x+=n.vx*dt;n.y-=.45*dt;n.vx+=Math.sin(t*.003+i)*.004;n.a-=.0065*dt;if(n.a<=0){NT.splice(i,1);continue}note(n.x,n.y,n.a,n.s)}
+  if(!vis)return;
+  /* the twig it perches on, fading in as the bird nears */
+  const tw=bird.st===1?ease(cl((bird.t-.5)/.5)):bird.st===2?1:1-cl(bird.t*2);if(tw>.01){c.save();c.globalAlpha=tw;c.translate(bird.px,bird.py+13);c.scale(bird.dir,1);c.strokeStyle="#2a1f16";c.lineWidth=3.2;c.lineCap="round";c.beginPath();c.moveTo(-90,-5);c.quadraticCurveTo(-30,4,40,0);c.stroke();c.lineWidth=1.6;c.beginPath();c.moveTo(-20,2);c.quadraticCurveTo(0,14,20,22);c.stroke();
+    [[-55,-4,-.5],[-10,2,.5],[28,0,-.3],[18,20,.9]].forEach(([lx,ly,la])=>{c.save();c.translate(lx,ly);c.rotate(la);c.drawImage(LEAF[1],0,-LEAF[1].height*.2,LEAF[1].width*.4,LEAF[1].height*.4);c.restore()});c.restore()}
+  c.save();c.translate(x,y);c.scale(bird.dir*1.25,1.25);drawSongbird(pose,Math.sin(t*.035),sing,tilt*(bird.dir>0?1:1));c.restore()}
 
 /* ---------- loop ---------- */
 function frame(t){requestAnimationFrame(frame);if(!sec.offsetParent||!W){if(cv.clientWidth)size();if(soundOn&&A)fxBus.gain.setTargetAtTime(0,A.currentTime,.3);return}
@@ -177,7 +208,7 @@ function frame(t){requestAnimationFrame(frame);if(!sec.offsetParent||!W){if(cv.c
   cv.style.transform=`scale(${1+.55*ease(cl(pv/.55))}) translateX(${(window.__camx||0)*-.06}px)`;cv.style.transformOrigin="50% 64%";
   if(pv>.5&&!kShown){kShown=true;if(RM)kick.classList.add("blow","still");else blow(t)}if(pv<.34&&kShown){kShown=false;kick.classList.remove("blow","still");gustT=-1e9}
 
-  {const k=ease(cl(((window.__cur||0)-.3)/.5));kick.style.opacity=1-k;kick.style.transform=`translate(-50%,-50%) translateX(${k*46}vw)`;kick.style.filter=k>.02?`blur(${k*9}px)`:"none"}
+  {const k=ease(cl(((window.__cur||0)-.1)/.42));kick.style.opacity=1-k;kick.style.transform=`translate(-50%,-50%) translateX(${k*46}vw)`;kick.style.filter=k>.02?`blur(${k*9}px)`:"none"}
   if(!RM)sim(tt,dt,e);else sim(0,1,e);
   c.setTransform(dpr,0,0,dpr,0,0);bg(e,tt);
   drawStrands(strands[0],tt);drawStrands(strands[1],tt);

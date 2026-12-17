@@ -58,7 +58,7 @@ def overlay():
   <svg class="ps-sky" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs><linearGradient id="g{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{t}"/><stop offset="1" stop-color="{b}"/></linearGradient></defs>
     <rect width="1600" height="900" fill="url(#g{i})"/>{stars}
-    <circle class="ps-sun" cx="{1150 - i * 60}" cy="{260 + (i % 3) * 40}" r="{90 if aud == "Family" else 60}" fill="{sun}"/>
+    <circle class="ps-sun" cx="{1250 - i * 35}" cy="{190 + (i % 3) * 25}" r="{80 if aud == "Family" else 54}" fill="{sun}"/>
     {hill(640, 60, .004, i, h1, "hl1")}{hill(720, 45, .007, i * 2, h2, "hl2")}{hill(800, 35, .011, i * 3, h3, "hl3")}
   </svg>
   <div class="ps-c">
