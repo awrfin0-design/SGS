@@ -127,10 +127,11 @@ EDITOR = '''<aside class="bed" id="bed" aria-label="Beat editor">
 
 
 def parts():
-    return (overlay(), EDITOR, (HERE / "beats.css").read_text(), (HERE / "beats.js").read_text() + "\n" + (HERE / "willow.js").read_text() + "\n" + (HERE / "gust.js").read_text())
+    return (overlay(), EDITOR, (HERE / "beats.css").read_text(), (HERE / "beats.js").read_text() + "\n" + (HERE / "willow.js").read_text())
 
 WILLOW = '''<section id="willow" aria-label="Intro: willow curtain">
   <div class="w-stage"><canvas id="wcv" aria-hidden="true"></canvas>
     <div class="w-ui"><button type="button" id="wEnter">Enter</button><small>or scroll to part the willows</small></div>
+    <div class="w-kick" id="wKick"></div>
     <button type="button" class="w-snd" id="wSound" aria-pressed="false">Sound off</button></div>
 </section>'''

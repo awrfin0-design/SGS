@@ -1,7 +1,7 @@
 (()=>{
 /* ================= beats (from the 12/11/26 call notes) ================= */
 const BEATS={
-  teaser:{n:"Brand teaser",d:"Text only · “Something is stirring . . .”"},
+  teaser:{n:"Brand teaser",d:"Willow intro · “Something is stirring . . .” (always first)"},
   coming:{n:"Coming July 2027",d:"Text only + newsletter prompt"},
   dates:{n:"Dates / Times / Location",d:"Banner · 7 nights",h:1},
   tickets:{n:"Buy Tickets",d:"Link to Seating / Tickets",h:1},
@@ -50,6 +50,7 @@ const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const blocks=[...story.querySelectorAll(".b")];
 let seq=[],N=1,cur=0,W=0,H=0,dpr=1;
 function apply(){
+  cfg.order=["teaser",...cfg.order.filter(b=>b!=="teaser")];cfg.hide=cfg.hide.filter(b=>b!=="teaser");
   seq=cfg.order.filter(b=>!cfg.hide.includes(b));if(!seq.length){seq=["teaser"]}
   N=seq.length;story.style.height=(N*105+45)+"vh";
   scrub.innerHTML="";seq.forEach((b,i)=>{const d=document.createElement("button");d.title=`${i+1}. ${BEATS[b].n}`;d.setAttribute("aria-label",d.title);d.onclick=()=>go(b);scrub.appendChild(d)});
@@ -67,6 +68,12 @@ ov.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(a){e.pr
 const gry=v=>{v=Math.round(cl(v)*255);return`rgb(${v},${v},${v})`};
 const sky=l=>lerp(.05,.93,l);
 function rr(c,x,y,w,h,r,rt){rt=Math.min(rt,w/2,h);r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+rt,y);c.lineTo(x+w-rt,y);c.arcTo(x+w,y,x+w,y+rt,rt);c.lineTo(x+w,y+h-r);c.arcTo(x+w,y+h,x+w-r,y+h,r);c.lineTo(x+r,y+h);c.arcTo(x,y+h,x,y+h-r,r);c.lineTo(x,y+rt);c.arcTo(x,y,x+rt,y,rt);c.closePath()}
+
+/* ===== leaf mark geometry (unit space; mirrors the header SVG) ===== */
+const LOBES=[[0,1.3,.30],[-48,1.05,.27],[48,1.05,.27],[-98,.72,.22],[98,.72,.22]];
+const LEAF=(()=>{const C=[0,.35],pcs=LOBES.map(([th,L,w])=>{const t=th*Math.PI/180,dx=Math.sin(t),dy=-Math.cos(t),px=Math.cos(t),py=Math.sin(t),p=new Path2D();
+  p.moveTo(C[0],C[1]);p.quadraticCurveTo(C[0]+dx*L*.5+px*w*1.7,C[1]+dy*L*.5+py*w*1.7,C[0]+dx*L,C[1]+dy*L);p.quadraticCurveTo(C[0]+dx*L*.5-px*w*1.7,C[1]+dy*L*.5-py*w*1.7,C[0],C[1]);p.closePath();return{path:p}});
+  const st=new Path2D();st.moveTo(-.04,.3);st.quadraticCurveTo(-.03,.9,.12,1.3);st.lineTo(.2,1.26);st.quadraticCurveTo(.05,.9,.05,.3);st.closePath();pcs.push({path:st});return pcs})();
 function render(t,slot,time){
   const s=Math.min(W/DW,H/DH),ox=(W-DW*s)/2,oy=(H-DH*s)/2,c=cx;
   const i=Math.min(N-1,Math.floor(t)),f=t-i,st=i>=N-1?mix(S[seq[N-1]],S[seq[N-1]],0):mix(S[seq[i]],S[seq[i+1]],ease(cl((f-.4)/.6))),l=st.l;
@@ -93,14 +100,14 @@ function render(t,slot,time){
   // curtains
   if(st.curt<.999){const half=(X1-X0)/2+30,wid=(1-st.curt)*half;c.fillStyle="#0b0b0b";c.fillRect(X0,-20,wid,Y1+40);c.fillRect(X1-wid,-20,wid,Y1+40);
     c.strokeStyle="rgba(255,255,255,.07)";c.lineWidth=2;for(let k=1;k<6;k++){const a=X0+wid*k/6,b=X1-wid*k/6;c.beginPath();c.moveTo(a,-20);c.lineTo(a,Y1);c.moveTo(b,-20);c.lineTo(b,Y1);c.stroke()}}
-  // logo pieces → mark → docks into the header slot
-  if(st.dock<.985){const d=ease(cl(st.dock)),lx=lerp(st.lx,slot.x,d),ly=lerp(st.ly,slot.y,d),lr=lerp(st.lr,slot.r,d),fa=st.fa,ink=gry(l<.5?.92:.08);
-    c.strokeStyle=ink;c.fillStyle=ink;c.lineCap="butt";
-    for(let k=0;k<8;k++){const a0=k*Math.PI/4,sd=(k*137)%360/57.3,drift=(1-fa)*(330+60*Math.sin(time/900+k)),
-      dx=Math.cos(sd)*drift,dy=Math.sin(sd)*drift*.6,rot=(1-fa)*(k%2?1.6:-1.4)+(1-fa)*Math.sin(time/1400+k)*.3;
-      c.save();c.translate(lx+dx,ly+dy);c.rotate(rot);c.globalAlpha=.35+.65*fa;c.lineWidth=lr*.26;c.beginPath();c.arc(0,0,lr,a0+.06,a0+Math.PI/4-.06);c.stroke();c.restore()}
-    c.globalAlpha=cl((fa-.55)/.45);c.lineWidth=2;c.beginPath();c.arc(lx,ly,lr*1.32,-Math.PI/2,-Math.PI/2+Math.PI*2*cl((fa-.5)/.5));c.stroke();
-    c.beginPath();c.arc(lx,ly,lr*.2*cl((fa-.85)/.15),0,7);c.fill();c.globalAlpha=1}
+  // logo: a sycamore leaf. Its lobes and stem drift in like falling leaves, assemble, then the veins draw; it docks into the header
+  if(st.dock<.985){const d=ease(cl(st.dock)),lx=lerp(st.lx,slot.x,d),ly=lerp(st.ly,slot.y,d),lr=lerp(st.lr,slot.r,d),fa=st.fa,ink=gry(l<.5?.92:.08),bgc=gry(sky(l)),u=lr*.8;
+    LEAF.forEach((pc,k)=>{const sd=(k*137)%360/57.3,drift=(1-fa)*(330+60*Math.sin(time/900+k)),dx=Math.cos(sd)*drift,dy=Math.sin(sd)*drift*.6+(1-fa)*Math.sin(time/700+k*2)*30,
+      rot=(1-fa)*(k%2?1.9:-1.6)+(1-fa)*Math.sin(time/1100+k)*.5+fa*Math.sin(time/1700+k)*.012;
+      c.save();c.translate(lx+dx,ly+dy-u*.1);c.rotate(rot);c.scale(u,u);c.globalAlpha=.3+.7*fa;c.fillStyle=ink;c.fill(pc.path);c.restore()});
+    const vp=cl((fa-.55)/.45);if(vp>0){c.save();c.translate(lx,ly-u*.1);c.scale(u,u);c.strokeStyle=bgc;c.lineWidth=.028;c.lineCap="round";
+      LOBES.forEach(([th,L])=>{const t=th*Math.PI/180,dx=Math.sin(t),dy=-Math.cos(t);c.beginPath();c.moveTo(0,.35);c.lineTo(dx*L*.82*vp,.35+dy*L*.82*vp);
+        for(const f of[.35,.58]){if(vp>f){const bx=dx*L*f,by=.35+dy*L*f,q=Math.min(1,(vp-f)*2.4)*L*.2;[1,-1].forEach(sg=>{const a2=t+sg*.75;c.moveTo(bx,by);c.lineTo(bx+Math.sin(a2)*q,by-Math.cos(a2)*q)})}}c.stroke()});c.restore()}}
   return{s,ox,oy,st};
 }
 

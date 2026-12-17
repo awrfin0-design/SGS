@@ -266,3 +266,7 @@ f.addEventListener("change",total);
 f.querySelectorAll(".cab:not(.taken)").forEach(b=>b.onclick=()=>{const c=b.dataset.cab,on=!cabs.has(c);on?cabs.add(c):cabs.delete(c);b.setAttribute("aria-pressed",on);total()});
 f.querySelectorAll(".qty button").forEach(b=>b.onclick=()=>{const o=b.parentNode.querySelector("output"),k=o.dataset.k;qty[k]=Math.max(0,Math.min(10,qty[k]+ +b.dataset.d));o.textContent=qty[k];total()});
 total();})();
+
+/* When the footer's own Buy Tickets button is on screen, the header one steps aside (no duplicate pair) */
+(function(){const t=document.querySelector(".ftr .tix"),h=document.querySelector(".hdr .cta");if(!t||!h||!("IntersectionObserver" in window))return;
+  new IntersectionObserver(([e])=>document.body.classList.toggle("ftr-tix",e.isIntersecting),{rootMargin:"-80px 0px 0px 0px"}).observe(t)})();
