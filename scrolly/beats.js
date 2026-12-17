@@ -158,21 +158,22 @@ function step(ts){if(!playing)return;if(!lastTs)lastTs=ts;const dt=Math.min(64,t
 /* ================= loop ================= */
 function size(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr}
 addEventListener("resize",size);
-let lastBi=-1,gustSent=false;
+let lastBi=-1,gustSent=false,lastCur=-9,lastSize="";const wr=(el,k,v)=>{if(el["_"+k]!==v){el["_"+k]=v;el.style[k]=v}};addEventListener("resize",()=>{lastCur=-9});
 function frame(time){
   requestAnimationFrame(frame);
   const shown=!!story.offsetParent;document.body.classList.toggle("nostory",!shown);
   if(!shown){slotEl&&slotEl.classList.remove("docked");return}
   if(cv.clientWidth!==W||cv.clientHeight!==H)size();
-  const target=prog();cur=RM?target:lerp(cur,target,.14);if(Math.abs(cur-target)<1e-4)cur=target;window.__cur=cur;if(cur>.55&&!gustSent){gustSent=true;document.dispatchEvent(new CustomEvent("sgs:gust"))}if(cur<.3)gustSent=false;
+  const target=prog();cur=RM?target:lerp(cur,target,.14);if(Math.abs(cur-target)<1e-4)cur=target;window.__cur=cur;
+  if(cur===lastCur&&cur>2.3)return;lastCur=cur;if(cur>.55&&!gustSent){gustSent=true;document.dispatchEvent(new CustomEvent("sgs:gust"))}if(cur<.3)gustSent=false;
   const cr=cv.getBoundingClientRect(),sr=slotEl?slotEl.getBoundingClientRect():{left:0,top:-80,width:40,height:40},s0=Math.min(W/DW,H/DH),ox0=(W-DW*s0)/2,oy0=(H-DH*s0)/2;
   const slot={x:(sr.left-cr.left+sr.width/2-ox0)/s0,y:(sr.top-cr.top+sr.height/2-oy0)/s0,r:sr.width*.36/s0};
   const o=render(cur,slot,time);
-  ov.style.transform=`translate(${o.ox}px,${o.oy}px) scale(${o.s})`;ov.classList.add("dark");window.__camx=o.st.camx;
+  wr(ov,"transform",`translate(${o.ox}px,${o.oy}px) scale(${o.s})`);ov.classList.add("dark");window.__camx=o.st.camx;
   slotEl&&slotEl.classList.toggle("docked",o.st.dock>.98);
   const sb=story.getBoundingClientRect();document.body.classList.toggle("away",sb.bottom<innerHeight*.6||sb.top>innerHeight*.3);
   blocks.forEach(el=>{const k=seq.indexOf(el.dataset.b);if(k<0)return;let v=cur<k?cl((cur-(k-.22))/.22):cl(1-(cur-(k+.42))/.2);if(k===N-1&&cur>=k)v=1;if(k===0&&cur<=0)v=1;
-    el.style.opacity=v;el.style.transform=(el.classList.contains("c")?"translate(-50%,-50%) ":"")+`translateY(${(1-v)*22}px)`;el.classList.toggle("on",v>.6);const bh=el.querySelector("[data-blow]");if(bh)bh.classList.toggle("blow",v>.2)});
+    wr(el,"opacity",v<.004?"0":v>.996?"1":v.toFixed(3));wr(el,"transform",(el.classList.contains("c")?"translate(-50%,-50%) ":"")+`translateY(${((1-v)*22).toFixed(1)}px)`);if(v<.004){return}el.classList.toggle("on",v>.6);const bh=el.querySelector("[data-blow]");if(bh)bh.classList.toggle("blow",v>.2)});
   const bi=Math.min(N-1,Math.round(cur));if(bi!==lastBi){lastBi=bi;[...scrub.children].forEach((d,i)=>d.classList.toggle("cur",i===bi));
     [...bedL.children].forEach(li=>li.classList.toggle("now",li.dataset.b===seq[bi]))}
 }
