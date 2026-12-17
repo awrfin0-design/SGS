@@ -5,6 +5,7 @@
 // Procedural: lawn bowl + grass blades, tree crowns, fireflies. Music + crickets are synthesized (no recordings).
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import "../waltz.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
@@ -229,36 +230,13 @@ function boot(root) {
 
   // ---------- music: generative, synthesized in the browser (copyright-free) ----------
   const music = (() => {
-    let A = null, out, rev, on = false, nightOn = false, focusG, timer = null, cricket = null;
-    const notes = [[57, 60, 64, 67, 71], [53, 57, 60, 64, 69], [48, 55, 59, 62, 64], [50, 53, 57, 60, 67]]; // Am9, Fmaj7, Cmaj9, Dm7
-    const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
-    function init() {
-      A = new (window.AudioContext || window.webkitAudioContext)(); out = A.createGain(); out.gain.value = 0; focusG = A.createGain(); focusG.gain.value = 0.45;
-      rev = A.createConvolver(); const len = A.sampleRate * 3.5, ir = A.createBuffer(2, len, A.sampleRate);
-      for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
-      rev.buffer = ir; const wet = A.createGain(); wet.gain.value = 0.55; rev.connect(wet).connect(out); out.connect(focusG).connect(A.destination);
-    }
-    function pad(when, chord, dur) {
-      chord.slice(0, 4).forEach((m, i) => { [-6, 6].forEach((det) => { const o = A.createOscillator(), g = A.createGain(), f = A.createBiquadFilter(); o.type = "sawtooth"; o.frequency.value = hz(m - 12); o.detune.value = det;
-        f.type = "lowpass"; f.frequency.value = 700; f.Q.value = 0.3; g.gain.setValueAtTime(0, when); g.gain.linearRampToValueAtTime(0.018, when + 2.5); g.gain.setValueAtTime(0.018, when + dur - 2.5); g.gain.linearRampToValueAtTime(0, when + dur);
-        o.connect(f).connect(g); g.connect(out); g.connect(rev); o.start(when); o.stop(when + dur + 0.1); }); });
-    }
-    function pluck(when, m, v = 0.07) { const o = A.createOscillator(), o2 = A.createOscillator(), g = A.createGain(); o.type = "sine"; o2.type = "triangle"; o.frequency.value = hz(m); o2.frequency.value = hz(m) * 2.001;
-      g.gain.setValueAtTime(0, when); g.gain.linearRampToValueAtTime(v, when + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, when + 2.6); const g2 = A.createGain(); g2.gain.value = 0.18;
-      o.connect(g); o2.connect(g2).connect(g); g.connect(out); g.connect(rev); o.start(when); o2.start(when); o.stop(when + 2.8); o2.stop(when + 2.8); }
-    let bar = 0;
-    function schedule() { const t = A.currentTime + 0.1, chord = notes[bar % 4], len = 7.2; pad(t, chord, len + 1.5);
-      const scale = chord.concat(chord.map((m) => m + 12)); for (let i = 0; i < 8; i++) if (Math.random() < 0.55) pluck(t + i * 0.9 + Math.random() * 0.05, scale[Math.floor(Math.random() * scale.length)] + 12, 0.035 + Math.random() * 0.03);
-      pluck(t, chord[0] - 12, 0.06); bar++; timer = setTimeout(schedule, len * 1000); }
-    function crickets() { if (!nightOn || !on) return; const t = A.currentTime; for (let k = 0; k < 3; k++) { const o = A.createOscillator(), g = A.createGain(); o.frequency.value = 4300 + Math.random() * 600;
-        g.gain.setValueAtTime(0, t + k * 0.07); g.gain.linearRampToValueAtTime(0.012, t + k * 0.07 + 0.01); g.gain.linearRampToValueAtTime(0, t + k * 0.07 + 0.05); o.connect(g).connect(out); o.start(t + k * 0.07); o.stop(t + k * 0.07 + 0.06); }
-      cricket = setTimeout(crickets, 700 + Math.random() * 900); }
+    let A, out, focusG, w, on = false;
+    function init() { A = new (window.AudioContext || window.webkitAudioContext)(); out = A.createGain(); out.gain.value = 0; focusG = A.createGain(); focusG.gain.value = 0.55; out.connect(focusG).connect(A.destination); w = window.SGSWaltz(A, out, { bpm: 66, level: 1.3 }); }
     return {
-      toggle(btn) { if (!A) init(); on = !on; A.resume(); out.gain.setTargetAtTime(on ? 0.9 : 0, A.currentTime, 0.8); btn.setAttribute("aria-pressed", on); btn.textContent = on ? "Music on" : "Music off";
-        if (on && !timer) schedule(); if (!on) { clearTimeout(timer); timer = null; } if (on) crickets(); },
+      toggle(btn) { if (!A) init(); on = !on; A.resume(); out.gain.setTargetAtTime(on ? 0.9 : 0, A.currentTime, 0.8); btn.setAttribute("aria-pressed", on); btn.textContent = on ? "Music on" : "Music off"; if (on) w.start(); else w.stop(); },
       focus(v) { if (A) focusG.gain.setTargetAtTime(v, A.currentTime, 1.2); },
-      night(n) { nightOn = n; if (A && on && n) { clearTimeout(cricket); crickets(); } },
-      stop() { if (A && on) { out.gain.setTargetAtTime(0, A.currentTime, 0.5); } },
+      night() {},
+      stop() { if (A && on) out.gain.setTargetAtTime(0, A.currentTime, 0.5); },
       resume() { if (A && on) out.gain.setTargetAtTime(0.9, A.currentTime, 0.8); },
     };
   })();

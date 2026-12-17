@@ -100,11 +100,15 @@ function render(t,slot,time){
   // curtains
   if(st.curt<.999){const half=(X1-X0)/2+30,wid=(1-st.curt)*half;c.fillStyle="#0b0b0b";c.fillRect(X0,-20,wid,Y1+40);c.fillRect(X1-wid,-20,wid,Y1+40);
     c.strokeStyle="rgba(255,255,255,.07)";c.lineWidth=2;for(let k=1;k<6;k++){const a=X0+wid*k/6,b=X1-wid*k/6;c.beginPath();c.moveTo(a,-20);c.lineTo(a,Y1);c.moveTo(b,-20);c.lineTo(b,Y1);c.stroke()}}
+  // first beat melts out of the forest frame: the grey scene fades in over the willow stage
+  const A0=seq[0]==="teaser"?ease(cl((t-.3)/.6)):1;document.body.classList.toggle("fog",A0>=.995);
+  if(A0<1){c.save();c.setTransform(dpr,0,0,dpr,0,0);c.globalCompositeOperation="destination-out";c.globalAlpha=1-A0;c.fillStyle="#000";c.fillRect(0,0,W,H);c.restore()}
+  const hb=document.querySelector(".hdr").getBoundingClientRect().bottom,PIN=A0<1?cl(1-(stage.getBoundingClientRect().top-hb)/(H*.5)):1;
   // logo: a sycamore leaf. Its lobes and stem drift in like falling leaves, assemble, then the veins draw; it docks into the header
-  if(st.dock<.985){const d=ease(cl(st.dock)),lx=lerp(st.lx,slot.x,d),ly=lerp(st.ly,slot.y,d),lr=lerp(st.lr,slot.r,d),fa=st.fa,ink=gry(l<.5?.92:.08),bgc=gry(sky(l)),u=lr*.8;
+  if(st.dock<.985){const d=ease(cl(st.dock)),lx=lerp(st.lx,slot.x,d),ly=lerp(st.ly,slot.y,d),lr=lerp(st.lr,slot.r,d),fa=st.fa,ink=l<.5?"#eef3df":gry(.08),bgc=gry(sky(l)),u=lr*.8;
     LEAF.forEach((pc,k)=>{const sd=(k*137)%360/57.3,drift=(1-fa)*(330+60*Math.sin(time/900+k)),dx=Math.cos(sd)*drift,dy=Math.sin(sd)*drift*.6+(1-fa)*Math.sin(time/700+k*2)*30,
       rot=(1-fa)*(k%2?1.9:-1.6)+(1-fa)*Math.sin(time/1100+k)*.5+fa*Math.sin(time/1700+k)*.012;
-      c.save();c.translate(lx+dx,ly+dy-u*.1);c.rotate(rot);c.scale(u,u);c.globalAlpha=.3+.7*fa;c.fillStyle=ink;c.fill(pc.path);c.restore()});
+      c.save();c.translate(lx+dx,ly+dy-u*.1);c.rotate(rot);c.scale(u,u);c.globalAlpha=(.5+.5*fa)*PIN;c.fillStyle=ink;c.fill(pc.path);c.restore()});
     const vp=cl((fa-.55)/.45);if(vp>0){c.save();c.translate(lx,ly-u*.1);c.scale(u,u);c.strokeStyle=bgc;c.lineWidth=.028;c.lineCap="round";
       LOBES.forEach(([th,L])=>{const t=th*Math.PI/180,dx=Math.sin(t),dy=-Math.cos(t);c.beginPath();c.moveTo(0,.35);c.lineTo(dx*L*.82*vp,.35+dy*L*.82*vp);
         for(const f of[.35,.58]){if(vp>f){const bx=dx*L*f,by=.35+dy*L*f,q=Math.min(1,(vp-f)*2.4)*L*.2;[1,-1].forEach(sg=>{const a2=t+sg*.75;c.moveTo(bx,by);c.lineTo(bx+Math.sin(a2)*q,by-Math.cos(a2)*q)})}}c.stroke()});c.restore()}}
