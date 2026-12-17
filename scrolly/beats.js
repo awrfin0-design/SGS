@@ -30,7 +30,7 @@ const W0={l:.6,curt:1,fa:1,lx:620,ly:300,lr:105,dock:1,sunY:250,camx:0};
 const fill=(f)=>Array.from({length:NP},(_,i)=>f(i)||P({}));
 const EXL=[0,0,1,1,1,1,1,0,0];
 const S={
-  teaser:{...W0,l:.03,curt:0,fa:0,ly:380,lr:120,dock:0,sunY:1000,camx:0,p:fill(()=>null)},
+  teaser:{...W0,l:.03,curt:1,fa:0,ly:380,lr:120,dock:0,sunY:1000,camx:0,p:fill(()=>null)},
   coming:{...W0,l:.62,ly:290,dock:0,sunY:240,camx:-40,p:fill(()=>null)},
   dates:{...W0,l:.86,sunY:170,camx:-140,p:fill(i=>i<7&&P({x:620+(i-3)*150,y:520,w:118,h:118,r:59,a:1,g:.94}))},
   tickets:{...W0,l:.8,sunY:190,camx:-220,p:fill(i=>P({x:620,y:500,w:i?120:560,h:i?120:270,r:18,a:i?0:1,g:.95,notch:i?0:1}))},

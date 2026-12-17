@@ -599,6 +599,51 @@ svg .nrth path{fill:#0a0a0a}svg .nrth text{font:700 11px Inter,sans-serif;text-a
 .p2 small{color:var(--g4);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
 .p2 a{padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--k)}.p2 a:hover{background:var(--g1)}
 
+/* ---------- on-site checkout ---------- */
+.co-steps{list-style:none;display:flex;gap:8px;padding:0;margin:0 0 30px;flex-wrap:wrap}
+.co-steps li{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;border:1.5px solid #ccc;color:#888;font-weight:600;font-size:14px;transition:all .3s var(--ease)}
+.co-steps b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#eee;font-size:13px}
+.co-steps li.cur{border-color:var(--k,#0a0a0a);color:var(--k,#0a0a0a)}.co-steps li.cur b{background:#0a0a0a;color:#fff}
+.co-steps li.done{color:#0a0a0a}.co-steps li.done b{background:#0a0a0a;color:#fff}
+.co-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
+.co-p{border:0;margin:0;padding:0;min-width:0;animation:rise .45s var(--ease)}.co-p legend{padding:0;margin-bottom:18px}
+.co-nights{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.co-night{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 6px;border:1.5px solid #ccc;border-radius:14px;cursor:pointer;text-align:center;transition:all .25s var(--ease)}
+.co-night input{position:absolute;opacity:0}.co-night b{font-size:30px;line-height:1}.co-night .cn-d{font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:12px}
+.co-night small{font-size:11px;color:#666}
+.co-night:hover{border-color:#0a0a0a;transform:translateY(-3px)}
+.co-night:has(input:checked){background:#0a0a0a;color:#fff;border-color:#0a0a0a}.co-night:has(input:checked) small{color:#ccc}
+.co-night:has(input:focus-visible){outline:3px solid #0a0a0a;outline-offset:3px}
+.co-night.sold{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.co-map{border:1.5px solid #0a0a0a;border-radius:18px;padding:20px;display:grid;gap:16px;background:#fafafa}
+.co-map .stage-bar{margin:0 auto;width:60%;text-align:center;background:#0a0a0a;color:#fff;border-radius:999px 999px 12px 12px;padding:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+.cabs{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
+.cab{aspect-ratio:1;border:1.5px solid #0a0a0a;background:#fff;border-radius:10px 10px 4px 4px;font-weight:700;font-size:12px;cursor:pointer;transition:all .2s var(--ease)}
+.cab:hover{transform:translateY(-3px)}.cab[aria-pressed=true]{background:#0a0a0a;color:#fff}.cab.taken{background:repeating-linear-gradient(45deg,#ddd 0 4px,#eee 4px 8px);color:#999;border-color:#bbb;cursor:not-allowed;transform:none}
+.lawn{border:1.5px dashed #0a0a0a;background:#e9e9e9;border-radius:12px;padding:30px;font-weight:700;display:grid;gap:4px;cursor:default}
+.lawn small{font-weight:400;color:#555}
+.co-seat .legend{display:flex;gap:18px;margin-top:12px;font-size:13px}.co-seat .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;border:1.5px solid #0a0a0a;margin-right:6px;vertical-align:-2px}
+.co-seat .sw1{background:#0a0a0a}.co-seat .sw2{background:repeating-linear-gradient(45deg,#ddd 0 3px,#eee 3px 6px);border-color:#bbb!important}
+.co-tixl{display:grid;gap:10px}.co-tix{display:flex;justify-content:space-between;align-items:center;border:1.5px solid #ddd;border-radius:14px;padding:16px 18px}
+.co-tix small{display:block;color:#666}.co-tix .pr{color:#0a0a0a;font-weight:600}
+.qty{display:flex;align-items:center;gap:12px}.qty button{width:40px;height:40px;border-radius:50%;border:1.5px solid #0a0a0a;background:#fff;font-size:20px;cursor:pointer}.qty button:hover{background:#0a0a0a;color:#fff}
+.qty output{min-width:22px;text-align:center;font-weight:700;font-size:18px}
+.co-err{color:#b00;font-weight:600}
+.co-pay{display:grid;grid-template-columns:1fr 1fr;gap:10px}.co-pay .btn{justify-content:center}
+.co-or{display:flex;align-items:center;gap:12px;color:#777;font-size:13px}.co-or::before,.co-or::after{content:"";flex:1;height:1px;background:#ddd}
+.co-nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;border-top:1.5px solid #eee;padding-top:22px}
+.co-nav #co-next{margin-left:auto}
+.co-sum{position:sticky;top:calc(var(--hdr) + 20px);border:1.5px solid #0a0a0a;border-radius:18px;padding:22px;background:#fff}
+.co-sum h3{margin:0 0 6px}.co-hold{font-size:13px;color:#555;margin:0 0 14px}
+.co-sum dl{margin:0;display:grid;gap:8px;font-size:14px}.co-sum dl div{display:flex;justify-content:space-between;gap:10px}.co-sum dt{color:#555}.co-sum dd{margin:0;font-weight:600;text-align:right}
+.co-tot{display:flex;justify-content:space-between;border-top:1.5px solid #eee;margin-top:12px;padding-top:12px;font-size:14px}.co-tot.big{font-size:20px;border-color:#0a0a0a}
+.co-done{text-align:center;display:grid;justify-items:center;gap:10px}.co-ok{width:70px;height:70px;border-radius:50%;background:#0a0a0a;color:#fff;display:grid;place-items:center;animation:pop .5s var(--ease)}.co-ok svg{width:34px;height:34px}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.co-qr{width:150px;height:150px;border:8px solid #fff;outline:1.5px solid #0a0a0a;background:conic-gradient(#0a0a0a 25%,#fff 0 50%,#0a0a0a 0 75%,#fff 0) 0 0/24px 24px}
+.lead{font-size:20px;line-height:1.55}.quote-xl{font-size:clamp(26px,3.4vw,44px);font-weight:800;letter-spacing:-.01em}
+@media (max-width:900px){.co-grid{grid-template-columns:1fr}.co-sum{position:static}.co-nights{grid-template-columns:repeat(4,1fr)}.cabs{grid-template-columns:repeat(5,1fr)}}
+#co{scroll-margin-top:calc(var(--hdr) + 110px)}
+
 </style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -608,7 +653,7 @@ svg .nrth path{fill:#0a0a0a}svg .nrth text{font:700 11px Inter,sans-serif;text-a
 <div class="mega wood-d" id="m-plan"><div class="wrap mega-in"><ul><li><span class="ml dim" aria-disabled="true" title="Coming February">Schedule / Calendar<span class="lk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span></li><li><span class="ml dim" aria-disabled="true" title="Coming February">Getting There &amp; Location<span class="lk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span></li><li><span class="ml dim" aria-disabled="true" title="Coming February">Seating / Tickets<span class="lk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span></li><li><span class="ml dim" aria-disabled="true" title="Coming February">Dining<span class="lk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span></li><li><span class="ml dim" aria-disabled="true" title="Coming February">FAQs<span class="lk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span></li></ul><div class="art" data-art="dining" data-pal="golden" data-seed="4"></div></div></div></li><li class="mi"><button class="mt" aria-expanded="false" aria-controls="m-explore">Explore<svg class="ico ch" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
 <div class="mega wood-d" id="m-explore"><div class="wrap mega-in"><ul><li><span class="ml dim" aria-disabled="true" title="Coming February">Performances<span class="lk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span></li><li><a class="ml" href="get-involved.html">Get Involved<svg class="ico ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="ml" href="partners.html">Partners &amp; Supporters<svg class="ico ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="ml" href="vote.html">Vote<svg class="ico ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><span class="ml dim" aria-disabled="true" title="Coming after launch">Gallery<span class="lk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span></li></ul><div class="art" data-art="stage" data-pal="dusk" data-seed="5"></div></div></div></li><li class="mi"><button class="mt" aria-expanded="false" aria-controls="m-about">About<svg class="ico ch" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
 <div class="mega wood-d" id="m-about"><div class="wrap mega-in"><ul><li><a class="ml" href="about.html">About<svg class="ico ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="ml" href="about.html#east-goshen">East Goshen<svg class="ico ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="ml" href="vision-mission.html">Vision &amp; Mission<svg class="ico ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="ml" href="team.html">Our Team<svg class="ico ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="ml" href="contact.html">Contact Us<svg class="ico ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><span class="ml dim" aria-disabled="true" title="Coming after launch">Press<span class="lk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span></li><li><a class="ml" href="privacy.html">Privacy Policy<svg class="ico ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul><div class="art" data-art="trail" data-pal="day" data-seed="6"></div></div></div></li></ul></nav>
-  <a class="btn cta" href="tickets.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 1 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 0 0-4V6H3z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg><span>Buy Tickets</span></a>
+  <a class="btn cta" href="checkout.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 1 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 0 0-4V6H3z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg><span>Buy Tickets</span></a>
   <button class="burger" aria-expanded="false" aria-controls="primary-nav"><i></i><i></i><i></i><span class="sr">Open menu</span></button>
 </div></header>
 <main id="main">
@@ -680,7 +725,7 @@ svg .nrth path{fill:#0a0a0a}svg .nrth text{font:700 11px Inter,sans-serif;text-a
   <footer class="sheet-f"><span class="qr" aria-hidden="true"></span><div><small>East Goshen Park Amphitheatre, East Goshen Township Park, 1661 Paoli Pike, West Chester, PA 19380</small></div></footer>
 </article></details>
 </div></section>
-<section class="hero short"><div class="art " data-art="dining" data-pal="dusk" data-seed="439"></div><div class="wrap center"><div class="btns" style="justify-content:center"><a class="btn " href="tickets.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 1 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 0 0-4V6H3z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg><span>Buy Tickets</span></a><a class="btn timber" href="schedule.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Schedule</span></a></div></div></section>
+<section class="hero short"><div class="art " data-art="dining" data-pal="dusk" data-seed="439"></div><div class="wrap center"><div class="btns" style="justify-content:center"><a class="btn " href="checkout.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 1 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 0 0-4V6H3z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg><span>Buy Tickets</span></a><a class="btn timber" href="schedule.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Schedule</span></a></div></div></section>
 
 </main>
 <footer class="ftr forest">
@@ -690,7 +735,7 @@ svg .nrth path{fill:#0a0a0a}svg .nrth text{font:700 11px Inter,sans-serif;text-a
         <input type="email" id="nl-ft" autocomplete="email" required placeholder="Email address">
         <button class="btn" type="submit"><span>Sign up</span></button>
         <div class="ok" role="status"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Subscribed</span></div></form></div>
-    <div class="tix"><a class="btn " href="tickets.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 1 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 0 0-4V6H3z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg><span>Buy Tickets</span></a></div>
+    <div class="tix"><a class="btn " href="checkout.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 1 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 0 0-4V6H3z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg><span>Buy Tickets</span></a></div>
   </div>
   <div class="wrap mid">
     <div class="fl"><a class="logo" href="index.html" aria-label="SGS home"></a><div class="social"><a href="#" target="_blank" rel="noopener" aria-label="Instagram (opens in a new window)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a><a href="#" target="_blank" rel="noopener" aria-label="Facebook (opens in a new window)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8a0 0 0 0 1 0 0z"/></svg></a><a href="#" target="_blank" rel="noopener" aria-label="YouTube (opens in a new window)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a><a href="#" target="_blank" rel="noopener" aria-label="TikTok (opens in a new window)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.8 2.4 4.5 5 4.8"/></svg></a></div></div>
@@ -949,6 +994,38 @@ svg .nrth path{fill:#0a0a0a}svg .nrth text{font:700 11px Inter,sans-serif;text-a
     }));
   }
 }
+
+/* ---------- on-site checkout ---------- */
+(()=>{const f=document.getElementById("co");if(!f)return;
+const P=[...f.querySelectorAll(".co-p")],S=[...document.querySelectorAll(".co-steps li")],next=document.getElementById("co-next"),back=document.getElementById("co-back");
+let s=0,cabs=new Set(),qty={adult:0,student:0,senior:0,military:0},left=600,timer=null;
+const money=v=>"$"+v.toFixed(2);
+const night=()=>f.querySelector("input[name=night]:checked");
+function total(){const n=night(),we=n&&n.dataset.we==="1";let sub=0,lines=[];
+  if(n)lines.push(["Night",n.dataset.lbl+", 2027"]);
+  if(document.getElementById("lottery").checked)lines.push(["Resident lottery","Entered"]);
+  cabs.forEach(c=>{const p=we?667.09:446;sub+=p;lines.push(["VIP Cabana "+c,money(p)])});
+  f.querySelectorAll(".co-tix").forEach(r=>{const k=r.querySelector("output").dataset.k,q=qty[k];const p=+(we?r.dataset.we:r.dataset.wd);r.querySelector(".pr").textContent=money(p);
+    if(q){sub+=q*p;lines.push([`${q} × ${r.querySelector("b").textContent}`,money(q*p)])}});
+  const fee=sub?Math.round(sub*.06*100)/100:0;
+  document.getElementById("co-lines").innerHTML=(lines.length?lines:[["Night","—"]]).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+  document.getElementById("co-fee").textContent=money(fee);document.getElementById("co-total").textContent=money(sub+fee);return sub}
+function show(i){s=i;P.forEach((p,k)=>p.hidden=k!==i);S.forEach((l,k)=>{l.classList.toggle("cur",k===i);l.classList.toggle("done",k<i)});
+  back.hidden=i===0||i===5;next.hidden=i===5;next.querySelector?next.textContent=i===4?"Pay "+document.getElementById("co-total").textContent:"Continue":0;
+  if(i===1&&!timer)timer=setInterval(()=>{left=Math.max(0,left-1);document.getElementById("co-timer").textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`},1000);
+  if(i===5){clearInterval(timer);document.getElementById("co-no").textContent="SGS-27-"+String(Math.floor(1000+Math.random()*9000));document.querySelector(".co-hold").hidden=true}
+  f.scrollIntoView({behavior:"smooth",block:"start"})}
+function valid(){const p=P[s];
+  if(s===0&&!night()){p.querySelector(".co-night:not(.sold)").animate([{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"none"}],{duration:300});return false}
+  if(s===2){const ok=cabs.size||Object.values(qty).some(Boolean);p.querySelector(".co-err").hidden=ok;return ok}
+  const req=[...p.querySelectorAll("[required]")];let ok=true;req.forEach(el=>{const bad=el.type==="checkbox"?!el.checked:!el.value.trim()||(el.type==="email"&&!/.+@.+\..+/.test(el.value));
+    el.setAttribute("aria-invalid",bad);(el.closest(".fld")||el.parentNode).classList.toggle("err",bad);if(bad)ok=false});
+  if(!ok){const b=p.querySelector("[aria-invalid=true]");b&&b.focus()}return ok}
+next.onclick=()=>{if(valid())show(s+1)};back.onclick=()=>show(s-1);
+f.addEventListener("change",total);
+f.querySelectorAll(".cab:not(.taken)").forEach(b=>b.onclick=()=>{const c=b.dataset.cab,on=!cabs.has(c);on?cabs.add(c):cabs.delete(c);b.setAttribute("aria-pressed",on);total()});
+f.querySelectorAll(".qty button").forEach(b=>b.onclick=()=>{const o=b.parentNode.querySelector("output"),k=o.dataset.k;qty[k]=Math.max(0,Math.min(10,qty[k]+ +b.dataset.d));o.textContent=qty[k];total()});
+total();})();
 
 </script>
 </body></html>

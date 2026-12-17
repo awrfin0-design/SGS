@@ -234,3 +234,35 @@
     }));
   }
 }
+
+/* ---------- on-site checkout ---------- */
+(()=>{const f=document.getElementById("co");if(!f)return;
+const P=[...f.querySelectorAll(".co-p")],S=[...document.querySelectorAll(".co-steps li")],next=document.getElementById("co-next"),back=document.getElementById("co-back");
+let s=0,cabs=new Set(),qty={adult:0,student:0,senior:0,military:0},left=600,timer=null;
+const money=v=>"$"+v.toFixed(2);
+const night=()=>f.querySelector("input[name=night]:checked");
+function total(){const n=night(),we=n&&n.dataset.we==="1";let sub=0,lines=[];
+  if(n)lines.push(["Night",n.dataset.lbl+", 2027"]);
+  if(document.getElementById("lottery").checked)lines.push(["Resident lottery","Entered"]);
+  cabs.forEach(c=>{const p=we?667.09:446;sub+=p;lines.push(["VIP Cabana "+c,money(p)])});
+  f.querySelectorAll(".co-tix").forEach(r=>{const k=r.querySelector("output").dataset.k,q=qty[k];const p=+(we?r.dataset.we:r.dataset.wd);r.querySelector(".pr").textContent=money(p);
+    if(q){sub+=q*p;lines.push([`${q} × ${r.querySelector("b").textContent}`,money(q*p)])}});
+  const fee=sub?Math.round(sub*.06*100)/100:0;
+  document.getElementById("co-lines").innerHTML=(lines.length?lines:[["Night","—"]]).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+  document.getElementById("co-fee").textContent=money(fee);document.getElementById("co-total").textContent=money(sub+fee);return sub}
+function show(i){s=i;P.forEach((p,k)=>p.hidden=k!==i);S.forEach((l,k)=>{l.classList.toggle("cur",k===i);l.classList.toggle("done",k<i)});
+  back.hidden=i===0||i===5;next.hidden=i===5;next.querySelector?next.textContent=i===4?"Pay "+document.getElementById("co-total").textContent:"Continue":0;
+  if(i===1&&!timer)timer=setInterval(()=>{left=Math.max(0,left-1);document.getElementById("co-timer").textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`},1000);
+  if(i===5){clearInterval(timer);document.getElementById("co-no").textContent="SGS-27-"+String(Math.floor(1000+Math.random()*9000));document.querySelector(".co-hold").hidden=true}
+  f.scrollIntoView({behavior:"smooth",block:"start"})}
+function valid(){const p=P[s];
+  if(s===0&&!night()){p.querySelector(".co-night:not(.sold)").animate([{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"none"}],{duration:300});return false}
+  if(s===2){const ok=cabs.size||Object.values(qty).some(Boolean);p.querySelector(".co-err").hidden=ok;return ok}
+  const req=[...p.querySelectorAll("[required]")];let ok=true;req.forEach(el=>{const bad=el.type==="checkbox"?!el.checked:!el.value.trim()||(el.type==="email"&&!/.+@.+\..+/.test(el.value));
+    el.setAttribute("aria-invalid",bad);(el.closest(".fld")||el.parentNode).classList.toggle("err",bad);if(bad)ok=false});
+  if(!ok){const b=p.querySelector("[aria-invalid=true]");b&&b.focus()}return ok}
+next.onclick=()=>{if(valid())show(s+1)};back.onclick=()=>show(s-1);
+f.addEventListener("change",total);
+f.querySelectorAll(".cab:not(.taken)").forEach(b=>b.onclick=()=>{const c=b.dataset.cab,on=!cabs.has(c);on?cabs.add(c):cabs.delete(c);b.setAttribute("aria-pressed",on);total()});
+f.querySelectorAll(".qty button").forEach(b=>b.onclick=()=>{const o=b.parentNode.querySelector("output"),k=o.dataset.k;qty[k]=Math.max(0,Math.min(10,qty[k]+ +b.dataset.d));o.textContent=qty[k];total()});
+total();})();

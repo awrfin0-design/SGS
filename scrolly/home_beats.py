@@ -44,7 +44,7 @@ def overlay():
     <div class="pc-f"><span class="pc-tag {aud.lower()}">{aud}</span><div class="pc-img"></div><b class="pc-d">{d} · {dt}</b><span class="pc-t">{play}</span><small>Title TBA · pre-show {story}</small><span class="pc-hint">Tap to flip</span></div>
     <div class="pc-b"><span class="pc-tag {aud.lower()}">{tag}</span><b class="pc-d">{d}, {dt}, 2027</b>
       <ul><li><span>Doors &amp; Foodie Village</span><b>5:00 / 5:30</b></li><li><span>Opening act · {story}</span><b>7:30</b></li><li><span>{play}</span><b>8:00–10:30</b></li></ul>
-      <a class="btn sm" href="tickets.html">Buy Tickets</a><span class="lk">Performance details{LOCK}</span></div>
+      <a class="btn sm" href="checkout.html">Buy Tickets</a><span class="lk">Performance details{LOCK}</span></div>
   </div></article>'''
 
     def slide(i, n):
@@ -67,7 +67,7 @@ def overlay():
     <h3 class="ps-t">{play}</h3>
     <p class="ps-s">Title TBA · pre-show storyteller {story} · <i>{name}</i></p>
     <ul class="ps-run"><li><b>5:00 / 5:30</b>Doors &amp; Foodie Village</li><li><b>7:30</b>Opening act · {story}</li><li><b>8:00–10:30</b>{play}</li></ul>
-    <div class="row"><a class="btn" href="tickets.html">Buy Tickets</a><span class="ps-lk">Performance details{LOCK}</span></div>
+    <div class="row"><a class="btn" href="checkout.html">Buy Tickets</a><span class="ps-lk">Performance details{LOCK}</span></div>
   </div>
 </article>'''
 
@@ -96,7 +96,7 @@ def overlay():
 
   <div class="b c" data-b="tickets" style="left:620px;top:500px;width:520px;text-align:center">
     <h2 class="h">Tickets</h2><p class="sub">50 free tickets every night for East Goshen residents.</p>
-    <div class="row" style="justify-content:center;margin-top:18px"><a class="btn" href="tickets.html">Buy Tickets</a><a class="btn ghost" href="tickets.html#buy">Prices</a></div>
+    <div class="row" style="justify-content:center;margin-top:18px"><a class="btn" href="checkout.html">Buy Tickets</a><a class="btn ghost" href="tickets.html#buy">Prices</a></div>
   </div>
 
   <div class="b c" data-b="video" style="left:620px;top:790px"><span class="pill">Video · added after launch</span></div>
@@ -127,4 +127,9 @@ EDITOR = '''<aside class="bed" id="bed" aria-label="Beat editor">
 
 
 def parts():
-    return (overlay(), EDITOR, (HERE / "beats.css").read_text(), (HERE / "beats.js").read_text())
+    return (overlay(), EDITOR, (HERE / "beats.css").read_text(), (HERE / "beats.js").read_text() + "\n" + (HERE / "willow.js").read_text())
+
+WILLOW = '''<section id="willow" aria-label="Intro: willow curtain">
+  <div class="w-stage"><canvas id="wcv" aria-hidden="true"></canvas>
+    <div class="w-ui"><button type="button" id="wEnter">Enter</button><small>or scroll to part the willows</small></div></div>
+</section>'''

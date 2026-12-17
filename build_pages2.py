@@ -100,7 +100,7 @@ def tickets():
 </div></section>
 <section class="band birch" id="buy"><div class="wrap">
   <div class="head">{h2("Buy Tickets")}<span class="pill">{ico("shield")}<span>Ticket platform — vendor TBD</span></span></div>
-  <div class="embed fade"><div class="embed-bar"><i></i><i></i><i></i></div><div class="embed-in">{ico("ticket")}{gk(2, "sm c")}<div class="btns" style="justify-content:center">{btn("Continue to checkout", "#", "", "ext", ext=True)}</div></div></div>
+  <div class="embed fade"><div class="embed-bar"><i></i><i></i><i></i></div><div class="embed-in">{ico("ticket")}{gk(2, "sm c")}<div class="btns" style="justify-content:center">{btn("Continue to checkout", "checkout.html", "", "ar")}</div></div></div>
 </div></section>
 <section class="band birch2"><div class="wrap">{h2("Ticket FAQs")}{acc_items(["", "", "", ""])}<div class="btns" style="margin-top:24px">{btn("All FAQs", "faqs.html", "timber", "ar")}</div></div></section>
 '''
@@ -432,7 +432,7 @@ def tickets():
 </div></section>
 <section class="band birch" id="buy"><div class="wrap">
   <div class="head">{h2("Buy Tickets")}<span class="pill">{ico("shield")}<span>Ticket platform — vendor TBD</span></span></div>
-  <div class="embed fade"><div class="embed-bar"><i></i><i></i><i></i></div><div class="embed-in">{ico("ticket")}<div class="btns" style="justify-content:center">{btn("Resident lottery", "#", "timber", "users")}{btn("Continue to checkout", "#", "", "ext", ext=True)}</div></div></div>
+  <div class="embed fade"><div class="embed-bar"><i></i><i></i><i></i></div><div class="embed-in">{ico("ticket")}<div class="btns" style="justify-content:center">{btn("Resident lottery", "#", "timber", "users")}{btn("Continue to checkout", "checkout.html", "", "ar")}</div></div></div>
 </div></section>
 <section class="band birch2"><div class="wrap">{h2("Ticket FAQs")}{acc_items(["Free resident tickets", "Rain & weather", "Exchanges & upgrades", "Cabanas"])}<div class="btns" style="margin-top:24px">{btn("All FAQs", "faqs.html", "timber", "ar")}</div></div></section>
 '''
@@ -456,3 +456,77 @@ def vote():
     page("vote.html", "Vote", body, "SGS voting page: pick the next production, email and residency, live results bars.")
 
 MORE = tuple({"schedule": schedule, "getting_there": getting_there, "tickets": tickets}.get(f.__name__, f) for f in MORE) + (vote,)
+
+# ------------------------------------------------------------ on-site checkout (no outside links)
+TIX = [("adult", "Adult", "", 15.64, 20.60), ("student", "Student", "21 and under", 11.77, 13.98), ("senior", "Senior", "65 and older", 11.77, 13.98), ("military", "Military", "", 11.77, 13.98)]
+
+def checkout():
+    steps = ["Night", "Seats", "Tickets", "Details", "Payment", "Done"]
+    stepper = '<ol class="co-steps">' + "".join(f'<li data-s="{i}"{" class=\"cur\"" if i == 0 else ""}><b>{i + 1}</b><span>{s}</span></li>' for i, s in enumerate(steps)) + "</ol>"
+    nights = "".join(f'''<label class="co-night{" sold" if i == 5 else ""}"><input type="radio" name="night" value="{i}" data-we="{1 if d in ("Fri", "Sat", "Sun") else 0}" data-lbl="{d} {dt}" data-aud="{a}"{" disabled" if i == 5 else ""}>
+  <span class="cn-d">{d}</span><b>{dt.split()[1]}</b><small>{PLAYNAME[a]} · {a}</small><small>{"Sold out" if i == 5 else ("Weekend" if d in ("Fri", "Sat", "Sun") else "Weekday")}</small></label>''' for i, (d, dt, st, a) in enumerate(NIGHTS))
+    cabanas = "".join(f'<button type="button" class="cab{" taken" if k in (2, 7) else ""}" data-cab="C{k + 1}"{" disabled" if k in (2, 7) else ""} aria-pressed="false" aria-label="Cabana C{k + 1}">C{k + 1}</button>' for k in range(10))
+    tix = "".join(f'''<div class="co-tix" data-wd="{wd}" data-we="{we}"><div><b>{t}</b>{f"<small>{n}</small>" if n else ""}<small class="pr">${wd:.2f}</small></div>
+  <div class="qty"><button type="button" data-d="-1" aria-label="Fewer {t} tickets">−</button><output data-k="{k}">0</output><button type="button" data-d="1" aria-label="More {t} tickets">+</button></div></div>''' for k, t, n, wd, we in TIX)
+    body = f'''
+<section class="page-title birch2"><div class="wrap">{crumbs("Buy Tickets")}<h1>Buy Tickets</h1><p>July 12–18, 2027 · East Goshen Park Amphitheatre</p></div></section>
+<section class="band birch co"><div class="wrap">
+  {stepper}
+  <div class="co-grid">
+  <form class="co-main" id="co" novalidate>
+    <fieldset class="co-p" data-p="0"><legend>{h2("Choose a night")}</legend><div class="co-nights">{nights}</div>
+      <label class="chk" style="margin-top:20px"><input type="checkbox" id="lottery"><span>I’m an East Goshen resident: enter the free-ticket lottery (50 per night)</span></label></fieldset>
+    <fieldset class="co-p" data-p="1" hidden><legend>{h2("Choose seats")}</legend>
+      <div class="co-seat"><div class="co-map" role="group" aria-label="Seating map"><div class="stage-bar">Stage</div><div class="cabs">{cabanas}</div>
+        <button type="button" class="lawn" aria-pressed="true">Lawn · general admission<small>Bring a blanket or low chair</small></button></div>
+      <div class="legend"><span><i class="sw0"></i>Available</span><span><i class="sw1"></i>Selected</span><span><i class="sw2"></i>Taken</span></div>
+      <p><small>VIP Cabanas seat 4–6 people: $446.00 weekday, $667.09 weekend. Lawn tickets are chosen in the next step.</small></p></div></fieldset>
+    <fieldset class="co-p" data-p="2" hidden><legend>{h2("Lawn tickets")}</legend><div class="co-tixl">{tix}</div><p class="co-err" hidden role="alert">Add at least one ticket or a cabana.</p></fieldset>
+    <fieldset class="co-p" data-p="3" hidden><legend>{h2("Your details")}</legend>
+      <div class="row2">{fld("First name", req=True, auto="given-name")}{fld("Last name", req=True, auto="family-name")}</div>
+      <div class="row2">{fld("Email", "email", True, auto="email")}{fld("Phone", "tel", auto="tel")}</div>
+      {fld("ZIP code", req=True, auto="postal-code")}
+      <label class="chk"><input type="checkbox"><span>Send me the newsletter</span></label></fieldset>
+    <fieldset class="co-p" data-p="4" hidden><legend>{h2("Payment")}</legend>
+      <div class="co-pay"><button type="button" class="btn timber wallet">Apple Pay</button><button type="button" class="btn timber wallet">Google Pay</button></div>
+      <p class="co-or"><span>or pay by card</span></p>
+      {fld("Name on card", req=True, auto="cc-name")}{fld("Card number", req=True, auto="cc-number")}
+      <div class="row2">{fld("Expiry (MM/YY)", req=True, auto="cc-exp")}{fld("Security code", req=True, auto="cc-csc")}</div>
+      <label class="chk"><input type="checkbox" required><span>I accept the weather policy: no refund if my ticket can move to another night that week; 50% refund otherwise.</span></label>
+      <p><small>{ico("shield")} Secure payment processed inside this page by the ticketing platform (TBD). No redirect.</small></p></fieldset>
+    <div class="co-p co-done" data-p="5" hidden><span class="co-ok">{ico("check")}</span>{h2("You’re going!")}<p>Order <b id="co-no">SGS-27-0000</b> · tickets sent to your email.</p>
+      <div class="co-qr" aria-label="Ticket QR code"></div>
+      <div class="btns">{btn("Add to Apple Wallet", "#", "timber", "phone")}{btn("Add to Google Wallet", "#", "timber", "phone")}{btn("Day Guide PDF", "#", "", "dl")}</div></div>
+    <div class="co-nav"><button type="button" class="btn ghost" id="co-back" hidden>Back</button><button type="button" class="btn" id="co-next">Continue</button></div>
+  </form>
+  <aside class="co-sum" aria-live="polite"><h3>Order summary</h3><p class="co-hold">Seats held for <b id="co-timer">10:00</b></p>
+    <dl id="co-lines"><div><dt>Night</dt><dd>—</dd></div></dl>
+    <div class="co-tot"><span>Fees</span><b id="co-fee">$0.00</b></div><div class="co-tot big"><span>Total</span><b id="co-total">$0.00</b></div>
+    <p><small>Exchanges pending availability; upgrade charges may apply. Placeholder prices.</small></p></aside>
+  </div>
+</div></section>
+'''
+    page("checkout.html", "Buy Tickets", body, "SGS on-site checkout: choose a night, VIP cabana or lawn seats, ticket types, details, payment and confirmation with mobile tickets. No outside links.")
+
+def vision():
+    vals = [("users", "Free & affordable", "A blend of free and affordable tickets so the whole community can come."),
+            ("mask", "Local talent", "Local talent on stage and behind the scenes."),
+            ("star" if "star" in _I else "sun", "Stories that last", "Classical plays and storytelling that have stood the test of time."),
+            ("map", "Respect the land", "Treating East Goshen Park with respect and care."),
+            ("hands", "Volunteer for all ages", "Cultural volunteer experiences for every age."),
+            ("phone", "Digital-free zone", "An evening to put the phone away and be present.")]
+    body = f'''
+<section class="hero">{art("forest", "dusk", 130)}<div class="wrap">{crumbs("About", "Vision & Mission")}<h1>Vision &amp; Mission</h1></div></section>
+<section class="band birch"><div class="wrap split"><div class="framed tall fade">{art("trail", "day", 131)}</div><div>{h2("Vision")}
+  <p class="lead">A professional-quality outdoor theater in East Goshen Park: classical plays and storytelling under the trees, for residents of East Goshen, greater West Chester and the Main Line.</p>
+  <p>An annual event that returns each summer and grows with the needs and dreams of East Goshen Township.</p></div></div></section>
+<section class="band forest2"><div class="wrap"><div class="center fade"><p class="quote-xl">“Two productions, seven nights, one park.”</p></div></div></section>
+<section class="band birch2"><div class="wrap split rev"><div class="framed tall fade">{art("stage", "dusk", 132)}</div><div>{h2("Mission")}
+  <p class="lead">Provide free and affordable tickets so a wide range of the community can attend, featuring local talent on stage and behind the scenes, performing theatrical works that have stood the test of time.</p>
+  <p>Contemporary and professional, with a bare black stage, rich lighting, atmospherics, costumes and props: the storytelling and the audience’s imagination do the rest.</p></div></div></section>
+<section class="band birch"><div class="wrap"><div class="head">{h2("What we stand for")}</div><div class="grid g3">{"".join(f'<div class="feat fade"><span class="ic">{ico(i)}</span><b>{t}</b><small>{d}</small></div>' for i, t, d in vals)}</div></div></section>
+{cta_band("dining", "dusk", 136, btn("Get Involved", "get-involved.html", "", "ar") + btn("Our Team", "team.html", "timber", "users"))}
+'''
+    page("vision-mission.html", "Vision & Mission", body, "SGS Vision and Mission: professional outdoor theater in East Goshen Park, free and affordable tickets, local talent, respect for the land, digital-free evenings.")
+
+MORE = MORE + (checkout, vision)

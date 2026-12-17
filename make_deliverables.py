@@ -34,9 +34,10 @@ def inline(html, extra_css="", extra_js=""):
 # ------------------------------------------------------------------ scrolly homepage
 def scrolly_home(home_html):
     import sys; sys.path.insert(0, str(ROOT / "scrolly"))
-    from home_beats import parts
+    from home_beats import parts, WILLOW
     ov, editor, css, js = parts()
-    body = f'''<section id="story" aria-label="Homepage story">
+    body = f'''{WILLOW}
+<section id="story" aria-label="Homepage story">
   <div class="stage"><canvas id="cv" aria-hidden="true"></canvas>
     {ov}
   </div>

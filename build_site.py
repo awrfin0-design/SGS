@@ -80,7 +80,7 @@ def btn(label, href="#", cls="", icon=None, ext=False, attrs=""):
     i = ico(icon) if icon else ""
     return f'<a class="btn {cls}" href="{href}"{t}{attrs}>{i}<span>{escape(label)}</span></a>'
 
-TICKETS = lambda cls="": btn("Buy Tickets", "tickets.html", cls, "ticket")
+TICKETS = lambda cls="": btn("Buy Tickets", "checkout.html", cls, "ticket")
 
 def crumbs(*parts):
     return '<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a>' + "".join(f"<span aria-hidden='true'>/</span><span>{escape(p)}</span>" for p in parts) + "</nav>"
