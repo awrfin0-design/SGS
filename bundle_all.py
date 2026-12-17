@@ -8,7 +8,7 @@ ROOT = Path(__file__).parent
 SITE, DEL = ROOT / "website", ROOT / "deliverables"
 CSS = (SITE / "assets/site.css").read_text()
 SITEJS = (SITE / "assets/site.js").read_text()
-LIVE = ["index", "get-involved", "partners", "about", "vision-mission", "team", "contact", "vote", "tickets", "checkout",
+LIVE = ["index", "get-involved", "partners", "about", "east-goshen", "vision-mission", "team", "contact", "vote", "tickets", "checkout",
         "privacy", "terms", "cookies", "modules", "404"]
 PREVIEW = [("schedule", "Schedule / Calendar"), ("getting-there", "Getting There & Location"), ("dining", "Dining"), ("faqs", "FAQs"),
            ("performances", "Performances"), ("performance-detail", "Performance detail (sub-page)"), ("gallery", "Gallery"), ("press", "Press")]

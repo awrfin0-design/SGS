@@ -26,7 +26,9 @@ SHAPE = {"schedule": "disc", "getting-there": "pin", "tickets": "ticket", "dinin
          "terms": "doc", "cookies": "disc", "modules": "rect", "404": "pin"}
 
 
+AMP = (SITE / "assets/amp3d.js").read_text()
 def inline(html, extra_css="", extra_js=""):
+    html = html.replace('<script src="assets/amp3d.js"></script>', f"<script>{AMP}</script>")
     html = html.replace('<link rel="stylesheet" href="assets/site.css">', f"<style>\n{CSS}\n{extra_css}</style>")
     return html.replace('<script src="assets/site.js"></script>', f"<script>\n{JS}\n</script>" + (f"\n<script>\n{extra_js}\n</script>" if extra_js else ""))
 

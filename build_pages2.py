@@ -530,3 +530,92 @@ def vision():
     page("vision-mission.html", "Vision & Mission", body, "SGS Vision and Mission: professional outdoor theater in East Goshen Park, free and affordable tickets, local talent, respect for the land, digital-free evenings.")
 
 MORE = MORE + (checkout, vision)
+
+# ------------------------------------------------------------ ABOUT + EAST GOSHEN (deck content, 3D amphitheater)
+def _feats(items, cols="g3"):
+    return f'<div class="grid {cols}">' + "".join(f'<div class="feat fade"><span class="ic">{ico(i)}</span><b>{t}</b><small>{d}</small></div>' for i, t, d in items) + "</div>"
+
+def about():
+    prog = [("mask", "Two shows, one season", "Two productions rotate across the week: one family friendly, one for mature audiences."),
+            ("star" if "star" in _I else "sun", "Classics, made current", "Plays that have stood the test of time, with the option to contemporize the setting."),
+            ("users", "Storytellers each night", "A different storyteller opens each evening before the play.")]
+    design = [("moon" if "moon" in _I else "sun", "A bare black stage", "An all-black set with interchangeable pieces lets the words and the audience's imagination lead."),
+              ("sun", "Light & atmosphere", "The budget goes where it shows: lighting, low fog and textured light."),
+              ("leaf", "Costumes & props", "Premium costumes and props carry the period and the place.")]
+    how = [("users", "Bring a blanket", "Lawn seating on picnic blankets and low lawn chairs, with VIP cabanas beside the stage."),
+           ("phone", "Digital-free evening", "Phones away: the show is the screen."),
+           ("leaf", "Contemporary, not costume-party", "A professional, contemporary feel. Soft-pack water welcome; beer and wine by purchase only.")]
+    body = f'''
+<section class="hero">{art("forest", "dusk", 490)}<div class="wrap">{crumbs("About")}<h1>About</h1></div></section>
+<section class="band birch"><div class="wrap split"><div>{h2("Theater in the park")}
+  <p class="lead">A professional outdoor theater season in East Goshen Park: seven nights each July, two plays, a storyteller every evening.</p>
+  {btn("East Goshen & the amphitheater", "east-goshen.html", "", "pin")}</div><div class="framed tall fade">{art("stage", "dusk", 491)}</div></div></section>
+<section class="band birch2" id="programming"><div class="wrap"><div class="head">{h2("Programming")}</div>{_feats(prog)}</div></section>
+<section class="band wood-d" id="design"><div class="wrap"><div class="head">{h2("Design")}</div>{_feats(design)}</div></section>
+<section class="band birch" id="how-it-works"><div class="wrap"><div class="head">{h2("How an evening works")}</div>{_feats(how)}
+  <div class="btns">{btn("Getting There", "getting-there.html", "timber", "pin")}{btn("FAQs", "faqs.html", "timber", "ar")}</div></div></section>
+<section class="band birch2"><div class="wrap"><div class="grid g3">{"".join(f'<a class="card fade" href="{h}">{art("stage", "dusk", 493 + k)}<div class="bd"><h3>{t}</h3><span class="btn sm timber" aria-hidden="true"><span>Open</span></span></div></a>' for k, (t, h) in enumerate([("East Goshen", "east-goshen.html"), ("Vision & Mission", "vision-mission.html"), ("Our Team", "team.html")]))}</div></div></section>
+{cta_band("forest", "dusk", 499, TICKETS() + btn("Contact Us", "contact.html", "timber", "mail"))}
+'''
+    page("about.html", "About", body, "About SGS: theater in East Goshen Park, programming (two rotating plays), design (bare black stage, light and atmosphere), how an evening works.")
+
+GROUND_PLAN = '''<svg class="gplan" viewBox="0 0 600 420" role="img" aria-label="Ground plan of the amphitheater site">
+<rect width="600" height="420" fill="#eef1e6"/>
+<path d="M120 90 Q300 20 480 90 L520 330 Q300 400 80 330Z" fill="#cfe0b8" stroke="#8aa36b"/>
+<g fill="#5f7f45">''' + "".join(f'<circle cx="{300+230*__import__("math").cos(a/20*6.283)}" cy="{220+175*__import__("math").sin(a/20*6.283)}" r="13"/>' for a in range(20) if not 3 < a < 7) + '''</g>
+<rect x="240" y="60" width="120" height="46" rx="4" fill="#222"/><text x="300" y="88" fill="#fff" font-size="12" text-anchor="middle">1 Stage (SAM 450)</text>
+<g fill="#fff" stroke="#999">''' + "".join(f'<rect x="{x}" y="70" width="22" height="22" rx="11"/>' for x in (190, 214, 364, 388)) + '''</g>
+<text x="210" y="62" font-size="10" text-anchor="middle">2 Cabanas</text><text x="400" y="62" font-size="10" text-anchor="middle">2 Cabanas</text>
+<text x="300" y="215" font-size="13" text-anchor="middle" fill="#3d5a2a">3 Lawn bowl</text>
+<path d="M60 395 L560 395" stroke="#c44" stroke-width="5" stroke-dasharray="10 6"/><text x="300" y="386" font-size="10" text-anchor="middle" fill="#c44">Fire lane</text>
+<g font-size="10"><rect x="30" y="300" width="70" height="40" fill="#fff" stroke="#777"/><text x="65" y="324" text-anchor="middle">4 Entry</text>
+<rect x="500" y="290" width="80" height="50" fill="#fff" stroke="#777"/><text x="540" y="318" text-anchor="middle">5 Food Village</text>
+<rect x="520" y="200" width="60" height="34" fill="#fff" stroke="#777"/><text x="550" y="221" text-anchor="middle">6 Restrooms</text>
+<rect x="20" y="190" width="70" height="34" fill="#fff" stroke="#777"/><text x="55" y="211" text-anchor="middle">7 ADA parking</text>
+<rect x="420" y="18" width="150" height="30" fill="#fff" stroke="#777"/><text x="495" y="37" text-anchor="middle">8 Staff &amp; cast (fenced)</text></g>
+<path d="M300 300 l0 -18 m-6 6 l6 -6 6 6" stroke="#333" fill="none"/></svg>'''
+
+def east_goshen():
+    partner = [("hands", "Free & affordable", "Free and affordable programming, with a potential East Goshen resident discount."),
+               ("users", "Local jobs & volunteers", "Volunteer roles for all ages; skilled locals can audition or apply for paid positions."),
+               ("star" if "star" in _I else "sun", "Revenue for the Township", "Additional revenue that scales only as far as the Township wishes."),
+               ("leaf", "Non-profit partnership", "East Goshen's non-profit status supports grants, donations, in-kind sponsors and tax-exempt purchases."),
+               ("map", "Permits", "Permit discounts to be determined with the Township."),
+               ("mail", "Co-promotion", "Exclusive co-promotion that builds the park's and the theater's presence online.")]
+    arrive = [("Bag check", "Licensed, non-armed security with bag check and magnetometer."), ("Scan & wristband", "Gated QR check-in, ID check and 21+ / under-21 wristbands."),
+              ("Settle in", "Ushers guide you to the lawn or your cabana; cooling tent and Food Village nearby."), ("Weather", "Professionally monitored; winds of 35 mph or more stop the show.")]
+    body = f'''
+<section class="hero">{art("meadow", "dusk", 600)}<div class="wrap">{crumbs("About", "East Goshen")}<h1>East Goshen</h1></div></section>
+<section class="band birch" id="east-goshen"><div class="wrap split"><div>{h2("A theater in the park")}
+  <p class="lead">Sycamore Grove performs in the amphitheater at East Goshen Park, in partnership with East Goshen Township.</p>
+  <div class="btns">{btn("East Goshen Township", "#", "timber", "ar")}{btn("Getting There", "getting-there.html", "timber", "pin")}</div></div><div class="framed tall fade">{art("trail", "day", 601)}</div></div></section>
+<section class="band wood-d" id="amphitheater"><div class="wrap">
+  <div class="head">{h2("See our Amphitheater")}</div>
+  <div class="amp3d" tabindex="0" aria-label="Interactive 3D model of the amphitheater">
+    <div class="amp3d-view"></div><div class="amp3d-labels" hidden></div><p class="amp3d-status">Loading 3D…</p>
+    <div class="amp3d-bar">
+      <div class="seg" role="group" aria-label="View"><button type="button" data-view="perch" aria-pressed="true">Lookout</button><button type="button" data-view="inside" aria-pressed="false">Go inside</button><button type="button" data-view="stage" aria-pressed="false">From the stage</button><button type="button" data-view="map" aria-pressed="false">Map</button></div>
+      <div class="seg" role="group" aria-label="Time"><button type="button" data-time="dusk" aria-pressed="true">8 PM</button><button type="button" data-time="night" aria-pressed="false">8:30 PM</button></div>
+      <button type="button" class="ib" data-music aria-pressed="false">♪ Music</button><button type="button" class="ib" data-expand>⤢ Expand</button>
+    </div>
+    <div class="amp3d-walk" aria-label="Walk"><button type="button" data-walk="w">▲</button><button type="button" data-walk="a">◀</button><button type="button" data-walk="s">▼</button><button type="button" data-walk="d">▶</button></div>
+    <p class="amp3d-hint">Drag to look around · WASD or arrows to walk</p>
+  </div>
+  <p class="amp3d-credit"><small>Wireframe model. Lights, lamps, tables and shrubs: Poly Haven (CC0). Music is generated live in your browser.</small></p>
+</div></section>
+<section class="band birch2" id="location"><div class="wrap"><div class="head">{h2("Location")}</div><div class="grid g2">
+  <div class="feat fade"><span class="ic">{ico("pin")}</span><b>Amphitheater · Blue Stage</b><small>Main venue. Power tie-in and restrooms nearby, parking for up to 648 guests, and the sun sets behind the stage at showtime.</small></div>
+  <div class="feat fade"><span class="ic">{ico("leaf")}</span><b>Sycamore Grove · Green Stage</b><small>Second stage, opened only if a night sells past 648. Needs a generator, portable restrooms, crosswalk support and extra parking.</small></div>
+</div></div></section>
+<section class="band birch" id="site-plan"><div class="wrap split"><div>{h2("Site plan")}
+  <ol class="keylist"><li>Stage</li><li>VIP cabanas</li><li>Lawn bowl</li><li>Entry · bag check · box office</li><li>Food Village</li><li>Restrooms</li><li>Accessible parking & drop-off</li><li>Staff & cast (privacy fence)</li></ol>
+  {btn("Day Guides", "schedule.html", "timber", "ar")}</div><div class="fade">{GROUND_PLAN}</div></div></section>
+<section class="band wood-d" id="arrival"><div class="wrap"><div class="head">{h2("Arrival, step by step")}</div><div class="grid g4">{"".join(f'<div class="stat fade"><b class="n">{k+1}</b><b>{t}</b><small>{d}</small></div>' for k, (t, d) in enumerate(arrive))}</div></div></section>
+<section class="band birch2" id="partnership"><div class="wrap"><div class="head">{h2("Township partnership")}</div>{_feats(partner)}
+  <div class="btns">{btn("Partners & Supporters", "partners.html", "timber", "ar")}</div></div></section>
+{cta_band("stage", "dusk", 609, TICKETS() + btn("About", "about.html", "timber", "ar"))}
+<script src="assets/amp3d.js"></script>
+'''
+    page("east-goshen.html", "East Goshen", body, "East Goshen Park: interactive 3D amphitheater (lookout, walk inside, stage view, map, dusk/night, ambient music), location, site plan, arrival steps and the Township partnership.")
+
+MORE = tuple(about if f.__name__ == "about" else f for f in MORE) + (east_goshen,)

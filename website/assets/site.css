@@ -635,3 +635,28 @@ svg .nrth path{fill:#0a0a0a}svg .nrth text{font:700 11px Inter,sans-serif;text-a
 .lead{font-size:20px;line-height:1.55}.quote-xl{font-size:clamp(26px,3.4vw,44px);font-weight:800;letter-spacing:-.01em}
 @media (max-width:900px){.co-grid{grid-template-columns:1fr}.co-sum{position:static}.co-nights{grid-template-columns:repeat(4,1fr)}.cabs{grid-template-columns:repeat(5,1fr)}}
 #co{scroll-margin-top:calc(var(--hdr) + 110px)}
+
+/* East Goshen: 3D amphitheater */
+.amp3d{position:relative;height:min(78vh,720px);border-radius:14px;overflow:hidden;background:#0d140f;outline:none}
+.amp3d.max{position:fixed;inset:0;height:100vh;border-radius:0;z-index:200}
+.amp3d-view,.amp3d-view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.amp3d.walking .amp3d-view{cursor:grab}
+.amp3d-status{position:absolute;inset:0;display:grid;place-items:center;color:#fff;margin:0;pointer-events:none;font-size:14px;opacity:.85}
+.amp3d-status:empty{display:none}
+.amp3d-labels{position:absolute;inset:0;pointer-events:none}
+.amp3d-labels span{position:absolute;left:0;top:0;background:#fff;color:#111;font:600 12px/1 system-ui,sans-serif;padding:5px 8px;border-radius:99px;white-space:nowrap;box-shadow:0 2px 8px #0005;transition:opacity .2s}
+.amp3d-bar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.amp3d-bar .seg{display:flex;background:#000a;backdrop-filter:blur(6px);border-radius:99px;padding:3px}
+.amp3d-bar button{all:unset;cursor:pointer;color:#fff;font:600 13px/1 system-ui,sans-serif;padding:9px 13px;border-radius:99px}
+.amp3d-bar button[aria-pressed=true]{background:#fff;color:#111}
+.amp3d-bar .ib{background:#000a;backdrop-filter:blur(6px)}
+.amp3d-bar button:focus-visible{outline:2px solid #fff}
+.amp3d-walk{position:absolute;right:14px;bottom:64px;display:none;grid-template:repeat(2,40px)/repeat(3,40px);gap:4px}
+.amp3d.walking .amp3d-walk{display:grid}
+.amp3d-walk button{all:unset;display:grid;place-items:center;background:#000a;color:#fff;border-radius:8px;cursor:pointer}
+.amp3d-walk [data-walk=w]{grid-column:2}.amp3d-walk [data-walk=a]{grid-row:2;grid-column:1}.amp3d-walk [data-walk=s]{grid-row:2;grid-column:2}.amp3d-walk [data-walk=d]{grid-row:2;grid-column:3}
+.amp3d-hint{position:absolute;top:12px;left:12px;margin:0;color:#fff;font-size:12px;background:#0008;padding:6px 10px;border-radius:99px;display:none}
+.amp3d.walking .amp3d-hint{display:block}
+.amp3d-credit{opacity:.7;margin-top:10px}
+.gplan{width:100%;height:auto;border-radius:12px;font-family:system-ui,sans-serif}
+.keylist{padding-left:1.3em;columns:2;gap:2em}.keylist li{margin:.25em 0}

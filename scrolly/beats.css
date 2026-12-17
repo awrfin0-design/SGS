@@ -119,10 +119,13 @@ body.away .scrub,body.nostory .scrub,body.nostory .bed{opacity:0;pointer-events:
 #story .pfull .pdots button.on{background:currentColor;transform:scale(1.35)}
 @media (max-width:700px){#story .ps{flex-basis:calc(100vw - 44px)}#story .pf-top{top:68px}#story .pf-top b{display:none}}
 /* willow-branch curtain intro */
-#willow{position:relative;height:190vh;background:#0d0d0d}
+#willow{position:relative;height:200vh;background:#0d1210}
 #willow .w-stage{position:sticky;top:var(--hdr);height:calc(100vh - var(--hdr));overflow:hidden}
 #willow canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
-#willow .w-ui{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#fff;pointer-events:none}
-#willow .w-ui button{pointer-events:auto;background:transparent;color:#fff;border:1.5px solid #fff;border-radius:999px;padding:14px 30px;font:700 14px/1 inherit;font-family:inherit;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(3px);transition:background .3s,color .3s}
-#willow .w-ui button:hover{background:#fff;color:#0a0a0a}
-#willow .w-ui small{display:block;margin-top:14px;opacity:.6;letter-spacing:.1em}
+#willow .w-ui{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#efe6d2;pointer-events:none}
+#willow .w-ui button{pointer-events:auto;background:rgba(10,14,12,.35);backdrop-filter:blur(4px);color:#efe6d2;border:1.5px solid #efe6d2;border-radius:999px;padding:15px 34px;font:700 14px/1 inherit;font-family:inherit;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(6px);transition:background .3s,color .3s,transform .3s}
+#willow .w-ui button:hover{background:#efe6d2;color:#111;transform:scale(1.04)}
+#willow .w-ui small{display:block;margin-top:14px;font-weight:600;letter-spacing:.08em;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+#willow .w-snd{position:absolute;right:20px;bottom:20px;z-index:2;background:rgba(10,14,12,.45);border:1.5px solid #efe6d2;color:#efe6d2;border-radius:999px;padding:9px 16px 9px 34px;font:700 13px system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+#willow .w-snd::before{content:"";position:absolute;left:14px;top:50%;width:12px;height:12px;margin-top:-6px;background:currentColor;clip-path:polygon(0 30%,35% 30%,75% 0,75% 100%,35% 70%,0 70%)}
+#willow .w-snd[aria-pressed=true]{background:#efe6d2;color:#111}

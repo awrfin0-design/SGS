@@ -12,7 +12,7 @@ NIGHTS = [("Mon", "July 12", "Story A", "Family"), ("Tue", "July 13", "Story B",
           ("Sun", "July 18", "Story A", "Family")]
 EXPLORE = [("Performances", "performances.html", 0), ("Food &amp; Beverage", "dining.html", 0), ("Get Involved", "get-involved.html", 1),
            ("Vision &amp; Mission", "vision-mission.html", 1), ("Our Team", "team.html", 1), ("Partners &amp; Supporters", "partners.html", 1),
-           ("East Goshen", "about.html#east-goshen", 1), ("Gallery", "gallery.html", 0), ("Press", "press.html", 0)]
+           ("East Goshen", "east-goshen.html", 1), ("Gallery", "gallery.html", 0), ("Press", "press.html", 0)]
 PAL = [  # sky top, sky bottom, sun, hill far, hill mid, hill near, ink, name
     ("#ffcf9e", "#ff8a6b", "#fff3c4", "#e0705c", "#c4524a", "#8f3a3d", "#2a0f12", "Coral dawn"),
     ("#120b3a", "#4b2a8c", "#e9e4ff", "#3a2478", "#2a1a5c", "#160d36", "#f1ecff", "Violet night"),
@@ -131,5 +131,6 @@ def parts():
 
 WILLOW = '''<section id="willow" aria-label="Intro: willow curtain">
   <div class="w-stage"><canvas id="wcv" aria-hidden="true"></canvas>
-    <div class="w-ui"><button type="button" id="wEnter">Enter</button><small>or scroll to part the willows</small></div></div>
+    <div class="w-ui"><button type="button" id="wEnter">Enter</button><small>or scroll to part the willows</small></div>
+    <button type="button" class="w-snd" id="wSound" aria-pressed="false">Sound off</button></div>
 </section>'''
