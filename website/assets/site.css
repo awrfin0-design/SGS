@@ -665,3 +665,14 @@ svg .nrth path{fill:#0a0a0a}svg .nrth text{font:700 11px Inter,sans-serif;text-a
 .keylist{padding-left:1.3em;columns:2;gap:2em}.keylist li{margin:.25em 0}
 .hdr .cta{transition:opacity .3s,transform .3s}
 body.ftr-tix .hdr .cta{opacity:0;transform:translateY(-6px);pointer-events:none}
+
+/* ambient life on inner pages */
+.fx-leaves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero .wrap,.page-title .wrap{position:relative;z-index:1}
+.framed>.art{will-change:transform}
+.card,.feat,.stat{will-change:transform}
+.btn{transition:translate .25s var(--ease),transform .25s var(--ease),background .25s,color .25s,box-shadow .25s}
+.fx-prog{position:fixed;left:0;right:0;top:0;height:3px;background:currentColor;color:#fff;transform:scaleX(0);transform-origin:0 50%;z-index:100;pointer-events:none;mix-blend-mode:difference;transition:opacity .3s}
+.fx-cur{position:fixed;left:0;top:0;width:30px;height:30px;border:1.5px solid #fff;border-radius:50%;pointer-events:none;z-index:300;mix-blend-mode:difference;opacity:0;transition:opacity .3s,width .25s,height .25s,background .25s}
+.fx-cur.on{opacity:.85}.fx-cur.big{width:52px;height:52px}
+@media (pointer:coarse){.fx-cur{display:none}}

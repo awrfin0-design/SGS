@@ -80,7 +80,7 @@ def overlay():
   <div class="b c" data-b="teaser" style="left:620px;top:640px"><p class="kick">Something is stirring . . .</p></div>
 
   <div class="b c" data-b="coming" style="left:620px;top:600px;width:820px;text-align:center">
-    <h2 class="h">Performances Coming in July 2027</h2>
+    <h2 class="h" data-blow>Performances Coming in July 2027</h2>
     <p class="sub">Sign up for our newsletter to ensure you don’t miss any announcements regarding schedule &amp; purchasing tickets.</p>
     <div class="row" style="justify-content:center;margin-top:22px"><a class="btn" href="#" data-go="newsletter">Join the newsletter</a></div>
   </div>
@@ -129,9 +129,8 @@ EDITOR = '''<aside class="bed" id="bed" aria-label="Beat editor">
 def parts():
     return (overlay(), EDITOR, (HERE / "beats.css").read_text(), (HERE / "beats.js").read_text() + "\n" + (HERE / "waltz.js").read_text() + "\n" + (HERE / "willow.js").read_text())
 
-WILLOW = '''<section id="willow" aria-label="Intro: willow curtain">
+WILLOW = '''<div id="world">
   <div class="w-stage"><canvas id="wcv" aria-hidden="true"></canvas>
     <div class="w-ui"><button type="button" id="wEnter">Enter</button><small>or scroll to part the willows</small></div>
-    <div class="w-kick" id="wKick"></div>
-    <button type="button" class="w-snd" id="wSound" aria-pressed="false">Sound off</button></div>
-</section>'''
+    <div class="w-kick" id="wKick"></div></div>
+  <section id="willow" aria-label="Intro: willow curtain"></section>'''

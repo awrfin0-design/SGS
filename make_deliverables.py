@@ -44,6 +44,7 @@ def scrolly_home(home_html):
     {ov}
   </div>
 </section>
+</div>
 <aside class="scrub" id="scrub" aria-label="Story beats"></aside>
 {editor}'''
     html = re.sub(r'<main id="main">.*</main>', lambda m: f'<main id="main">\n{body}\n</main>', home_html, flags=re.S)

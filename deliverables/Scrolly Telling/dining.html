@@ -674,6 +674,17 @@ svg .nrth path{fill:#0a0a0a}svg .nrth text{font:700 11px Inter,sans-serif;text-a
 .hdr .cta{transition:opacity .3s,transform .3s}
 body.ftr-tix .hdr .cta{opacity:0;transform:translateY(-6px);pointer-events:none}
 
+/* ambient life on inner pages */
+.fx-leaves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero .wrap,.page-title .wrap{position:relative;z-index:1}
+.framed>.art{will-change:transform}
+.card,.feat,.stat{will-change:transform}
+.btn{transition:translate .25s var(--ease),transform .25s var(--ease),background .25s,color .25s,box-shadow .25s}
+.fx-prog{position:fixed;left:0;right:0;top:0;height:3px;background:currentColor;color:#fff;transform:scaleX(0);transform-origin:0 50%;z-index:100;pointer-events:none;mix-blend-mode:difference;transition:opacity .3s}
+.fx-cur{position:fixed;left:0;top:0;width:30px;height:30px;border:1.5px solid #fff;border-radius:50%;pointer-events:none;z-index:300;mix-blend-mode:difference;opacity:0;transition:opacity .3s,width .25s,height .25s,background .25s}
+.fx-cur.on{opacity:.85}.fx-cur.big{width:52px;height:52px}
+@media (pointer:coarse){.fx-cur{display:none}}
+
 </style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -1060,6 +1071,47 @@ total();})();
 /* When the footer's own Buy Tickets button is on screen, the header one steps aside (no duplicate pair) */
 (function(){const t=document.querySelector(".ftr .tix"),h=document.querySelector(".hdr .cta");if(!t||!h||!("IntersectionObserver" in window))return;
   new IntersectionObserver(([e])=>document.body.classList.toggle("ftr-tix",e.isIntersecting),{rootMargin:"-80px 0px 0px 0px"}).observe(t)})();
+
+/* ===== Ambient life for the inner pages (home has its own choreography) ===== */
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const fine=matchMedia("(pointer:fine)").matches,isHome=()=>{const s=document.getElementById("story");return !!(s&&s.offsetParent)};
+  /* 1 · drifting leaves and petals in every page hero, nudged away by the pointer */
+  document.querySelectorAll(".hero,.page-title").forEach(h=>{if(getComputedStyle(h).position==="static")h.style.position="relative";
+    const cv=document.createElement("canvas");cv.className="fx-leaves";cv.setAttribute("aria-hidden","true");h.appendChild(cv);const c=cv.getContext("2d");
+    let W=0,H=0,dpr=1,raf=0,mx=-999,my=-999,P=[],ink="255,255,255";
+    const mk=(k)=>({x:Math.random(),y:Math.random(),s:7+Math.random()*13,r:Math.random()*6.28,vr:(Math.random()-.5)*.02,vy:.0004+Math.random()*.0007,ph:Math.random()*6,petal:Math.random()<.35,ox:0,oy:0});
+    const size=()=>{{const m=getComputedStyle(h).color.match(/\d+/g)||[255,255,255],lum=(.3*m[0]+.59*m[1]+.11*m[2])/255;ink=lum>.55?"255,255,255":"20,20,20"}dpr=Math.min(2,devicePixelRatio||1);W=h.clientWidth;H=h.clientHeight;cv.width=W*dpr;cv.height=H*dpr;if(!P.length)P=Array.from({length:Math.round(Math.min(34,Math.max(14,W/48)))},mk)};
+    h.addEventListener("pointermove",e=>{const r=h.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});h.addEventListener("pointerleave",()=>{mx=-999});
+    function draw(t){raf=requestAnimationFrame(draw);if(!W)return;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+      P.forEach(q=>{q.ph+=.012;q.y+=q.vy;q.x+=Math.sin(q.ph)*.0004+.00018;q.r+=q.vr+Math.sin(q.ph*.7)*.004;if(q.y>1.06||q.x>1.06){q.y=-.06;q.x=Math.random()}
+        const px=q.x*W,py=q.y*H,dx=px-mx,dy=py-my,d=Math.hypot(dx,dy);if(d<130){const f=(1-d/130)*3;q.ox+=dx/d*f;q.oy+=dy/d*f}q.ox*=.94;q.oy*=.94;
+        c.save();c.translate(px+q.ox,py+q.oy);c.rotate(q.r);c.scale(1,.4+.6*Math.abs(Math.sin(q.ph*.8)));c.fillStyle=`rgba(${ink},.16)`;c.strokeStyle=`rgba(${ink},.45)`;c.lineWidth=1;
+        c.beginPath();if(q.petal){c.ellipse(0,0,q.s*.5,q.s*.32,0,0,7)}else{c.moveTo(-q.s,0);c.quadraticCurveTo(0,-q.s*.55,q.s,0);c.quadraticCurveTo(0,q.s*.55,-q.s,0)}c.fill();c.stroke();
+        if(!q.petal){c.beginPath();c.moveTo(-q.s,0);c.lineTo(q.s*.8,0);c.stroke()}c.restore()})}
+    new IntersectionObserver(([e])=>{if(e.isIntersecting){size();cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}else cancelAnimationFrame(raf)}).observe(h);addEventListener("resize",size)});
+  /* 2 · cards lean toward the pointer, buttons pull gently toward it */
+  if(fine){let cur=null;
+    const lean=(e)=>{const el=e.target.closest&&e.target.closest(".card,.feat,.stat");if(cur&&cur!==el){cur.style.transform="";cur=null}if(!el||isHome())return;cur=el;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      el.style.transform=`perspective(900px) translateY(-5px) rotateX(${(-y*6).toFixed(2)}deg) rotateY(${(x*8).toFixed(2)}deg)`};
+    document.addEventListener("pointermove",lean,{passive:true});document.addEventListener("pointerleave",()=>{if(cur){cur.style.transform="";cur=null}});
+    let mb=null;document.addEventListener("pointermove",e=>{const b=e.target.closest&&e.target.closest(".btn,.snd-g");if(mb&&mb!==b){mb.style.translate="";mb=null}if(!b||isHome()&&!b.classList.contains("snd-g"))return;mb=b;const r=b.getBoundingClientRect();
+      b.style.translate=`${Math.max(-7,Math.min(7,(e.clientX-r.left-r.width/2)*.16)).toFixed(1)}px ${Math.max(-5,Math.min(5,(e.clientY-r.top-r.height/2)*.22)).toFixed(1)}px`},{passive:true});
+    /* soft ring that follows the pointer */
+    const ring=document.createElement("div");ring.className="fx-cur";ring.setAttribute("aria-hidden","true");document.body.appendChild(ring);let rx=0,ry=0,tx=0,ty=0,on=false;
+    addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;ring.style.display=isHome()?"none":"";if(!on){on=true;ring.classList.add("on");rx=tx;ry=ty}ring.classList.toggle("big",!!(e.target.closest&&e.target.closest("a,button,.card,.feat,input,summary,label")))},{passive:true});
+    document.addEventListener("pointerleave",()=>{on=false;ring.classList.remove("on")});
+    (function loop(){requestAnimationFrame(loop);rx+=(tx-rx)*.2;ry+=(ty-ry)*.2;ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`})()}
+  /* 3 · reading progress, image parallax, count-up numbers */
+  const bar=document.createElement("div");bar.className="fx-prog";bar.setAttribute("aria-hidden","true");document.body.appendChild(bar);
+  const fr=new Set();
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?fr.add(e.target):fr.delete(e.target)),{rootMargin:"120px"});document.querySelectorAll(".framed>.art").forEach(a=>io.observe(a));
+  let tk=0;const upd=()=>{tk=0;const h=document.documentElement,max=h.scrollHeight-innerHeight;bar.style.transform=`scaleX(${max>0?Math.min(1,scrollY/max):0})`;bar.style.opacity=isHome()?0:1;
+    fr.forEach(a=>{const r=a.parentElement.getBoundingClientRect(),k=((r.top+r.height/2)-innerHeight/2)/innerHeight;a.style.transform=`translateY(${(k*-34).toFixed(1)}px) scale(1.14)`})};
+  addEventListener("scroll",()=>{if(!tk)tk=requestAnimationFrame(upd)},{passive:true});addEventListener("hashchange",()=>setTimeout(upd,60));upd();
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,n=+el.dataset.n,t0=performance.now();(function step(t){const k=Math.min(1,(t-t0)/1100),v=1-Math.pow(1-k,3);el.textContent=Math.round(n*v);if(k<1)requestAnimationFrame(step)})(t0)}),{threshold:.6});
+  document.querySelectorAll(".stat .n").forEach(el=>{const tx=el.textContent.trim();if(/^\d{1,4}$/.test(tx)){el.dataset.n=tx;el.textContent="0";cio.observe(el)}});
+})();
 
 </script>
 </body></html>

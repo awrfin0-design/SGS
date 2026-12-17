@@ -48,6 +48,8 @@ const story=document.getElementById("story"),stage=story.querySelector(".stage")
 const slotEl=document.querySelector(".hdr .logo"),scrub=document.getElementById("scrub"),bed=document.getElementById("bed");
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const blocks=[...story.querySelectorAll(".b")];
+document.querySelectorAll("[data-blow]").forEach(h=>{const txt=h.textContent;h.setAttribute("aria-label",txt);let i=0;
+  h.innerHTML=txt.split(" ").map(w=>`<span class="bw" aria-hidden="true">${[...w].map(ch=>{i++;return`<span class="ch" style="--i:${i};--r:${(Math.sin(i*7.3)*70).toFixed(0)}deg;--y:${(Math.sin(i*2.1)*110).toFixed(0)}px">${ch}</span>`}).join("")}</span>`).join(" ")});
 let seq=[],N=1,cur=0,W=0,H=0,dpr=1;
 function apply(){
   cfg.order=["teaser",...cfg.order.filter(b=>b!=="teaser")];cfg.hide=cfg.hide.filter(b=>b!=="teaser");
@@ -77,35 +79,20 @@ const LEAF=(()=>{const C=[0,.35],pcs=LOBES.map(([th,L,w])=>{const t=th*Math.PI/1
 function render(t,slot,time){
   const s=Math.min(W/DW,H/DH),ox=(W-DW*s)/2,oy=(H-DH*s)/2,c=cx;
   const i=Math.min(N-1,Math.floor(t)),f=t-i,st=i>=N-1?mix(S[seq[N-1]],S[seq[N-1]],0):mix(S[seq[i]],S[seq[i+1]],ease(cl((f-.4)/.6))),l=st.l;
-  c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle=gry(sky(l));c.fillRect(0,0,W,H);
+  c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
   c.setTransform(s*dpr,0,0,s*dpr,ox*dpr,oy*dpr);
   const X0=-ox/s-20,X1=(W-ox)/s+20,Y1=(H-oy)/s+20;
-  // sun / moon
-  c.globalAlpha=.9;c.fillStyle=gry(l<.35?.82:sky(l)+.06);c.beginPath();c.arc(980+st.camx*.1,st.sunY,l<.35?40:70,0,7);c.fill();
-  if(l<.35){c.fillStyle=gry(sky(l));c.beginPath();c.arc(996+st.camx*.1,st.sunY-12,36,0,7);c.fill()}
-  c.globalAlpha=1;
-  // hills, three parallax layers
-  [[.12,620,70,.004,1.1],[.25,690,55,.006,2.3],[.4,770,40,.009,4.1]].forEach(([k,base,amp,fq,ph],n)=>{
-    c.fillStyle=gry(cl(sky(l)-k*(.4+.6*l)));c.beginPath();c.moveTo(X0,Y1);
-    for(let x=X0;x<=X1;x+=12){const wx=x-st.camx*(.3+n*.35);c.lineTo(x,base-amp*Math.sin(wx*fq+ph)-amp*.4*Math.sin(wx*fq*2.7+ph*2))}
-    c.lineTo(X1,Y1);c.closePath();c.fill()});
   // panels (the cutouts)
   st.p.forEach(p=>{if(p.a<.01)return;c.globalAlpha=p.a;const x=p.x-p.w/2,y=p.y-p.h/2;
     c.fillStyle=gry(p.g);c.strokeStyle=gry(p.g<.5?p.g+.25:p.g-.25);c.lineWidth=1.5;rr(c,x,y,p.w,p.h,p.r,Math.max(p.r,p.arch*p.w/2));c.fill();c.stroke();
-    if(p.notch>.01){c.fillStyle=gry(sky(l));[x,x+p.w].forEach(nx=>{c.beginPath();c.arc(nx,p.y,22*p.notch,0,7);c.fill()});
+    if(p.notch>.01){c.save();c.globalCompositeOperation="destination-out";c.fillStyle="#000";[x,x+p.w].forEach(nx=>{c.beginPath();c.arc(nx,p.y,22*p.notch,0,7);c.fill()});c.restore();
       c.setLineDash([7,7]);c.strokeStyle=gry(p.g-.3);c.globalAlpha=p.a*p.notch;c.beginPath();c.moveTo(x+p.w-150,y+14);c.lineTo(x+p.w-150,y+p.h-14);c.stroke();c.setLineDash([])}
     if(p.flap>.01){c.globalAlpha=p.a*p.flap;c.strokeStyle=gry(p.g-.35);c.lineWidth=2;c.beginPath();c.moveTo(x+6,y+6);c.lineTo(p.x,p.y-p.h*.02);c.lineTo(x+p.w-6,y+6);c.stroke()}
     if(p.play>.01){c.globalAlpha=p.a*p.play;c.fillStyle=gry(.9);c.beginPath();c.arc(p.x,p.y,44,0,7);c.fill();c.fillStyle=gry(p.g);c.beginPath();c.moveTo(p.x-12,p.y-18);c.lineTo(p.x+20,p.y);c.lineTo(p.x-12,p.y+18);c.closePath();c.fill()}
     c.globalAlpha=1});
-  // curtains
-  if(st.curt<.999){const half=(X1-X0)/2+30,wid=(1-st.curt)*half;c.fillStyle="#0b0b0b";c.fillRect(X0,-20,wid,Y1+40);c.fillRect(X1-wid,-20,wid,Y1+40);
-    c.strokeStyle="rgba(255,255,255,.07)";c.lineWidth=2;for(let k=1;k<6;k++){const a=X0+wid*k/6,b=X1-wid*k/6;c.beginPath();c.moveTo(a,-20);c.lineTo(a,Y1);c.moveTo(b,-20);c.lineTo(b,Y1);c.stroke()}}
-  // first beat melts out of the forest frame: the grey scene fades in over the willow stage
-  const A0=seq[0]==="teaser"?ease(cl((t-.3)/.6)):1;document.body.classList.toggle("fog",A0>=.995);
-  if(A0<1){c.save();c.setTransform(dpr,0,0,dpr,0,0);c.globalCompositeOperation="destination-out";c.globalAlpha=1-A0;c.fillStyle="#000";c.fillRect(0,0,W,H);c.restore()}
-  const hb=document.querySelector(".hdr").getBoundingClientRect().bottom,PIN=A0<1?cl(1-(stage.getBoundingClientRect().top-hb)/(H*.5)):1;
+  const hb=document.querySelector(".hdr").getBoundingClientRect().bottom,PIN=cl(1-(stage.getBoundingClientRect().top-hb)/(H*.5));
   // logo: a sycamore leaf. Its lobes and stem drift in like falling leaves, assemble, then the veins draw; it docks into the header
-  if(st.dock<.985){const d=ease(cl(st.dock)),lx=lerp(st.lx,slot.x,d),ly=lerp(st.ly,slot.y,d),lr=lerp(st.lr,slot.r,d),fa=st.fa,ink=l<.5?"#eef3df":gry(.08),bgc=gry(sky(l)),u=lr*.8;
+  if(st.dock<.985){const d=ease(cl(st.dock)),lx=lerp(st.lx,slot.x,d),ly=lerp(st.ly,slot.y,d),lr=lerp(st.lr,slot.r,d),fa=st.fa,ink="#eef3df",bgc="#1d3a26",u=lr*.8;
     LEAF.forEach((pc,k)=>{const sd=(k*137)%360/57.3,drift=(1-fa)*(330+60*Math.sin(time/900+k)),dx=Math.cos(sd)*drift,dy=Math.sin(sd)*drift*.6+(1-fa)*Math.sin(time/700+k*2)*30,
       rot=(1-fa)*(k%2?1.9:-1.6)+(1-fa)*Math.sin(time/1100+k)*.5+fa*Math.sin(time/1700+k)*.012;
       c.save();c.translate(lx+dx,ly+dy-u*.1);c.rotate(rot);c.scale(u,u);c.globalAlpha=(.5+.5*fa)*PIN;c.fillStyle=ink;c.fill(pc.path);c.restore()});
@@ -172,21 +159,21 @@ function step(ts){if(!playing)return;if(!lastTs)lastTs=ts;const dt=Math.min(64,t
 /* ================= loop ================= */
 function size(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr}
 addEventListener("resize",size);
-let lastBi=-1;
+let lastBi=-1,gustSent=false;
 function frame(time){
   requestAnimationFrame(frame);
   const shown=!!story.offsetParent;document.body.classList.toggle("nostory",!shown);
   if(!shown){slotEl&&slotEl.classList.remove("docked");return}
   if(cv.clientWidth!==W||cv.clientHeight!==H)size();
-  const target=prog();cur=RM?target:lerp(cur,target,.14);if(Math.abs(cur-target)<1e-4)cur=target;
+  const target=prog();cur=RM?target:lerp(cur,target,.14);if(Math.abs(cur-target)<1e-4)cur=target;window.__cur=cur;if(cur>.55&&!gustSent){gustSent=true;document.dispatchEvent(new CustomEvent("sgs:gust"))}if(cur<.3)gustSent=false;
   const cr=cv.getBoundingClientRect(),sr=slotEl?slotEl.getBoundingClientRect():{left:0,top:-80,width:40,height:40},s0=Math.min(W/DW,H/DH),ox0=(W-DW*s0)/2,oy0=(H-DH*s0)/2;
   const slot={x:(sr.left-cr.left+sr.width/2-ox0)/s0,y:(sr.top-cr.top+sr.height/2-oy0)/s0,r:sr.width*.36/s0};
   const o=render(cur,slot,time);
-  ov.style.transform=`translate(${o.ox}px,${o.oy}px) scale(${o.s})`;ov.classList.toggle("dark",o.st.l<.5);
+  ov.style.transform=`translate(${o.ox}px,${o.oy}px) scale(${o.s})`;ov.classList.add("dark");window.__camx=o.st.camx;
   slotEl&&slotEl.classList.toggle("docked",o.st.dock>.98);
   const sb=story.getBoundingClientRect();document.body.classList.toggle("away",sb.bottom<innerHeight*.6||sb.top>innerHeight*.3);
   blocks.forEach(el=>{const k=seq.indexOf(el.dataset.b);if(k<0)return;let v=cur<k?cl((cur-(k-.22))/.22):cl(1-(cur-(k+.42))/.2);if(k===N-1&&cur>=k)v=1;if(k===0&&cur<=0)v=1;
-    el.style.opacity=v;el.style.transform=(el.classList.contains("c")?"translate(-50%,-50%) ":"")+`translateY(${(1-v)*22}px)`;el.classList.toggle("on",v>.6)});
+    el.style.opacity=v;el.style.transform=(el.classList.contains("c")?"translate(-50%,-50%) ":"")+`translateY(${(1-v)*22}px)`;el.classList.toggle("on",v>.6);const bh=el.querySelector("[data-blow]");if(bh)bh.classList.toggle("blow",v>.2)});
   const bi=Math.min(N-1,Math.round(cur));if(bi!==lastBi){lastBi=bi;[...scrub.children].forEach((d,i)=>d.classList.toggle("cur",i===bi));
     [...bedL.children].forEach(li=>li.classList.toggle("now",li.dataset.b===seq[bi]))}
 }

@@ -230,10 +230,11 @@ function boot(root) {
 
   // ---------- music: generative, synthesized in the browser (copyright-free) ----------
   const music = (() => {
-    let A, out, focusG, w, on = false;
+    let A, out, focusG, w, on = false, lastBtn = null;
+    document.addEventListener("sgs:sound", (e) => { if (e.detail && e.detail.on && on) { on = false; out.gain.setTargetAtTime(0, A.currentTime, 0.3); w.stop(); if (lastBtn) { lastBtn.setAttribute("aria-pressed", false); lastBtn.textContent = "Music off"; } } });
     function init() { A = new (window.AudioContext || window.webkitAudioContext)(); out = A.createGain(); out.gain.value = 0; focusG = A.createGain(); focusG.gain.value = 0.55; out.connect(focusG).connect(A.destination); w = window.SGSWaltz(A, out, { bpm: 66, level: 1.3 }); }
     return {
-      toggle(btn) { if (!A) init(); on = !on; A.resume(); out.gain.setTargetAtTime(on ? 0.9 : 0, A.currentTime, 0.8); btn.setAttribute("aria-pressed", on); btn.textContent = on ? "Music on" : "Music off"; if (on) w.start(); else w.stop(); },
+      toggle(btn) { if (!A) init(); lastBtn = btn; on = !on; if (on && window.SGSSound) window.SGSSound.set(false); A.resume(); out.gain.setTargetAtTime(on ? 0.9 : 0, A.currentTime, 0.8); btn.setAttribute("aria-pressed", on); btn.textContent = on ? "Music on" : "Music off"; if (on) w.start(); else w.stop(); },
       focus(v) { if (A) focusG.gain.setTargetAtTime(v, A.currentTime, 1.2); },
       night() {},
       stop() { if (A && on) out.gain.setTargetAtTime(0, A.currentTime, 0.5); },

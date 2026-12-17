@@ -1,7 +1,8 @@
 (()=>{/* Willow curtain intro: verlet-rope branches with leaves and blossoms, falling petals,
 a bee and a small bird, synthesized birdsong. Scroll parts the curtain; scroll speed swings it. */
 const sec=document.getElementById("willow");if(!sec)return;
-const stage=sec.querySelector(".w-stage"),cv=document.getElementById("wcv"),c=cv.getContext("2d"),ui=sec.querySelector(".w-ui"),sndBtn=document.getElementById("wSound");
+const world=document.getElementById("world"),stage=world.querySelector(".w-stage"),cv=document.getElementById("wcv"),c=cv.getContext("2d"),ui=stage.querySelector(".w-ui");
+const sndBtn=document.createElement("button");sndBtn.type="button";sndBtn.id="sndGlobal";sndBtn.className="snd-g";sndBtn.setAttribute("aria-pressed","false");sndBtn.setAttribute("aria-label","Sound");sndBtn.innerHTML="<i></i><span>Sound off</span>";document.body.appendChild(sndBtn);
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,lerp=(a,b,t)=>a+(b-a)*t;
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -39,18 +40,19 @@ const bee={t:0},bird={t:-1,next:2500};
 let gustT=-1e9,gf=0,mvx=0,mvy=0,mx=-1e4,my=0,p=0,pv=0,lastY=scrollY,vel=0,last=0;
 
 /* ---------- audio: synthesized birdsong, breeze ---------- */
-let A=null,master,windG,waltz,soundOn=false,chirpT=0;
-function audioInit(){if(A)return;A=new (window.AudioContext||window.webkitAudioContext)();master=A.createGain();master.gain.value=0;master.connect(A.destination);
+let A=null,master,fxBus,windG,waltz,soundOn=false,chirpT=0;
+function audioInit(){if(A)return;A=new (window.AudioContext||window.webkitAudioContext)();master=A.createGain();master.gain.value=0;master.connect(A.destination);fxBus=A.createGain();fxBus.gain.value=0;fxBus.connect(master);
   const nb=A.createBuffer(1,A.sampleRate*2,A.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-  const ns=A.createBufferSource();ns.buffer=nb;ns.loop=true;const lp=A.createBiquadFilter();lp.type="lowpass";lp.frequency.value=320;windG=A.createGain();windG.gain.value=.018;ns.connect(lp).connect(windG).connect(master);ns.start();
+  const ns=A.createBufferSource();ns.buffer=nb;ns.loop=true;const lp=A.createBiquadFilter();lp.type="lowpass";lp.frequency.value=320;windG=A.createGain();windG.gain.value=.018;ns.connect(lp).connect(windG).connect(fxBus);ns.start();
   waltz=SGSWaltz(A,master,{level:1.4,bpm:70})}
 function chirp(when,f0,f1,dur,vol){const o=A.createOscillator(),g=A.createGain();o.type="sine";o.frequency.setValueAtTime(f0,when);o.frequency.exponentialRampToValueAtTime(f1,when+dur);
-  g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(vol*.45,when+.02);g.gain.exponentialRampToValueAtTime(.0001,when+dur);o.connect(g).connect(master);o.start(when);o.stop(when+dur+.02)}
+  g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(vol*.45,when+.02);g.gain.exponentialRampToValueAtTime(.0001,when+dur);o.connect(g).connect(fxBus);o.start(when);o.stop(when+dur+.02)}
 function song(){const t=A.currentTime+.05,kind=Math.floor(Math.random()*3);
   if(kind===0)for(let i=0;i<4+Math.random()*4;i++)chirp(t+i*.11,3200+Math.random()*900,2200,.08,.12);
   else if(kind===1){chirp(t,2400,4200,.18,.1);chirp(t+.25,4200,2600,.22,.1)}
   else for(let i=0;i<3;i++)chirp(t+i*.16,5000,3600+Math.random()*500,.05,.08)}
-function setSound(on){audioInit();soundOn=on;A.resume();if(on)waltz.start();else waltz.stop();master.gain.setTargetAtTime(on?.9:0,A.currentTime,.4);sndBtn.setAttribute("aria-pressed",on);sndBtn.textContent=on?"Sound on":"Sound off"}
+function setSound(on){audioInit();soundOn=on;A.resume();if(on)waltz.start();else waltz.stop();master.gain.setTargetAtTime(on?.85:0,A.currentTime,.4);sndBtn.setAttribute("aria-pressed",on);sndBtn.lastChild.textContent=on?"Sound on":"Sound off";document.dispatchEvent(new CustomEvent("sgs:sound",{detail:{on}}))}
+window.SGSSound={get on(){return soundOn},set(v){setSound(!!v)}};
 sndBtn.onclick=()=>setSound(!soundOn);
 
 /* ---------- input ---------- */
@@ -60,13 +62,14 @@ const kick=document.getElementById("wKick");let kShown=false,glide=0;
 const txt="Something is stirring . . .";kick.setAttribute("aria-label",txt);
 kick.innerHTML=[...txt].map((ch,i)=>`<span class="ch" aria-hidden="true" style="--i:${i};--r:${(Math.sin(i*7.3)*70).toFixed(0)}deg;--y:${(Math.sin(i*2.1)*110).toFixed(0)}px">${ch===" "?"&nbsp;":ch}</span>`).join("");
 function blow(now){gustT=now;kick.classList.remove("blow");void kick.offsetWidth;kick.classList.add("blow");if(A&&soundOn){windG.gain.setTargetAtTime(.25,A.currentTime,.2);windG.gain.setTargetAtTime(.04,A.currentTime+1.6,.6)}}
-function span(){return Math.max(1,sec.offsetHeight-stage.clientHeight)}
+function span(){return Math.max(1,sec.offsetHeight)}
 function glideTo(frac){const y0=scrollY,y1=sec.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(stage).top)||0)+span()*frac;
   if(RM){scrollTo(0,y1);return}const d=2800,t0=performance.now();cancelAnimationFrame(glide);
   const stop=()=>cancelAnimationFrame(glide);addEventListener("wheel",stop,{once:true,passive:true});addEventListener("touchstart",stop,{once:true,passive:true});
   const step=n=>{const k=Math.min(1,(n-t0)/d);scrollTo(0,y0+(y1-y0)*ease(k));if(k<1)glide=requestAnimationFrame(step)};glide=requestAnimationFrame(step)}
 document.getElementById("wEnter").onclick=()=>{if(!soundOn)setSound(true);glideTo(.6)};
-function prog(){const r=sec.getBoundingClientRect();return cl((stage.getBoundingClientRect().top-r.top)/span())}
+function prog(){return cl(((parseFloat(getComputedStyle(stage).top)||0)-sec.getBoundingClientRect().top)/span())}
+document.addEventListener("sgs:gust",()=>{gustT=performance.now()});let fr=0;
 
 /* ---------- simulation ---------- */
 function sim(t,dt,e){const gb=Math.sin(t*.00013)*Math.sin(t*.00007+1.3),gust=gb>.55?(gb-.55)*2.2:0;const sv=cl(vel*.0008,-1,1);const gu=(t-gustT)/2800;gf=gu>0&&gu<1?Math.pow(Math.sin(gu*Math.PI),1.4)*1.5:0;
@@ -76,7 +79,7 @@ function sim(t,dt,e){const gb=Math.sin(t*.00013)*Math.sin(t*.00007+1.3),gust=gb>
     for(let i=1;i<n;i++){const q=nd[i],k=i/(n-1);let vx=(q.x-q.px)*.935,vy=(q.y-q.py)*.935;q.px=q.x;q.py=q.y;
       const wind=(Math.sin(t*.0007+q.y*.003+s.ph)*.5+Math.sin(t*.0013+q.x*.004)*.2)*(.03+gust*.5)*L.depth*.28;
       let fx=wind*k+sv*side*k*.9+gf*(.3+k)*L.depth*(.8+.4*Math.sin(q.y*.01+t*.004+s.ph)),fy=.42-gf*.05;
-      const dx=q.x-mx,dy=q.y-my,d2=dx*dx+dy*dy;const RR=105*L.depth+30;if(d2<RR*RR){const d=Math.sqrt(d2)||1,f=1-d/RR;fx+=(dx/d*f*.8+mvx*f*.3)*L.depth;fy+=(dy/d*f*.25+mvy*f*.12)*L.depth}
+      const dx=q.x-mx,dy=q.y-my,d2=dx*dx+dy*dy;const RR=52*L.depth+16;if(d2<RR*RR){const d=Math.sqrt(d2)||1,f=1-d/RR;fx+=(dx/d*f*.8+mvx*f*.3)*L.depth;fy+=(dy/d*f*.25+mvy*f*.12)*L.depth}
       if(e>0&&q.y>tieY*.6){fx+=(tieX-q.x)*.012*e*k}
       q.x+=vx+fx*dt;q.y+=vy+fy*dt}
     const seg=s.seg*(1-e*.18);
@@ -158,18 +161,20 @@ function drawBird(t,dt){if(bird.t<0){bird.next-=dt*16;if(bird.next<=0){bird.t=0;
   c.fillStyle="#2a1f18";c.beginPath();c.moveTo(-3,-2);c.quadraticCurveTo(0,-2-16*flap,8,-3);c.quadraticCurveTo(3,-1,-3,-2);c.fill();c.restore()}
 
 /* ---------- loop ---------- */
-function frame(t){requestAnimationFrame(frame);if(!sec.offsetParent||!W){if(cv.clientWidth)size();return}
+function frame(t){requestAnimationFrame(frame);if(!sec.offsetParent||!W){if(cv.clientWidth)size();if(soundOn&&A)fxBus.gain.setTargetAtTime(0,A.currentTime,.3);return}
   if(cv.clientWidth!==W||cv.clientHeight!==H)size();
-  const r=sec.getBoundingClientRect();const dt=Math.min(3,(t-(last||t))/16.7)||1;last=t;
+  const r=world.getBoundingClientRect();const dt=Math.min(3,(t-(last||t))/16.7)||1;last=t;
   vel=vel*.9+(scrollY-lastY)*.6;mvx*=.85;mvy*=.85;lastY=scrollY;
-  if(soundOn&&A){const vis=r.bottom>0&&r.top<innerHeight;master.gain.setTargetAtTime(vis&&!document.body.classList.contains("fog")?.85:0,A.currentTime,vis?1.2:.4);
+  if(soundOn&&A){const vis=r.bottom>0&&r.top<innerHeight;master.gain.setTargetAtTime(.85,A.currentTime,.5);fxBus.gain.setTargetAtTime(vis?1:0,A.currentTime,.6);
     windG.gain.setTargetAtTime(.015+Math.min(.03,Math.abs(vel)*.0006),A.currentTime,.4);
-    chirpT-=dt;if(chirpT<=0){song();chirpT=420+Math.random()*700}}
-  if(r.bottom<0||r.top>innerHeight||document.body.classList.contains("fog"))return;
+    if(vis){chirpT-=dt;if(chirpT<=0){song();chirpT=420+Math.random()*700}}}
+  if(r.bottom<0||r.top>innerHeight)return;
+  if((window.__cur||0)>1.6&&(fr++&1))return;
   p=prog();pv=RM?p:pv+(p-pv)*.1;const e=ease(cl(pv/.4)),tt=RM?0:t;
-  cv.style.transform=`scale(${1+.55*ease(cl(pv/.55))})`;cv.style.transformOrigin="50% 64%";
+  cv.style.transform=`scale(${1+.55*ease(cl(pv/.55))}) translateX(${(window.__camx||0)*-.06}px)`;cv.style.transformOrigin="50% 64%";
   if(pv>.5&&!kShown){kShown=true;if(RM)kick.classList.add("blow","still");else blow(t)}if(pv<.34&&kShown){kShown=false;kick.classList.remove("blow","still");gustT=-1e9}
 
+  {const k=ease(cl(((window.__cur||0)-.3)/.5));kick.style.opacity=1-k;kick.style.transform=`translate(-50%,-50%) translateX(${k*46}vw)`;kick.style.filter=k>.02?`blur(${k*9}px)`:"none"}
   if(!RM)sim(tt,dt,e);else sim(0,1,e);
   c.setTransform(dpr,0,0,dpr,0,0);bg(e,tt);
   drawStrands(strands[0],tt);drawStrands(strands[1],tt);

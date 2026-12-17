@@ -1,4 +1,4 @@
-#story{position:relative;background:#111}
+#story{position:relative;pointer-events:none}
 #story .stage{position:sticky;top:var(--hdr);height:calc(100vh - var(--hdr));overflow:hidden}
 #story canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #story .ov{position:absolute;left:0;top:0;width:1240px;height:860px;transform-origin:0 0;pointer-events:none;color:#0a0a0a}
@@ -118,26 +118,39 @@ body.away .scrub,body.nostory .scrub,body.nostory .bed{opacity:0;pointer-events:
 #story .pfull .pdots button.on{background:currentColor;transform:scale(1.35)}
 @media (max-width:700px){#story .ps{flex-basis:calc(100vw - 44px)}#story .pf-top{top:68px}#story .pf-top b{display:none}}
 /* willow-branch curtain intro */
-#willow{position:relative;height:470vh;background:#0d1210}
-#willow .w-stage{position:sticky;top:var(--hdr);height:calc(100vh - var(--hdr));overflow:hidden}
-#willow canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
-#willow .w-ui{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#efe6d2;pointer-events:none}
-#willow .w-ui button{pointer-events:auto;background:rgba(10,14,12,.35);backdrop-filter:blur(4px);color:#efe6d2;border:1.5px solid #efe6d2;border-radius:999px;padding:15px 34px;font:700 14px/1 inherit;font-family:inherit;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(6px);transition:background .3s,color .3s,transform .3s}
-#willow .w-ui button:hover{background:#efe6d2;color:#111;transform:scale(1.04)}
-#willow .w-ui small{display:block;margin-top:14px;font-weight:600;letter-spacing:.08em;text-shadow:0 1px 10px rgba(0,0,0,.9)}
-#willow .w-snd{position:absolute;right:20px;bottom:20px;z-index:2;background:rgba(10,14,12,.45);border:1.5px solid #efe6d2;color:#efe6d2;border-radius:999px;padding:9px 16px 9px 34px;font:700 13px system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
-#willow .w-snd::before{content:"";position:absolute;left:14px;top:50%;width:12px;height:12px;margin-top:-6px;background:currentColor;clip-path:polygon(0 30%,35% 30%,75% 0,75% 100%,35% 70%,0 70%)}
-#willow .w-snd[aria-pressed=true]{background:#efe6d2;color:#111}
+#willow{pointer-events:none;height:300vh}
+#world{position:relative;background:#0a160c}
+#world .w-stage{position:sticky;top:var(--hdr);height:calc(100vh - var(--hdr));margin-bottom:calc(var(--hdr) - 100vh);overflow:hidden}
+#world canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#world .w-ui{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#efe6d2;pointer-events:none}
+#world .w-ui button{pointer-events:auto;background:rgba(10,14,12,.35);backdrop-filter:blur(4px);color:#efe6d2;border:1.5px solid #efe6d2;border-radius:999px;padding:15px 34px;font:700 14px/1 inherit;font-family:inherit;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(6px);transition:background .3s,color .3s,transform .3s}
+#world .w-ui button:hover{background:#efe6d2;color:#111;transform:scale(1.04)}
+#world .w-ui small{display:block;margin-top:14px;font-weight:600;letter-spacing:.08em;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+#world .w-snd{position:absolute;right:20px;bottom:20px;z-index:2;background:rgba(10,14,12,.45);border:1.5px solid #efe6d2;color:#efe6d2;border-radius:999px;padding:9px 16px 9px 34px;font:700 13px system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+#world .w-snd::before{content:"";position:absolute;left:14px;top:50%;width:12px;height:12px;margin-top:-6px;background:currentColor;clip-path:polygon(0 30%,35% 30%,75% 0,75% 100%,35% 70%,0 70%)}
+#world .w-snd[aria-pressed=true]{background:#efe6d2;color:#111}
 
 
 /* willow: "Something is stirring" blows in on the gust, in the same scene */
-#willow .w-kick{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:92%;text-align:center;font-size:clamp(30px,5.2vw,74px);font-weight:300;letter-spacing:.05em;color:#f6ecd6;text-shadow:0 2px 24px rgba(20,8,40,.75),0 0 2px rgba(0,0,0,.4);pointer-events:none;opacity:1}
-#willow .w-kick .ch{display:inline-block;opacity:0}
-#willow .w-kick.blow .ch{animation:blowIn 1.5s cubic-bezier(.2,.7,.2,1) calc(.25s + var(--i)*.05s) both}
-#willow .w-kick.still .ch{animation:none;opacity:1}
+#world .w-kick{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:92%;text-align:center;font-size:clamp(30px,5.2vw,74px);font-weight:300;letter-spacing:.05em;color:#f6ecd6;text-shadow:0 2px 24px rgba(20,8,40,.75),0 0 2px rgba(0,0,0,.4);pointer-events:none;opacity:1}
+#world .w-kick .ch{display:inline-block;opacity:0}
+#world .w-kick.blow .ch{animation:blowIn 1.5s cubic-bezier(.2,.7,.2,1) calc(.25s + var(--i)*.05s) both}
+#world .w-kick.still .ch{animation:none;opacity:1}
 @keyframes blowIn{0%{opacity:0;transform:translate(-75vw,var(--y)) rotate(var(--r));filter:blur(7px)}50%{opacity:1;filter:blur(0)}78%{transform:translate(10px,calc(var(--y)*-.05)) rotate(calc(var(--r)*-.07))}100%{opacity:1;transform:none}}
 #story .b[data-b="teaser"]{display:none}
 
 /* the first beat continues the forest frame: the story overlaps the willow stage, which stays pinned beneath it */
-#story{margin-top:-210vh}
-body:not(.fog) #story{pointer-events:none;background:transparent}
+#story{margin-top:-100vh}
+
+/* beats 1-2 and on: everything lives in the same forest frame */
+#story .stage{z-index:1}
+#story [data-b="tickets"]{color:#0a0a0a}
+#story .ov.dark [data-b="tickets"] .btn{--bg:#0a0a0a;--fg:#fff;--hv:#fff;--hf:#0a0a0a}
+#story .ov.dark [data-b="tickets"] .btn.ghost{--bg:transparent;--fg:#0a0a0a;border-color:#0a0a0a}
+#story [data-blow] .bw{display:inline-block;white-space:nowrap}
+#story [data-blow] .ch{display:inline-block;opacity:0}
+#story [data-blow].blow .ch{animation:blowIn 1.4s cubic-bezier(.2,.7,.2,1) calc(.1s + var(--i)*.03s) both}
+.snd-g{position:fixed;left:16px;bottom:16px;z-index:90;display:inline-flex;align-items:center;gap:9px;border:1.5px solid rgba(255,255,255,.85);background:rgba(10,14,12,.6);backdrop-filter:blur(6px);color:#fff;border-radius:999px;padding:9px 16px 9px 12px;font:700 13px/1 system-ui,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.snd-g i{width:14px;height:14px;background:currentColor;clip-path:polygon(0 32%,32% 32%,72% 0,72% 100%,32% 68%,0 68%)}
+.snd-g[aria-pressed=true]{background:#fff;color:#0a0a0a}
+.snd-g:focus-visible{outline:3px solid #fff;outline-offset:3px}
