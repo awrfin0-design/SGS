@@ -54,4 +54,4 @@ def bundle(setname, out):
     (DEL / out).write_text(html)
     print(out, len(html) // 1024, "KB")
 
-bundle("Scrolly Telling", "Scrolly Telling.html")
+bundle("Scrolly Telling", "Scrolly Telling B.html" if __import__("os").environ.get("SGS_VARIANT") == "B" else "Scrolly Telling.html")

@@ -752,6 +752,18 @@ body.ftr-tix .hdr .cta{opacity:0;transform:translateY(-6px);pointer-events:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .cast-bar .srch,.cast-bar .sel{border:0;padding:0;background:none;box-shadow:none;display:block}
 
+/* cast, expandable (variant B) */
+.cast-tools{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.cast-tools p{margin:0;opacity:.75}
+.top-acc>details>summary{padding:26px 4px}.top-acc>details>summary .q{display:flex;flex-direction:column;gap:4px}.top-acc>details>summary .q b{font-size:28px;letter-spacing:-.02em}.top-acc>details>summary .q small{font-size:14px;opacity:.65}
+.acc summary .cnt{margin-left:auto;font-size:13px;font-weight:700;opacity:.6;white-space:nowrap}.acc summary .cnt+.pm{margin-left:16px}
+.acc.nested{border-top:0;margin:4px 0 10px;padding-left:18px;border-left:3px solid var(--k)}.acc.nested summary{padding:14px 4px;min-height:48px}.acc.nested summary .q{font-weight:700;font-size:18px}
+.mini-cast .person{width:100%;text-align:left}.mini-cast .role{display:inline-block;margin:8px 0 4px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:#111;color:#fff}
+.mini-cast .as{display:block;font-size:13px;margin:6px 0 2px;opacity:.8}.mini-cast .pend{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;opacity:.55;border:1px dashed currentColor;border-radius:999px;padding:3px 10px}
+.more-links{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+/* nested accordions: only the details' own icon reacts to its own state */
+.acc.nested details>summary .pm,.top-acc details>summary .pm{transform:none;background:transparent;color:inherit}
+.top-acc details[open]>summary .pm,.acc.nested details[open]>summary .pm{transform:rotate(45deg);background:var(--k);color:var(--w)}
+
 </style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -1158,6 +1170,9 @@ total();})();
     q.addEventListener("input",render);sel.addEventListener("change",render);render()}
   const go=()=>document.querySelectorAll(".cast-dir").forEach(init);go();addEventListener("hashchange",()=>setTimeout(go,50))
 })();
+
+/* expand / collapse all accordions in a section */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-acc-all]");if(!b)return;const open=b.dataset.accAll==="open";b.closest(".wrap").querySelectorAll("details").forEach(d=>d.open=open)});
 
 </script>
 </body></html>

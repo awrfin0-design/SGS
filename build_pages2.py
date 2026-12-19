@@ -294,7 +294,46 @@ def day_guides(title="Day Guides", intro=True):
   <details class="sheet-wrap"><summary class="btn timber">{ico("doc")}<span>Preview a Day Guide</span></summary>{guide_sheet()}</details>
 </div></section>'''
 
+import os
+VARIANT = os.environ.get("SGS_VARIANT", "")
+
+def _pc(role, seed, as_char=False):
+    ac = '<span class="as">as <i>Character</i></span>' if as_char else ""
+    return (f'<button class="person fade" type="button" data-seed="{seed}" aria-haspopup="dialog" aria-label="Open profile">{art("portrait", "dusk", seed)}'
+            f'<span class="role">{role}</span>{gk(1)}{ac}<span class="pend">Pending</span><span class="more">{ico("plus")}View profile</span></button>')
+
+def _group(title, n, role, seed, as_char=False, open_=False):
+    cards = "".join(_pc(role, seed + k, as_char) for k in range(n))
+    return (f'<details{" open" if open_ else ""}><summary><span class="q">{title}</span><span class="cnt">{n}</span><span class="pm">{ico("plus")}</span></summary>'
+            f'<div class="ans"><div class="grid g4 mini-cast">{cards}</div></div></details>')
+
+def _play_groups(base, first_open=True):
+    spec = [("Cast", 8, "Actor", True), ("Directors", 2, "Director", False), ("Designers", 4, "Designer", False), ("Storytellers", 4, "Storyteller", False), ("Crew", 4, "Crew", False)]
+    return '<div class="acc nested">' + "".join(_group(t, n, r, base + i * 20, a, first_open and i == 0) for i, (t, n, r, a) in enumerate(spec)) + "</div>"
+
+def cast_dir_b():
+    plays = [("Play One", "Family", "Mon · Wed · Fri · Sun", 600, True), ("Play Two", "Adult", "Tue · Thu · Sat", 700, False)]
+    top = ""
+    for name, aud, nights, base, op in plays:
+        top += (f'<details class="top"{" open" if op else ""}><summary><span class="q"><b>{name}</b><small>{aud} · {nights}</small></span><span class="cnt">22 people</span><span class="pm">{ico("plus")}</span></summary>'
+                f'<div class="ans">{_play_groups(base, op)}<p class="more-links">{btn("Play page", "performance-detail.html", "timber", "ar")}{btn("Buy tickets", "tickets.html", "", "ticket")}</p></div></details>')
+    top += (f'<details class="top"><summary><span class="q"><b>Producers &amp; event planners</b><small>Company-wide, not tied to one play</small></span><span class="cnt">6 people</span><span class="pm">{ico("plus")}</span></summary>'
+            f'<div class="ans"><div class="acc nested">{_group("Producers", 3, "Producer", 800)}{_group("Event planners", 3, "Event planner", 830)}</div></div></details>')
+    body = f'''
+{page_title("Cast & Crew", "About", "stage", "dusk", 410)}
+<section class="band birch"><div class="wrap cast-acc">
+  <div class="cast-tools"><p>Choose a play to see its cast, creatives and crew. Names are pending announcement.</p><div class="btns"><button type="button" class="chip" data-acc-all="open">Expand all</button><button type="button" class="chip" data-acc-all="close">Collapse all</button></div></div>
+  <div class="acc top-acc">{top}</div>
+</div></section>
+<dialog class="bio" id="bio" aria-label="Profile"><button class="x" type="button" aria-label="Close">{ico("x")}</button>
+  <div class="bio-in"><div class="art" data-art="portrait" data-pal="dusk" data-seed="1"></div>
+  <div class="tx">{gk(1, "lg")}{gk(1, "sm")}{gk(6)}<a class="btn sm timber" href="#">{ico("mail")}<span>Email</span></a></div></div></dialog>
+'''
+    page("cast.html", "Cast & Crew", body, "SGS cast and crew organised by play in expandable sections, like the FAQs.")
+
+
 def cast_dir():
+    if VARIANT == "B": return cast_dir_b()
     roles = [("Producers", 3), ("Event planners", 3), ("Directors", 2), ("Designers", 4), ("Actors", 12), ("Storytellers", 4), ("Crew", 8)]
     chips = '<button type="button" class="chip on" data-role="all">All</button>' + "".join(f'<button type="button" class="chip" data-role="{r.lower().replace(" ", "-")}">{r}</button>' for r, _ in roles)
     cards, seed = [], 400
@@ -332,6 +371,9 @@ def performance_detail():
     tabs = "".join(f'<button role="tab" id="t-g{i}" data-hash="{g.lower()}" aria-controls="p-g{i}" aria-selected="{str(i == 0).lower()}" tabindex="{0 if i == 0 else -1}">{g}</button>' for i, (g, _) in enumerate(groups))
     pans = "".join(f'<div role="tabpanel" id="p-g{i}" aria-labelledby="t-g{i}"{"" if i == 0 else " hidden"}><div class="grid g4">' + "".join(
         f'<button class="person fade" type="button" aria-haspopup="dialog" aria-label="Open bio">{art("portrait", "dusk", 700 + i * 20 + k)}{gk(2)}<span class="more">{ico("plus")}Bio</span></button>' for k in range(n)) + "</div></div>" for i, (g, n) in enumerate(groups))
+    team_block = f'<div class="tabs" role="tablist" aria-label="Team">{tabs}</div>{pans}'
+    if VARIANT == "B":
+        team_block = _play_groups(720)
     body = f'''
 <section class="split-hero forest"><div class="copy">{crumbs("Explore", "Performances", "Play")}<h1>Play title</h1>
   <div class="btns"><span class="pill">{ico("mask")}<span>Adult</span></span><span class="pill">{ico("clock")}<span>Runtime</span></span><span class="pill">{ico("cal")}<span>Dates</span></span></div>{gk(3)}
@@ -342,7 +384,7 @@ def performance_detail():
 </div></section>
 <section class="band birch2" id="team"><div class="wrap">
   <div class="head">{h2("Cast & creative team")}</div>
-  <div class="tabs" role="tablist" aria-label="Team">{tabs}</div>{pans}
+  {team_block}
 </div></section>
 <section class="band birch"><div class="wrap">{h2("Dates & times")}<div class="grid g3">{"".join(f'<div class="feat fade"><span class="ic">{ico("cal")}</span><b>{d}</b>{gk(1, "sm")}{TICKETS("sm")}</div>' for d in DAYS)}</div></div></section>
 {cta_band("stage", "dusk", 691, btn("All performances", "performances.html", "", "al"))}

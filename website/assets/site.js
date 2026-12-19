@@ -357,3 +357,6 @@ total();})();
     q.addEventListener("input",render);sel.addEventListener("change",render);render()}
   const go=()=>document.querySelectorAll(".cast-dir").forEach(init);go();addEventListener("hashchange",()=>setTimeout(go,50))
 })();
+
+/* expand / collapse all accordions in a section */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-acc-all]");if(!b)return;const open=b.dataset.accAll==="open";b.closest(".wrap").querySelectorAll("details").forEach(d=>d.open=open)});
