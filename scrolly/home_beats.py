@@ -12,7 +12,7 @@ NIGHTS = [("Mon", "July 12", "Story A", "Family"), ("Tue", "July 13", "Story B",
           ("Sun", "July 18", "Story A", "Family")]
 EXPLORE = [("Performances", "performances.html", 0), ("Food &amp; Beverage", "dining.html", 0), ("Get Involved", "get-involved.html", 1),
            ("Vision &amp; Mission", "vision-mission.html", 1), ("Our Team", "team.html", 1), ("Partners &amp; Supporters", "partners.html", 1),
-           ("East Goshen", "east-goshen.html", 1), ("Gallery", "gallery.html", 0), ("Press", "press.html", 0)]
+           ("East Goshen", "east-goshen.html", 1), ("Gallery of Photos &amp; Videos", "gallery.html", 0), ("Press", "press.html", 0)]
 PAL = [  # sky top, sky bottom, sun, hill far, hill mid, hill near, ink, name
     ("#ffcf9e", "#ff8a6b", "#fff3c4", "#e0705c", "#c4524a", "#8f3a3d", "#2a0f12", "Coral dawn"),
     ("#120b3a", "#4b2a8c", "#e9e4ff", "#3a2478", "#2a1a5c", "#160d36", "#f1ecff", "Violet night"),
@@ -80,9 +80,8 @@ def overlay():
   <div class="b c" data-b="teaser" style="left:620px;top:640px"><p class="kick">Something is stirring . . .</p></div>
 
   <div class="b c" data-b="coming" style="left:620px;top:600px;width:820px;text-align:center">
-    <span class="eyebrow">East Goshen Park · Sycamore Grove</span>
     <h2 class="h" data-blow>Performances Coming in July 2027</h2>
-    <p class="sub">Sign up for our newsletter to ensure you don’t miss any announcements regarding schedule &amp; purchasing tickets.</p>
+    <p class="sub">Sign up for our newsletter to ensure you don’t miss any announcements regarding schedule &amp; purchasing tickets</p>
     <div class="row" style="justify-content:center;margin-top:22px"><a class="btn" href="#" data-go="newsletter">Join the newsletter</a></div>
   </div>
 

@@ -297,27 +297,29 @@ def day_guides(title="Day Guides", intro=True):
 import os
 VARIANT = os.environ.get("SGS_VARIANT", "")
 
-def _pc(role, seed, as_char=False):
-    ac = '<span class="as">as <i>Character</i></span>' if as_char else ""
-    return (f'<button class="person fade" type="button" data-seed="{seed}" aria-haspopup="dialog" aria-label="Open profile">{art("portrait", "dusk", seed)}'
-            f'<span class="role">{role}</span>{gk(1)}{ac}<span class="pend">Pending</span><span class="more">{ico("plus")}View profile</span></button>')
+def _prow(role, seed, as_char=False):
+    sub = "as Character · pending" if as_char else "Name pending"
+    return (f'<details class="prow"><summary><span class="av">{art("portrait", "dusk", seed)}</span><span class="q"><b>{role}</b><small>{sub}</small></span>'
+            f'<span class="cnt">Pending</span><span class="pm">{ico("plus")}</span></summary>'
+            f'<div class="ans"><div class="pr-body"><div class="pr-art">{art("portrait", "dusk", seed)}</div><div class="pr-tx">{gk(1, "lg")}{gk(4)}'
+            f'<a class="btn sm timber" href="#">{ico("mail")}<span>Email</span></a></div></div></div></details>')
 
 def _group(title, n, role, seed, as_char=False, open_=False):
-    cards = "".join(_pc(role, seed + k, as_char) for k in range(n))
-    return (f'<details{" open" if open_ else ""}><summary><span class="q">{title}</span><span class="cnt">{n}</span><span class="pm">{ico("plus")}</span></summary>'
-            f'<div class="ans"><div class="grid g4 mini-cast">{cards}</div></div></details>')
+    rows = "".join(_prow(role, seed + k, as_char) for k in range(n))
+    return (f'<details><summary><span class="q">{title}</span><span class="cnt">{n}</span><span class="pm">{ico("plus")}</span></summary>'
+            f'<div class="ans"><div class="acc rows">{rows}</div></div></details>')
 
 def _play_groups(base, first_open=True):
     spec = [("Cast", 8, "Actor", True), ("Directors", 2, "Director", False), ("Designers", 4, "Designer", False), ("Storytellers", 4, "Storyteller", False), ("Crew", 4, "Crew", False)]
-    return '<div class="acc nested">' + "".join(_group(t, n, r, base + i * 20, a, first_open and i == 0) for i, (t, n, r, a) in enumerate(spec)) + "</div>"
+    return '<div class="acc nested">' + "".join(_group(t, n, r, base + i * 20, a) for i, (t, n, r, a) in enumerate(spec)) + "</div>"
 
 def cast_dir_b():
     plays = [("Play One", "Family", "Mon · Wed · Fri · Sun", 600, True), ("Play Two", "Adult", "Tue · Thu · Sat", 700, False)]
     top = ""
     for name, aud, nights, base, op in plays:
-        top += (f'<details class="top"{" open" if op else ""}><summary><span class="q"><b>{name}</b><small>{aud} · {nights}</small></span><span class="cnt">22 people</span><span class="pm">{ico("plus")}</span></summary>'
-                f'<div class="ans">{_play_groups(base, op)}<p class="more-links">{btn("Play page", "performance-detail.html", "timber", "ar")}{btn("Buy tickets", "tickets.html", "", "ticket")}</p></div></details>')
-    top += (f'<details class="top"><summary><span class="q"><b>Producers &amp; event planners</b><small>Company-wide, not tied to one play</small></span><span class="cnt">6 people</span><span class="pm">{ico("plus")}</span></summary>'
+        top += (f'<details class="top"><summary><span class="q"><b>{name}</b><small>{aud} · {nights}</small></span><span class="cnt">22 people</span><span class="pm">{ico("plus")}</span></summary>'
+                f'<div class="ans">{_play_groups(base, op)}<div class="acc nested"><details><summary><span class="q">Play page &amp; tickets</span><span class="cnt">2 links</span><span class="pm">{ico("plus")}</span></summary><div class="ans"><p class="more-links">{btn("Play page", "performance-detail.html", "timber", "ar")}{btn("Buy tickets", "tickets.html", "", "ticket")}</p></div></details></div></div></details>')
+    top += (f'<details class="top"><summary><span class="q"><b>Producers & event planners</b><small>Company-wide, not tied to one play</small></span><span class="cnt">6 people</span><span class="pm">{ico("plus")}</span></summary>'
             f'<div class="ans"><div class="acc nested">{_group("Producers", 3, "Producer", 800)}{_group("Event planners", 3, "Event planner", 830)}</div></div></details>')
     body = f'''
 {page_title("Cast & Crew", "About", "stage", "dusk", 410)}
@@ -483,8 +485,8 @@ def getting_there():
 '''
     page("getting-there.html", "Getting There & Location", body, "SGS getting there: East Goshen Park Amphitheatre address and links, parking, accessibility, site map and per-night Day Guides.")
 
-PRICES = [("VIP Cabana", "seats 4–6", "$446.00", "$667.09"), ("Adult", "", "$15.64", "$20.60"), ("Student", "21 and under", "$11.77", "$13.98"),
-          ("Senior", "65 and older", "$11.77", "$13.98"), ("Military", "", "$11.77", "$13.98")]
+PRICES = [("VIP Cabana", "seats 4–6", "$446.00", "$667.09"), ("East Goshen Resident Lottery", "50 free tickets per night; any left, first come, first served", "Free", "Free"),
+          ("Student", "21 and under", "$11.77", "$13.98"), ("Senior", "65 and older", "$11.77", "$13.98"), ("Military", "", "$11.77", "$13.98"), ("Adult", "", "$15.64", "$20.60")]
 
 def tickets():
     rows = "".join(f'<tr><th scope="row">{t}{f" <small>({n})</small>" if n else ""}</th><td>{wd}</td><td>{we}</td></tr>' for t, n, wd, we in PRICES)
@@ -495,14 +497,14 @@ def tickets():
     <div class="stage-bar">Stage</div>
     {"".join(f'<div class="zone z{k}"><span>{n}</span></div>' for k, n in enumerate(["VIP Cabanas", "Lawn · bring a blanket or chair", "Lawn"]))}
   </div>
-  <div>{h2("Prices")}<table class="tbl"><thead><tr><th>Ticket</th><th>Weekday</th><th>Weekend</th></tr></thead><tbody>{rows}</tbody></table>
-  <p><small>Placeholder prices, not final.</small></p></div>
+  <div><p class="lead">Because the arts should be accessible to everyone, Sycamore Grove Stage has worked with our partners to ensure ticket pricing remains affordable with opportunities for residents to participate in a free ticket lottery. . . .</p>{h2("Pricing tiers")}<table class="tbl"><thead><tr><th>Ticket</th><th>Weekday</th><th>Weekend</th></tr></thead><tbody>{rows}</tbody></table>
+  <p><small>This is not final, these are placeholder calculations.</small></p></div>
 </div></section>
 <section class="band birch2"><div class="wrap">
   <div class="grid g3">
-    <div class="feat fade"><span class="ic">{ico("ticket")}</span><b>50 free tickets every night</b><small>East Goshen Resident Lottery first; any left, first come, first served.</small></div>
-    <div class="feat fade"><span class="ic">{ico("sun")}</span><b>Weather policy</b><small>No refund if your ticket can move to another night the same week. 50% refund if it can't.</small></div>
-    <div class="feat fade"><span class="ic">{ico("cal")}</span><b>Exchanges</b><small>Pending availability, with upgrade charges for higher-demand nights.</small></div>
+    <div class="feat fade"><span class="ic">{ico("ticket")}</span><b>50 free tickets per night</b><small>Each day allows up to 50 free tickets: first come, first served.</small></div>
+    <div class="feat fade"><span class="ic">{ico("sun")}</span><b>In the event of weather cancellations</b><small>1) No refund if the ticket can be applied to another future performance the same week. 2) 50% refund if unable to fulfill.</small></div>
+    <div class="feat fade"><span class="ic">{ico("cal")}</span><b>Exchanges</b><small>Exchanges pending availability, with upgrade charges for higher demand performance evenings.</small></div>
   </div>
 </div></section>
 <section class="band birch" id="buy"><div class="wrap">

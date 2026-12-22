@@ -9,7 +9,7 @@ SITE, DEL = ROOT / "website", ROOT / "deliverables"
 CSS = (SITE / "assets/site.css").read_text()
 SITEJS = (SITE / "assets/site.js").read_text()
 LIVE = ["index", "get-involved", "partners", "about", "east-goshen", "vision-mission", "team", "cast", "contact", "vote", "tickets", "checkout", "checkout-flow",
-        "privacy", "terms", "cookies", "modules", "404"]
+        "privacy", "terms", "copyright", "cookies", "modules", "404"]
 PREVIEW = [("schedule", "Schedule / Calendar"), ("getting-there", "Getting There & Location"), ("dining", "Dining"), ("faqs", "FAQs"),
            ("performances", "Performances"), ("performance-detail", "Performance detail (sub-page)"), ("gallery", "Gallery"), ("press", "Press")]
 ALL = LIVE + [p for p, _ in PREVIEW]

@@ -58,9 +58,9 @@ NAV = [
     ("Plan", [("Schedule / Calendar", "schedule.html", 2), ("Getting There & Location", "getting-there.html", 2),
               ("Seating / Tickets", "tickets.html", 2), ("Dining", "dining.html", 2), ("FAQs", "faqs.html", 2)], ("dining", "golden", 4)),
     ("Explore", [("Performances", "performances.html", 2), ("Get Involved", "get-involved.html", 1),
-                 ("Partners & Supporters", "partners.html", 1), ("Vote", "vote.html", 1), ("Gallery", "gallery.html", 3)], ("stage", "dusk", 5)),
-    ("About", [("About", "about.html", 1), ("East Goshen", "east-goshen.html", 1), ("Vision & Mission", "vision-mission.html", 1),
-               ("Our Team", "team.html", 1), ("Cast &amp; Crew", "cast.html", 1), ("Contact Us", "contact.html", 1), ("Press", "press.html", 3),
+                 ("Partners & Supporters", "partners.html", 1), ("Gallery", "gallery.html", 3)], ("stage", "dusk", 5)),
+    ("About", [("Vision & Mission", "vision-mission.html", 1), ("Our Team", "team.html", 1), ("Cast & Crew", "cast.html", 1),
+               ("Contact Us", "contact.html", 1), ("East Goshen", "east-goshen.html", 1), ("Press", "press.html", 3),
                ("Privacy Policy", "privacy.html", 1)], ("trail", "day", 6)),
 ]
 
@@ -149,7 +149,7 @@ def footer():
                       f'<li><span class="dim" aria-disabled="true" title="{SOON[p]}">{escape(l)}</span></li>' for l, h, p in kids)
         cols += f"<div><h3>{group}</h3><ul>{lis}</ul></div>"
     soc = "".join(f'<a href="#" target="_blank" rel="noopener" aria-label="{n} (opens in a new window)">{ico(i)}</a>'
-                  for i, n in [("ig", "Instagram"), ("fb", "Facebook"), ("yt", "YouTube"), ("tt", "TikTok")])
+                  for i, n in [("fb", "Facebook"), ("ig", "Instagram")])
     return f'''<footer class="ftr forest">{edge("#16241b")}
   <div class="wrap top">
     <div><h2 class="sh"><span>Newsletter</span></h2>{gk(2)}
@@ -157,14 +157,14 @@ def footer():
         <input type="email" id="nl-ft" autocomplete="email" required placeholder="Email address">
         <button class="btn" type="submit"><span>Sign up</span></button>
         <div class="ok" role="status">{ico("check")}<span>Subscribed</span></div></form></div>
-    <div class="tix">{TICKETS()}</div>
+    <div class="tix">{TICKETS()}<a class="btn ghost" href="contact.html">{ico("mail")}<span>Contact Us</span></a></div>
   </div>
   <div class="wrap mid">
     <div class="fl"><a class="logo" href="index.html" aria-label="SGS home"></a><div class="social">{soc}</div></div>
     {cols}
   </div>
   <div class="wrap bot"><span>© 2027 SGS</span>
-    <nav aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="cookies.html">Cookie Preferences</a></nav></div>
+    <nav aria-label="Legal"><a href="terms.html">Terms of Service</a><a href="cookies.html">Cookie Preferences</a><a href="copyright.html">Copyright Notice</a></nav></div>
 </footer>
 <div class="cookie wood-d" id="cookie" hidden role="region" aria-label="Cookie consent">
   <div class="row">{ico("cookie")}<h2>Cookies</h2></div>
@@ -380,7 +380,7 @@ def team():
 {page_title("Our Team", "About", "forest", "golden", 140)}
 <section class="band birch"><div class="wrap">{h2("Executive")}{grid(300, 4)}</div></section>
 <section class="band birch2">{edge("#e6dac3")}<div class="wrap">{h2("Administration")}{grid(310, 4)}</div></section>
-<section class="band birch"><div class="wrap split"><div>{h2("Cast &amp; Crew")}{gk(2)}</div><div>{btn("Browse the cast &amp; crew", "cast.html", "", "users")}</div></div></section>
+<section class="band birch"><div class="wrap split"><div>{h2("Cast & Crew")}{gk(2)}</div><div>{btn("Browse the cast & crew", "cast.html", "", "users")}</div></div></section>
 {cta_band("stage", "dusk", 141, btn("Work with us", "get-involved.html#work", "", "work") + btn("Contact Us", "contact.html", "timber", "mail"))}
 <dialog class="bio" id="bio" aria-label="Team member"><button class="x" type="button" aria-label="Close">{ico("x")}</button>
   <div class="bio-in"><div class="art" data-art="portrait" data-pal="dusk" data-seed="1"></div>
@@ -410,7 +410,7 @@ def contact():
     <div class="info"><span class="ic">{ico("mail")}</span>{gk(1)}</div>
     <div class="info"><span class="ic">{ico("phone")}</span>{gk(1)}</div>
     <div class="info"><span class="ic">{ico("pin")}</span>{gk(2)}</div>
-    <div class="social" style="margin-top:24px">{"".join(f'<a href="#" target="_blank" rel="noopener" aria-label="{n} (opens in a new window)">{ico(i)}</a>' for i, n in [("ig", "Instagram"), ("fb", "Facebook"), ("yt", "YouTube"), ("tt", "TikTok")])}</div>
+    <div class="social" style="margin-top:24px">{"".join(f'<a href="#" target="_blank" rel="noopener" aria-label="{n} (opens in a new window)">{ico(i)}</a>' for i, n in [("fb", "Facebook"), ("ig", "Instagram")])}</div>
     <div class="framed wide" style="margin-top:28px;box-shadow:none">{art("trail", "golden", 151)}</div>
   </aside>
 </div></section>
@@ -425,6 +425,10 @@ def legal(fname, title, heads, seed, pre="s"):
     body = f'''{page_title(title, None, "meadow", "day", seed)}
 <section class="band birch"><div class="wrap legal"><nav class="toc" aria-label="Contents"><ol>{toc}</ol></nav><div>{secs}</div></div></section>'''
     page(fname, title, body, f"SGS {title} page: long-form legal text with a sticky numbered contents panel, in a warm wooden park theme.")
+
+
+def copyright_notice():
+    legal("copyright.html", "Copyright Notice", ["Ownership", "Permitted use", "Reporting a concern"], 165)
 
 
 def privacy():
@@ -447,6 +451,6 @@ exec(open(Path(__file__).parent / "build_pages2.py").read())
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    for fn in (home, get_involved, partners, vision, team, contact, privacy, terms, not_found) + MORE:
+    for fn in (home, get_involved, partners, vision, team, contact, privacy, terms, copyright_notice, not_found) + MORE:
         fn()
     print("built:", sorted(p.name for p in OUT.glob("*.html")))
