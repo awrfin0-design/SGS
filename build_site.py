@@ -51,16 +51,16 @@ def ico(name, cls="ico"):
 
 LEAF = '<svg class="leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 4.6 4.8-1.4-1.6 4.8L22 12l-4.6 2 1.6 4.8-4.8-1.4L12 22l-2.2-4.6-4.8 1.4 1.6-4.8L2 12l4.6-2L5 5.2l4.8 1.4z" fill="currentColor"/></svg>'
 SOON = {2: "Coming February", 3: "Coming after launch"}
-LOCKED = {"schedule.html", "getting-there.html", "dining.html", "faqs.html", "performances.html", "performance-detail.html", "gallery.html", "press.html"}
+LOCKED = set()
 
 # --------------------------------------------------------------- nav
 NAV = [
-    ("Plan", [("Schedule / Calendar", "schedule.html", 2), ("Getting There & Location", "getting-there.html", 2),
-              ("Seating / Tickets", "tickets.html", 2), ("Dining", "dining.html", 2), ("FAQs", "faqs.html", 2)], ("dining", "golden", 4)),
-    ("Explore", [("Performances", "performances.html", 2), ("Get Involved", "get-involved.html", 1),
-                 ("Partners & Supporters", "partners.html", 1), ("Gallery", "gallery.html", 3)], ("stage", "dusk", 5)),
+    ("Plan", [("Schedule / Calendar", "schedule.html", 1), ("Getting There & Location", "getting-there.html", 1),
+              ("Seating / Tickets", "tickets.html", 1), ("Dining", "dining.html", 1), ("FAQs", "faqs.html", 1)], ("dining", "golden", 4)),
+    ("Explore", [("Performances", "performances.html", 1), ("Get Involved", "get-involved.html", 1),
+                 ("Partners & Supporters", "partners.html", 1), ("Gallery", "gallery.html", 1)], ("stage", "dusk", 5)),
     ("About", [("Vision & Mission", "vision-mission.html", 1), ("Our Team", "team.html", 1), ("Cast & Crew", "cast.html", 1),
-               ("Contact Us", "contact.html", 1), ("East Goshen", "east-goshen.html", 1), ("Press", "press.html", 3),
+               ("Contact Us", "contact.html", 1), ("East Goshen", "east-goshen.html", 1), ("Press", "press.html", 1),
                ("Privacy Policy", "privacy.html", 1)], ("trail", "day", 6)),
 ]
 
@@ -180,6 +180,49 @@ def footer():
   <div class="btns" style="margin-top:22px"><button class="btn timber" type="button" data-ck="save"><span>Save</span></button><button class="btn" type="button" data-ck="all"><span>Accept all</span></button></div>
 </div></dialog>'''
 
+
+# approved per-page copy (from the website copy workbook): purpose + key sections, shown under each page's header
+COPY = {
+ "schedule.html": ("Provide information on the performance schedule per day and flow of events with timing.",
+   ["Links to a PDF per day of that day's schedule: almost like a program and map in one, to download for print or save on a mobile device."]),
+ "performances.html": ("An overview of the various plays being performed as well as the Storytelling Presenters.",
+   ["A blurb about each play's plot and appropriate viewer audience (adult vs family).", "Images, names and bios for Directors, Designers, Cast, Storytellers and Crew (collapsible; may need its own sub-page)."]),
+ "getting-there.html": ("Ensure guests know where to go, parking info, etc.",
+   ["Accessibility information.", "A map of the location (perhaps a Google Maps link)."]),
+ "dining.html": ("Ensure guests know there are food and beverage options which will be accessible even without a ticket, so general park goers can enjoy.",
+   ["Key information about the food vendors.", "Alcoholic beverages and ID checks.", "Links to the same daily PDFs as the Schedule."]),
+ "faqs.html": ("The ability to answer FAQs about the event, venue, etc.",
+   ["Add and reorder questions as needed, with hyperlinks in the answers.", "Permanent FAQ list with the answer collapsible below each question."]),
+ "get-involved.html": ("This is the main page where people are directed to get involved: vote for the productions being considered for this year, audition for roles, work in various positions, volunteer in various positions, donate to our non-profit partner organization (link to their donation page), announcements for meet-ups, and buy tickets.",
+   ["Clear sections for information, sign up, and calls to action.", "Some sort of voting ability, or an integration and link to a Google Form.", "Audition, work and volunteer areas need a signup form to collect info and upload a resume, etc."]),
+ "partners.html": ("This page highlights all corporate partnerships to include sponsorship levels with the following designations: EGT, EGP, FoEG, Sponsors, Grants, Patrons, Donors.",
+   ["A section for each, with the ability to add logos, copy, and links.", "Every element editable by the team, as these lists are living and changing in real time.", "A Contact Us call to action linking to that page."]),
+ "vision-mission.html": ("This page will highlight the vision and mission of SGS.", ["Areas for images, headers, and paragraph copy."]),
+ "team.html": ("This page will highlight the key executive and admin positions of the company.",
+   ["Every individual has a headshot, title, bio, and contact email address.", "Ability to add additional positions as the company grows, and to reorder."]),
+ "east-goshen.html": ("This page will highlight the township and elaborate on our partnership with East Goshen.",
+   ["Space for copy, logos and images, with areas to link to the Township and Parks Department website.", "Areas for images, headers, and paragraph copy."]),
+ "press.html": ("This page will highlight all press articles.",
+   ["Images, periodical logos, teaser titles, and links to the full story or PDFs of the articles for a permanent historical archive.", "Built now; activated after the website is live. Add and reorder articles."]),
+ "gallery.html": ("This page will highlight video and still photos of the productions, with titles or information below each image.",
+   ["Add and reorder images and video.", "Open to a carousel-style scrolling presentation like the current company website's Works page.", "Built now; activated after the website is live."]),
+ "contact.html": ("Provide frictionless ways for inquiries to reach us with questions or to sign up for our newsletter.",
+   ["Custom inquiry form (with routing logic to a database and email generation)."]),
+}
+
+def inject(fname, body):
+    n = copy_note(fname)
+    i = body.find("</section>")
+    return body if not n or i < 0 else body[:i + 10] + n + body[i + 10:]
+
+def copy_note(fname):
+    if fname not in COPY:
+        return ""
+    purpose, keys = COPY[fname]
+    lis = "".join(f"<li>{escape(k)}</li>" for k in keys)
+    return (f'<section class="band birch copy-note"><div class="wrap"><p class="lead"><b>Purpose.</b> {escape(purpose)}</p>'
+            f'<details class="cn" open><summary>Key sections</summary><ul>{lis}</ul></details></div></section>')
+
 def page(fname, title, body, desc, footer_gap=True):
     html = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
@@ -192,7 +235,7 @@ def page(fname, title, body, desc, footer_gap=True):
 </head><body>
 {header(fname)}
 <main id="main">
-{body}
+{inject(fname, body)}
 </main>
 {footer()}
 <script src="assets/site.js"></script>

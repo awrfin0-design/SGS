@@ -10,9 +10,9 @@ HERE = Path(__file__).parent
 NIGHTS = [("Mon", "July 12", "Story A", "Family"), ("Tue", "July 13", "Story B", "Adult"), ("Wed", "July 14", "Story C", "Family"),
           ("Thu", "July 15", "Story D", "Adult"), ("Fri", "July 16", "Story E", "Family"), ("Sat", "July 17", "Story F", "Adult"),
           ("Sun", "July 18", "Story A", "Family")]
-EXPLORE = [("Performances", "performances.html", 0), ("Food &amp; Beverage", "dining.html", 0), ("Get Involved", "get-involved.html", 1),
+EXPLORE = [("Performances", "performances.html", 1), ("Food &amp; Beverage", "dining.html", 1), ("Get Involved", "get-involved.html", 1),
            ("Vision &amp; Mission", "vision-mission.html", 1), ("Our Team", "team.html", 1), ("Partners &amp; Supporters", "partners.html", 1),
-           ("East Goshen", "east-goshen.html", 1), ("Gallery of Photos &amp; Videos", "gallery.html", 0), ("Press", "press.html", 0)]
+           ("East Goshen", "east-goshen.html", 1), ("Gallery of Photos &amp; Videos", "gallery.html", 1), ("Press", "press.html", 1)]
 PAL = [  # sky top, sky bottom, sun, hill far, hill mid, hill near, ink, name
     ("#ffcf9e", "#ff8a6b", "#fff3c4", "#e0705c", "#c4524a", "#8f3a3d", "#2a0f12", "Coral dawn"),
     ("#120b3a", "#4b2a8c", "#e9e4ff", "#3a2478", "#2a1a5c", "#160d36", "#f1ecff", "Violet night"),

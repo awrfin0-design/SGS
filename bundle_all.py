@@ -9,10 +9,10 @@ SITE, DEL = ROOT / "website", ROOT / "deliverables"
 CSS = (SITE / "assets/site.css").read_text()
 SITEJS = (SITE / "assets/site.js").read_text()
 LIVE = ["index", "get-involved", "partners", "about", "east-goshen", "vision-mission", "team", "cast", "contact", "vote", "tickets", "checkout", "checkout-flow",
-        "privacy", "terms", "copyright", "cookies", "modules", "404"]
-PREVIEW = [("schedule", "Schedule / Calendar"), ("getting-there", "Getting There & Location"), ("dining", "Dining"), ("faqs", "FAQs"),
-           ("performances", "Performances"), ("performance-detail", "Performance detail (sub-page)"), ("gallery", "Gallery"), ("press", "Press")]
-ALL = LIVE + [p for p, _ in PREVIEW]
+        "privacy", "terms", "copyright", "cookies", "modules", "404",
+        "schedule", "getting-there", "dining", "faqs", "performances", "performance-detail", "gallery", "press"]
+PREVIEW = []
+ALL = LIVE
 NAME = lambda p: "home" if p == "index" else p
 title = lambda h: re.search(r"<title>(.*?) \| SGS</title>", h).group(1)
 
