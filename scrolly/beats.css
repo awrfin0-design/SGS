@@ -171,3 +171,6 @@ body.intro .hdr>*,body.intro #bedT,body.intro #scrub,body.intro .p2{opacity:0;po
 #wMark small{display:block;margin-top:.9em;font:400 clamp(11px,1.5vw,17px)/1 system-ui,sans-serif;letter-spacing:.7em;text-transform:uppercase;padding-left:.7em;opacity:.85}
 body.logo-wait .hdr .logo{opacity:0}
 .hdr .logo{transition:opacity .35s}
+
+/* the scene runs full-bleed behind the floating header */
+#world{--hdr:0px;margin-top:-76px}
