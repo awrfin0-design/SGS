@@ -2036,7 +2036,7 @@ requestAnimationFrame(frame);})();
    Ground and cloud textures are cut from the client's meadow photograph. Driven by window.__pv. */
 (function(){
 const cv=document.getElementById("s2d"),world=document.getElementById("world");if(!cv||!world){document.body.classList.add("ready");return}
-const c=cv.getContext("2d"),RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let c=cv.getContext("2d");const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,k)=>a+(b-a)*k,sm=k=>k*k*(3-2*k),ss=(a,b,v)=>sm(cl((v-a)/(b-a)));
 const VW=1600,VH=900,HZ=478;
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -2124,8 +2124,8 @@ function buildStatic(){
   HILLS=[hill(0),hill(1)];
   TREES=[
    {x:195,y:650,s:makeTree(300,430,11,[[255,85,170],[70,90,255]])},{x:62,y:712,s:makeTree(220,320,12,[[255,130,70],[170,70,255]])},
-   {x:1405,y:652,s:makeTree(360,520,13,[[255,100,70],[90,80,255]])},{x:1552,y:704,s:makeTree(260,380,14,[[255,80,190],[70,110,255]])}];
-  const mids=[{x:1318,y:560,s:makeTree(180,250,23,[[255,90,170],[70,110,255]])}];
+   {x:1500,y:652,s:makeTree(360,520,13,[[255,100,70],[90,80,255]])},{x:1600,y:704,s:makeTree(260,380,14,[[255,80,190],[70,110,255]])}];
+  const mids=[];
   BASE={far,mids};built=true}
 
 /* ---------- logo ---------- */
@@ -2209,7 +2209,9 @@ function head(x,y,z,col,on,tilt,t){ // moving-head fixture: yoke, body, lens
 /* the stage is a real box in a pinhole camera: eye height 1, focal 520, yawed so the right wall shows */
 const SG={W:4.4,D:3.4,H:1.85,phi:-.44,frx:.38,frz:3.3,f:520,eye:1};
 const SGc=Math.cos(SG.phi),SGs=Math.sin(SG.phi),SOX=SG.frx-SG.W*SGc,SOZ=SG.frz-SG.W*SGs;
-function pr(u,w,h){const X=SOX+u*SGc-w*SGs,Z=SOZ+u*SGs+w*SGc,k=SG.f/Z;return[800+X*k,HZ+(SG.eye-h)*k,k]}
+let SHX=0;
+function pr(u,w,h){const X=SOX+u*SGc-w*SGs,Z=SOZ+u*SGs+w*SGc,k=SG.f/Z;return[800+X*k+SHX,HZ+(SG.eye-h)*k,k]}
+{const p0=pr(SG.W/2,SG.D/2,0);SHX=(1600-p0[0])/2} /* stage centre moves half the distance to the right edge */
 function qd(a,b,d,e){c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.lineTo(d[0],d[1]);c.lineTo(e[0],e[1]);c.closePath()}
 function stripF(img,al,ua,ub,ha,hb,tile,w){if(!img||al<.01)return;const n=Math.max(2,Math.ceil((ub-ua)*11));c.globalAlpha=al;
   for(let i=0;i<n;i++){const u0=ua+(ub-ua)*i/n,u1=ua+(ub-ua)*(i+1)/n,A=pr(u0,w,hb),B=pr(u1,w,hb),C=pr(u0,w,ha),D=pr(u1,w,ha),y0=(A[1]+B[1])/2,y1=(C[1]+D[1])/2,sx=(((u0/tile)%1)+1)%1*512,sw=Math.max(1,Math.min(512-sx,(u1-u0)/tile*512));
@@ -2237,7 +2239,14 @@ function seating(a,det,lights,nm,br){if(a<.02)return;if(!CH)buildSeats();
   if(lights>.02){c.globalCompositeOperation="lighter";c.strokeStyle=`rgba(255,120,190,${.4*lights})`;c.lineWidth=1.3;c.beginPath();CH.forEach(row=>row.back.forEach(q=>{c.moveTo(q[0][0],q[0][1]);c.lineTo(q[1][0],q[1][1])}));c.stroke();c.strokeStyle=`rgba(110,140,255,${.22*lights})`;c.beginPath();CH.forEach(row=>row.back.forEach(q=>{c.moveTo(q[1][0],q[1][1]);c.lineTo(q[1][0],q[2][1])}));c.stroke()}
   const al=ss(.4,.7,nm);if(al>.02){c.globalCompositeOperation="lighter";c.globalAlpha=a*al*.85;CH.forEach(row=>row.aisle.forEach(p=>{const z=Math.max(6,p[2]*.07);c.drawImage(GL.amber,p[0]-z,p[1]-z,z*2,z*2)}))}
   c.restore()}
+let LY=null,lyc=null;
 function stage(t,r,det,lights,sx,T){const a=r*(1-sx);if(a<.01)return;
+  if(a>.995){stageDraw(t,1,det,lights,0,T);return}
+  /* partial opacity: draw the whole stage into its own layer, then composite it at one alpha so every part fades together */
+  const m=c,tr=m.getTransform();if(!LY||LY.width!==cv.width||LY.height!==cv.height){LY=document.createElement("canvas");LY.width=cv.width;LY.height=cv.height;lyc=LY.getContext("2d")}
+  lyc.setTransform(1,0,0,1,0,0);lyc.clearRect(0,0,LY.width,LY.height);lyc.setTransform(tr);c=lyc;stageDraw(t,1,det,lights,0,T);c=m;
+  m.save();m.setTransform(1,0,0,1,0,0);m.globalAlpha=a;m.drawImage(LY,0,0);m.restore()}
+function stageDraw(t,r,det,lights,sx,T){const a=r*(1-sx);if(a<.01)return;
   const{W,D,H}=SG,FB=BAKED.facade,MT=BAKED.metal,PL=BAKED.planks,nm=window.__nm||0,br=window.__br||1,sc=window.__sunC||[255,170,110];
   const texF=(B,ua,ub,ha,hb,tile,al,w)=>{if(!B)return;stripF(B.sun,al*(1-nm)*(.3+.7*br),ua,ub,ha,hb,tile,w);stripF(B.moon,al*(.25+.75*nm),ua,ub,ha,hb,tile,w);c.globalAlpha=a};
   const texS=(B,wa,wb,ha,hb,tile,al,u)=>{if(!B)return;stripS(B.sun,al*(1-nm)*(.3+.7*br),wa,wb,ha,hb,tile,u);stripS(B.moon,al*(.25+.75*nm),wa,wb,ha,hb,tile,u);c.globalAlpha=a};
