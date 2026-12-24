@@ -18,7 +18,7 @@ function flower(petal,center){return sprite(26,26,(g,w,h)=>{g.translate(w/2,h/2)
   g.fillStyle="#fff6b0";for(let i=0;i<6;i++){const a=i*1.05;g.beginPath();g.arc(Math.cos(a)*3.6,Math.sin(a)*3.6,.9,0,7);g.fill()}})}
 function petal(col){return sprite(14,10,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,"#fff");gr.addColorStop(1,col);g.fillStyle=gr;
   g.beginPath();g.moveTo(1,h/2);g.bezierCurveTo(w*.3,-2,w,1,w-1,h/2);g.bezierCurveTo(w,h-1,w*.3,h+2,1,h/2);g.fill()})}
-function leafV(base,hi,lo,blur){const v=[];for(let k=0;k<4;k++){const jit=(k-1.5)*.07;v.push(sprite(52,10,(g,w,h)=>{if(blur)g.filter="blur("+blur+"px)";
+function leafV(base,hi,lo,blur){const v=[];for(let k=0;k<4;k++){const jit=(k-1.5)*.07;v.push(sprite(104,20,(g0,w0,h0)=>{const g=g0,w=52,h=10;g0.scale(2,2);if(blur)g.filter="blur("+blur+"px)";
   const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,hi);gr.addColorStop(.5,base);gr.addColorStop(1,lo);g.fillStyle=gr;g.globalAlpha=.92;
   g.beginPath();g.moveTo(0,h/2);g.bezierCurveTo(w*.18,h*.05,w*.62,-.6,w,h/2+jit*2);g.bezierCurveTo(w*.62,h+.6,w*.2,h*.98,0,h/2);g.fill();g.globalAlpha=1;
   g.strokeStyle="rgba(235,245,190,"+(.3+jit)+")";g.lineWidth=.55;g.beginPath();g.moveTo(1,h/2);g.lineTo(w-4,h/2+jit);g.stroke();
@@ -28,8 +28,8 @@ const FLOW=[flower("rgba(240,196,210,.85)","#a85a78"),flower("rgba(250,244,240,.
 const PET=[petal("#e8b6c6"),petal("#f4e8e6"),petal("#d99ab0")];
 
 /* ---------- strands (verlet ropes) ---------- */
-const LAYERS=[{n:292,len:[.6,.95],nodes:12,thin:1,skip:2,scale:.5,stem:"rgba(118,128,84,.5)",li:3,depth:.35,bloom:.028,alpha:.55},
-              {n:270,len:[.68,1],nodes:14,thin:1,scale:.72,stem:"rgba(96,98,56,.82)",li:0,depth:.6,bloom:.04,alpha:.85},
+const LAYERS=[{n:215,len:[.6,.95],nodes:12,thin:1,skip:2,scale:.5,stem:"rgba(118,128,84,.5)",li:3,depth:.35,bloom:.028,alpha:.55},
+              {n:205,len:[.68,1],nodes:14,thin:1,scale:.72,stem:"rgba(96,98,56,.82)",li:0,depth:.6,bloom:.04,alpha:.85},
               {n:213,len:[.76,1.05],nodes:17,scale:.95,stem:"rgba(86,82,46,.96)",li:1,depth:.85,bloom:.065,alpha:1},
               {n:63,len:[.88,1.15],nodes:20,scale:1.7,stem:"#3a3520",li:4,depth:1.15,bloom:.028,alpha:1}];
 let strands=[];
@@ -129,9 +129,10 @@ function bg(e,t){if(window.__s2d){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv
   for(let i=0;i<4;i++){const y=H*(.62+i*.08),x=((t*.00002*(i+1)+i*.3)%1.4-.2)*W,m=c.createRadialGradient(x,y,5,x,y,W*.35);m.addColorStop(0,"rgba(170,215,150,.08)");m.addColorStop(1,"rgba(170,215,150,0)");c.fillStyle=m;c.fillRect(0,0,W,H)}
   motes.forEach(q=>{q.ph+=.01;const x=(q.x+Math.sin(q.ph)*.01)*W,y=((q.y-t*.000012*q.s)%1+1)%1*H,a=.35+.35*Math.sin(t*.002+q.ph*3);c.fillStyle=`rgba(255,226,160,${a})`;c.beginPath();c.arc(x,y,q.s,0,7);c.fill()});
   c.globalCompositeOperation="source-over"}
-function drawStrands(layer,t){const L=layer[0].L,imgs=LEAFV[L.li],img=imgs[0],lw=img.width*.5*L.scale*(L.depth>.8?1.25:1.1),lh=img.height*.5*L.scale*(L.depth>.8?1.25:1.1);
-  c.globalAlpha=L.alpha;layer.forEach((s,si)=>{if(TIER()>=1&&L.depth<.9&&(si&1)||TIER()>=2&&L.depth<.4)return;const nd=s.nd,n=nd.length;c.setTransform(dpr,0,0,dpr,0,0);c.strokeStyle=L.stem;c.lineWidth=(L.depth>.8?2.5:1.6)*L.scale;c.beginPath();c.moveTo(nd[0].x,nd[0].y);
+function drawStrands(layer,t){const L=layer[0].L,imgs=LEAFV[L.li],img=imgs[0],lw=img.width*.25*L.scale*(L.depth>.8?1.25:1.1),lh=img.height*.25*L.scale*(L.depth>.8?1.25:1.1);
+  c.globalAlpha=L.alpha;layer.forEach((s,si)=>{if(TIER()>=1&&L.depth<.9&&(si&1)||TIER()>=2&&L.depth<.4)return;const nd=s.nd,n=nd.length;c.setTransform(dpr,0,0,dpr,0,0);c.strokeStyle=L.stem;c.lineWidth=(L.depth>.8?2.6:1.6)*L.scale;c.beginPath();c.moveTo(nd[0].x,nd[0].y);
     for(let i=1;i<n-1;i++){const mxp=(nd[i].x+nd[i+1].x)/2,myp=(nd[i].y+nd[i+1].y)/2;c.quadraticCurveTo(nd[i].x,nd[i].y,mxp,myp)}c.stroke();
+    if(L.depth>.8){c.save();c.translate(-.7,0);c.strokeStyle="rgba(214,206,150,.28)";c.lineWidth=.8*L.scale;c.stroke();c.restore()}
     for(let i=1;i<n;i++){if(L.skip&&i%L.skip)continue;const a=nd[i-1],b=nd[i],ang=Math.atan2(b.y-a.y,b.x-a.x);
       for(let j=(L.li&&!L.thin)?0:1;j<2;j++){const lr=s.lr[i*2+j],side=j?1:-1,tt=j?.35:.8,x=lerp(a.x,b.x,tt),y=lerp(a.y,b.y,tt),an=ang+side*(.42+lr.a)+Math.sin(t*.002+i+s.ph)*.08;
         const co=Math.cos(an)*dpr,si=Math.sin(an)*dpr,sc=lr.s*(1-i/n*.25);c.setTransform(co*sc,si*sc,-si*sc,co*sc,x*dpr,y*dpr);c.drawImage(imgs[(i+j+si)&3],0,-lh/2,lw,lh)}}

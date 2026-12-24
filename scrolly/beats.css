@@ -62,7 +62,7 @@
 .scrub button.cur{background:#888;transform:scale(1.4)}
 body.away .scrub,body.nostory .scrub,body.nostory .bed{opacity:0;pointer-events:none;visibility:hidden}
 /* beat editor (review tool) */
-.bed{position:fixed;left:16px;top:calc(var(--hdr) + 14px);z-index:95;font:14px/1.35 system-ui,sans-serif;color:#0a0a0a}
+.bed{position:fixed;left:16px;top:152px;z-index:95;font:14px/1.35 system-ui,sans-serif;color:#0a0a0a}
 .bed-t{background:#0a0a0a;color:#fff;border:0;border-radius:999px;padding:11px 18px 11px 38px;font:700 14px system-ui,sans-serif;cursor:pointer;position:relative;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .bed-t::before{content:"";position:absolute;left:16px;top:50%;width:14px;height:10px;margin-top:-5px;background:linear-gradient(#fff 0 2px,transparent 2px 4px,#fff 4px 6px,transparent 6px 8px,#fff 8px 10px)}
 .bed-p{position:absolute;left:0;top:52px;width:min(420px,calc(100vw - 32px));max-height:calc(100vh - var(--hdr) - 90px);overflow:auto;background:#fff;border:1.5px solid #0a0a0a;border-radius:16px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.25);animation:bedin .3s var(--ease)}

@@ -15,7 +15,7 @@ const IMG={};let ready=0,built=false;
 
 /* ---------- time of day ---------- */
 const K=[
- {t:0,  st:[92,148,214],sb:[192,220,240],gl:[255,246,222],ga:.34,sy:140,tint:[255,255,255],br:1,  fog:[214,228,240],fa:.10,star:0,moon:0},
+ {t:0,  st:[104,150,200],sb:[196,218,232],gl:[255,246,222],ga:.34,sy:140,tint:[255,255,255],br:1,  fog:[214,228,240],fa:.10,star:0,moon:0},
  {t:.24,st:[108,142,204],sb:[250,214,152],gl:[255,208,132],ga:.62,sy:300,tint:[255,234,200],br:.95,fog:[250,216,172],fa:.12,star:0,moon:0},
  {t:.5, st:[70,78,150], sb:[255,128,84], gl:[255,112,66], ga:.9, sy:462,tint:[255,176,140],br:.72,fog:[255,152,122],fa:.16,star:0,moon:0},
  {t:.72,st:[24,30,86],  sb:[138,74,124],gl:[230,92,112], ga:.38,sy:520,tint:[128,128,198],br:.48,fog:[112,86,142],fa:.18,star:.3,moon:.2},
@@ -29,19 +29,27 @@ const GL={w:glowSprite([255,255,255]),amber:glowSprite([255,190,100]),pink:glowS
 const PAL=[[255,70,175],[90,110,255],[255,140,60],[190,70,255]];
 function fogSprite(col){const o=mk(512,140),g=o.getContext("2d");for(let i=0;i<26;i++){const x=40+rnd()*432,y=30+rnd()*80,r=26+rnd()*54,rg=g.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,rgba(col,.2));rg.addColorStop(1,rgba(col,0));g.fillStyle=rg;g.fillRect(0,0,512,140)}return o}
 let FOG=[],GROUND,SKYC,STARS=[],TREES=[],FAR,BASE;
-function treePaint(w,h,sd,mode,pal){seed=sd;const o=mk(w,h),g=o.getContext("2d"),cx=w/2,gy=h-2,tw=w*.07;
-  const trunkCol=mode==="day"?["#3b3226","#6a5a44"]:mode==="night"?["#0a0c18","#161a2c"]:["#1a0a20","#7a3470"];
-  const tg=g.createLinearGradient(0,gy,0,h*.3);tg.addColorStop(0,trunkCol[0]);tg.addColorStop(1,trunkCol[1]);g.fillStyle=tg;
-  const lean=(rnd()-.5)*w*.08;g.beginPath();g.moveTo(cx-tw,gy);g.bezierCurveTo(cx-tw*.7,h*.62,cx-tw*.4+lean,h*.5,cx-tw*.3+lean,h*.34);g.lineTo(cx+tw*.3+lean,h*.34);g.bezierCurveTo(cx+tw*.4+lean,h*.5,cx+tw*.7,h*.62,cx+tw,gy);g.fill();
-  g.strokeStyle=mode==="day"?"rgba(20,14,8,.35)":"rgba(0,0,0,.4)";g.lineWidth=1;for(let i=0;i<14;i++){const x=cx-tw*.8+rnd()*tw*1.6;g.beginPath();g.moveTo(x,gy);g.quadraticCurveTo(x+lean*.3,h*.6,cx+lean*.5+(x-cx)*.3,h*.38);g.stroke()}
-  g.strokeStyle=g.fillStyle=trunkCol[1];g.lineCap="round";for(let i=0;i<9;i++){const a=-Math.PI/2+(rnd()-.5)*2.2,L=w*(.16+rnd()*.2),x0=cx+lean,y0=h*(.36+rnd()*.12);g.lineWidth=tw*(.34+rnd()*.3);g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo(x0+Math.cos(a)*L*.5,y0+Math.sin(a)*L*.5-10,x0+Math.cos(a)*L,y0+Math.sin(a)*L);g.stroke()}
-  const n=Math.round(w*h/95);for(let i=0;i<n;i++){const a=rnd()*6.283,rr=Math.sqrt(rnd()),ex=cx+Math.cos(a)*rr*w*.47,ey=h*.3+Math.sin(a)*rr*h*.27,k=1-(ey/h),r=5+rnd()*13;
-    let col;if(mode==="day"){const hh=84+rnd()*40,ll=17+k*30+rnd()*9;col=`hsl(${hh},${34+rnd()*22}%,${ll}%)`}
-    else if(mode==="night"){col=`hsl(${216+rnd()*30},${24+rnd()*20}%,${5+k*9+rnd()*4}%)`}
-    else{const p=pal,t=cl((ey-h*.04)/(h*.5)),c0=p[0],c1=p[1];col=`rgb(${lerp(c1[0],c0[0],t)*(.6+rnd()*.5)|0},${lerp(c1[1],c0[1],t)*(.55+rnd()*.5)|0},${lerp(c1[2],c0[2],t)*(.65+rnd()*.45)|0})`}
-    g.fillStyle=col;g.beginPath();g.ellipse(ex,ey,r*1.15,r*.8,rnd()*3,0,6.283);g.fill()}
+function treePaint(w,h,sd,mode,pal,far){seed=sd;const o=mk(w,h),g=o.getContext("2d"),cx=w/2,gy=h-2,tw=w*.065;
+  const trunkCol=mode==="day"?["#2e261c","#7a684e"]:mode==="night"?["#07080f","#171b2e"]:["#160a1c","#7a3470"];
+  const lean=(rnd()-.5)*w*.07,topY=h*.4;
+  // trunk: lit on the left, shadowed on the right, with bark fissures and a root flare
+  const tg=g.createLinearGradient(cx-tw,0,cx+tw,0);tg.addColorStop(0,trunkCol[1]);tg.addColorStop(.45,trunkCol[1]);tg.addColorStop(1,trunkCol[0]);g.fillStyle=tg;
+  g.beginPath();g.moveTo(cx-tw*1.35,gy);g.bezierCurveTo(cx-tw*.95,gy-h*.04,cx-tw*.8,h*.62,cx-tw*.42+lean,topY);g.lineTo(cx+tw*.42+lean,topY);g.bezierCurveTo(cx+tw*.8,h*.62,cx+tw*.95,gy-h*.05,cx+tw*1.9,gy);g.fill();
+  g.lineCap="round";for(let k=0;k<(far?6:26);k++){const x=cx-tw*.85+rnd()*tw*1.7,a=mode==="day"?.34:.45;g.strokeStyle=rnd()<.7?`rgba(0,0,0,${a})`:`rgba(255,235,200,${mode==="day"?.1:.05})`;g.lineWidth=.6+rnd()*1.5;g.beginPath();g.moveTo(x,gy-4);g.bezierCurveTo(x+(rnd()-.5)*8,h*.72,cx+lean*.6+(x-cx)*.4,h*.55,cx+lean+(x-cx)*.35,topY+rnd()*30);g.stroke()}
+  // limbs that carry the canopy
+  g.strokeStyle=trunkCol[1];for(let k=0;k<(far?5:9);k++){const a=-Math.PI/2+(rnd()-.5)*2.5,L=w*(.17+rnd()*.2),x0=cx+lean,y0=h*(.38+rnd()*.1);g.lineWidth=tw*(.3+rnd()*.34);g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo(x0+Math.cos(a)*L*.55,y0+Math.sin(a)*L*.5-12,x0+Math.cos(a)*L,y0+Math.sin(a)*L);g.stroke()}
+  // canopy: clusters, each with a shaded body and sunlit leaf dabs on its upper left
+  const NC=far?14:30;for(let ci=0;ci<NC;ci++){const a=rnd()*6.283,rr=Math.sqrt(rnd()),ccx=cx+Math.cos(a)*rr*w*.4,ccy=h*.29+Math.sin(a)*rr*h*.2,R=w*(far?.13:.095)*(.8+rnd()*.7),vy=1-(ccy/h);
+    const body=mode==="day"?`hsl(${92+rnd()*26},${22+rnd()*9}%,${9+vy*11}%)`:mode==="night"?`hsl(${222+rnd()*18},${26+rnd()*12}%,${3.5+vy*5}%)`:`rgb(${lerp(pal[1][0],pal[0][0],cl(ccy/(h*.5)))*.38|0},${lerp(pal[1][1],pal[0][1],cl(ccy/(h*.5)))*.34|0},${lerp(pal[1][2],pal[0][2],cl(ccy/(h*.5)))*.42|0})`;
+    g.fillStyle=body;g.beginPath();g.ellipse(ccx,ccy,R*1.25,R*.95,rnd()*.6-.3,0,6.283);g.fill();
+    const nd=far?10:Math.round(R*R/5.5);for(let d=0;d<nd;d++){const da=rnd()*6.283,dr=Math.sqrt(rnd())*R*1.15,dx=Math.cos(da)*dr,dy=Math.sin(da)*dr*.8,lit=cl(.5-(dx+dy)/(R*2.3)),lr=(far?3:2.2)+rnd()*(far?5:3.4);let col;
+      if(mode==="day")col=`hsl(${70+rnd()*52},${24+rnd()*16}%,${12+lit*30+rnd()*8}%)`;
+      else if(mode==="night")col=`hsl(${214+rnd()*30},${24+rnd()*20}%,${4+lit*7+rnd()*3}%)`;
+      else{const t=cl((ccy+dy-h*.05)/(h*.5)),cf=.5+lit*.75+rnd()*.3;col=`rgb(${Math.min(255,lerp(pal[1][0],pal[0][0],t)*cf)|0},${Math.min(255,lerp(pal[1][1],pal[0][1],t)*cf*.9)|0},${Math.min(255,lerp(pal[1][2],pal[0][2],t)*cf)|0})`}
+      g.fillStyle=col;g.beginPath();g.ellipse(ccx+dx,ccy+dy,lr*1.25,lr*.62,rnd()*3.14,0,6.283);g.fill()}}
+  if(far){const t=mk(w,h),tg2=t.getContext("2d");tg2.filter="blur(1.6px)";tg2.drawImage(o,0,0);return t}
   return o}
-function makeTree(w,h,sd,pal){return{w,h,day:treePaint(w,h,sd,"day"),night:treePaint(w,h,sd,"night"),lit:treePaint(w,h,sd,"lit",pal)}}
+function makeTree(w,h,sd,pal,far){return{w,h,day:treePaint(w,h,sd,"day",null,far),night:treePaint(w,h,sd,"night",null,far),lit:treePaint(w,h,sd,"lit",pal,far)}}
 function buildStatic(){
   seed=3;
   // sky: cloud texture from the meadow photograph (grey-scaled), plus stars
@@ -56,11 +64,11 @@ function buildStatic(){
     const fade=g.createLinearGradient(0,0,0,50);fade.addColorStop(0,"rgba(90,120,70,.55)");fade.addColorStop(1,"rgba(90,120,70,0)");g.fillStyle=fade;g.fillRect(0,0,VW,50)}
   FOG=[[255,255,255],[255,110,190],[110,130,255]].map(fogSprite);
   // forest: a far row along the horizon, then framing trees either side of the stage
-  FAR=null;const far=[];for(let i=0;i<30;i++){const w=84+rnd()*60,h=w*(1.1+rnd()*.3);far.push({x:i*58-10+rnd()*24,y:HZ+12+rnd()*6,t:makeTree(w|0,h|0,40+i,[[200,110,255],[70,90,255]])})}
+  FAR=null;const far=[];for(let i=0;i<30;i++){const w=84+rnd()*60,h=w*(1.1+rnd()*.3);far.push({x:i*58-10+rnd()*24,y:HZ+12+rnd()*6,t:makeTree(w|0,h|0,40+i,[[200,110,255],[70,90,255]],true)})}
   TREES=[
    {x:140,y:700,s:makeTree(440,640,11,[[255,85,170],[70,90,255]])},{x:392,y:606,s:makeTree(320,470,12,[[255,130,70],[170,70,255]])},
    {x:1460,y:700,s:makeTree(440,640,13,[[255,100,70],[90,80,255]])},{x:1208,y:606,s:makeTree(320,470,14,[[255,80,190],[70,110,255]])}];
-  const mids=[];
+  const mids=[{x:70,y:560,s:makeTree(300,420,21,[[255,110,200],[90,100,255]])},{x:1530,y:560,s:makeTree(300,420,22,[[255,120,90],[110,90,255]])},{x:250,y:540,s:makeTree(240,340,23,[[255,90,170],[70,110,255]])},{x:1350,y:540,s:makeTree(240,340,24,[[255,140,80],[150,80,255]])}];
   BASE={far,mids};built=true}
 
 /* ---------- logo ---------- */
@@ -78,7 +86,7 @@ const flies=Array.from({length:34},()=>({x:rnd()*VW,y:HZ+30+rnd()*330,ph:rnd()*6
 let W=0,H=0,dpr=1,tl=[],lastDraw=0;
 function size(){dpr=Math.min(window.__tier?1:1.25,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;if(!W)return;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);tl=[]}
 addEventListener("resize",size);size();
-const L1=mk(VW,VH),L2=mk(VW,VH);
+const L1=mk(VW,VH),L2=mk(VW,VH),BL=mk(240,135),BLc=BL.getContext("2d");
 function treeLayer(L,list,nm,up,warm,pl){const g=L.getContext("2d");g.clearRect(0,0,VW,VH);
   list.forEach(o=>{const s=o.s||o.t,x=o.x-s.w/2,y=o.y-s.h;g.globalAlpha=1;g.drawImage(s.day,x,y);if(nm>.01){g.globalAlpha=nm;g.drawImage(s.night,x,y)}
     if(up>.01){g.globalAlpha=up*(.82+.18*Math.sin(pl+o.x));g.drawImage(s.lit,x,y)}});g.globalAlpha=1;
@@ -97,6 +105,9 @@ function stage(t,r,det,lights,sx,T){const a=r*(1-sx);if(a<.01)return;const cx=80
     // truss with fixtures
     c.fillStyle="#12151c";c.fillRect(cx-sw/2-30,top-26,sw+60,16);c.strokeStyle="rgba(255,255,255,.18)";c.lineWidth=1;c.beginPath();for(let x=cx-sw/2-30;x<cx+sw/2+30;x+=14){c.moveTo(x,top-26);c.lineTo(x+7,top-10);c.lineTo(x+14,top-26)}c.stroke();
     c.fillStyle="#0c0e13";c.fillRect(cx-sw/2-30,top-26,16,200);c.fillRect(cx+sw/2+14,top-26,16,200);
+    // speaker stacks and the LED back wall
+    [-1,1].forEach(sd=>{const bx=cx+sd*(sw/2+62);for(let k=0;k<3;k++){c.fillStyle='#0b0d12';c.fillRect(bx-24,fy-14-(k+1)*46,48,44);c.strokeStyle='rgba(255,255,255,.1)';c.strokeRect(bx-24,fy-14-(k+1)*46,48,44);c.fillStyle='#05060a';c.beginPath();c.arc(bx,fy-14-(k+1)*46+22,14,0,6.283);c.fill();c.strokeStyle='rgba(255,255,255,.07)';c.stroke()}});
+    if(lights>.01)for(let i=0;i<22;i++){const lx=cx-250+i*(500/21),pp=.5+.5*Math.sin(t*.0016+i*.5);c.fillStyle=rgba(PAL[i%4],(.25+.4*pp)*lights);c.fillRect(lx-3,top+54,6,fy-14-top-60)}
     // steps
     [-170,170].forEach(o=>{for(let s=0;s<3;s++){c.fillStyle=`rgba(${20+s*6},${22+s*6},${30+s*8},1)`;c.fillRect(cx+o-60+s*7,fy+s*8,120-s*14,8);c.fillStyle=`rgba(255,255,255,${.1+lights*.25})`;c.fillRect(cx+o-60+s*7,fy+s*8,120-s*14,1.5)}})}
   c.restore();
@@ -119,6 +130,7 @@ function frame(t){requestAnimationFrame(frame);if(!built||!W)return;const r0=wor
   const cu=window.__cur||0;if(cu>1.6&&(lastDraw++&1))return;
   const pv=window.__pv||0,tt=RM?0:t;
   // timeline
+  cv.style.filter=pv<.09?`blur(${(5*(1-ss(0,.085,pv))).toFixed(1)}px) saturate(1.1)`:"none";
   const T=ss(.07,.62,pv),stageR=ss(.12,.24,pv),det=ss(.2,.55,pv),lights=ss(.52,.66,pv)*(1-ss(.7,.76,pv)),sx=ss(.7,.8,pv),up=ss(.5,.64,T*.0+pv),lg=ss(.78,.9,pv),dk=ss(.92,1,pv);
   const k=kf(T),nm=ss(.32,.88,T);window.__sunC=k.gl;
   c.setTransform(cv.width/VW*(W/W),0,0,cv.height/VH,0,0);
@@ -152,6 +164,8 @@ function frame(t){requestAnimationFrame(frame);if(!built||!W)return;const r0=wor
   if(nm>.25){c.save();c.globalCompositeOperation="lighter";flies.forEach(f=>{f.ph+=.012;f.x+=Math.cos(f.ph*.7)*.35;f.y+=Math.sin(f.ph*.9)*.22;if(f.x<0)f.x=VW;if(f.x>VW)f.x=0;c.globalAlpha=(.15+.85*Math.max(0,Math.sin(f.ph*1.3)))*ss(.25,.6,nm);const z=26*f.s;c.drawImage(GL[f.k],f.x-z/2,f.y-z/2,z,z)});c.restore()}
   // the day closes: after the stage leaves, the meadow settles into deep night so the mark can read
   if(sx>.001){c.fillStyle=`rgba(4,6,18,${sx*.62})`;c.fillRect(-300,-300,VW+600,VH+600)}
+  // bloom: a cheap soft glow from the brightest parts of the frame
+  if(!window.__tier&&(lights>.05||k.ga>.3)){BLc.filter="brightness(.7) contrast(1.9) blur(1.5px)";BLc.drawImage(cv,0,0,cv.width,cv.height,0,0,BL.width,BL.height);BLc.filter="none";c.save();c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation="lighter";c.globalAlpha=.5;c.imageSmoothingQuality="high";c.drawImage(BL,0,0,cv.width,cv.height);c.restore()}
   // logo
   if(lc){drawLogo(lg);
     const vw=innerWidth,vh=innerHeight,Lw=Math.min(vw*.4,430),Lh=Lw*LH/LW,cxs=vw/2,cys=vh*.42,hd=document.querySelector(".hdr .logo"),hr=hd?hd.getBoundingClientRect():{left:24,top:10,width:56,height:49};
