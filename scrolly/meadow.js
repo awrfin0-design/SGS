@@ -117,7 +117,7 @@ const HF={x0:122/495,x1:389/495,y0:126/423,y1:301/423};let FL=null,fmKey="";
 const uiEl=document.querySelector("#world .w-ui");
 function frameLayout(){if(!fw||!cv.clientWidth)return;const vw=cv.clientWidth,vh=cv.clientHeight,asp=(LW/LH)||1.17,hf=HF.y1-HF.y0,wf=HF.x1-HF.x0;
   /* the whole logo stays inside the screen: sticks, frame and title all visible before Enter */
-  const FH=Math.max(200,Math.min(.7*vh,.9*vw/asp)),BW=FH*asp,y=vh*.075,x=(vw-BW)/2,cx=x+(HF.x0+HF.x1)/2*BW,cy=y+(HF.y0+HF.y1)/2*FH;
+  const BW=vw*.97,FH=Math.max(200,vh*.77),y=vh*.025,x=(vw-BW)/2,cx=x+(HF.x0+HF.x1)/2*BW,cy=y+(HF.y0+HF.y1)/2*FH;
   FL={vw,vh,FH,BW,x,y,cx,cy,hw:wf/2*BW,hh:hf/2*FH};
   FL.F=Math.max(Math.max(cx,vw-cx)/FL.hw,Math.max(cy,vh-cy)/FL.hh)*1.06;fmKey="";
   const top=y+FH*.985,fs=Math.max(18,Math.min(FL.hw*.2,(vh-top)*.5));

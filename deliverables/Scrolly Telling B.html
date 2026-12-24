@@ -980,10 +980,10 @@ body.clip .bed,body.clip #scrub{opacity:0;pointer-events:none}
 body.clip .cookie{display:none}
 
 /* the logo is the frame: the curtain is seen through it, and Enter pushes in through the opening */
-#wFrameBg{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(120% 95% at 50% 36%,#15241a 0%,#0b140e 52%,#040705 100%)}
-#wFrameBg::after{content:"";position:absolute;inset:0;opacity:.2;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+#wFrameBg{position:absolute;inset:0;z-index:3;pointer-events:none;background:#000}
+#wFrameBg::after{content:"";position:absolute;inset:0;opacity:0;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
 #wFrame{position:absolute;z-index:4;pointer-events:none;will-change:transform}
-#wFrame img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+#wFrame img{display:block;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none}
 .fw-title{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:calc(var(--fh,520px)*.012);text-align:center;color:#efe6d2;text-shadow:0 2px 24px rgba(0,0,0,.7)}
 .fw-title b{display:block;font:500 calc(var(--fh,520px)*.092)/1 "Cormorant SC","Cinzel","Trajan Pro",Georgia,serif;letter-spacing:.1em;white-space:nowrap;text-transform:uppercase}
 .fw-title small{display:block;margin-top:.8em;font:400 calc(var(--fh,520px)*.026)/1 system-ui,sans-serif;letter-spacing:.7em;text-transform:uppercase;padding-left:.7em;opacity:.8}
@@ -997,9 +997,9 @@ body.clip .cookie{display:none}
 #world .w-stage{overflow:hidden}
 
 body:not(.ready) #world,body:not(.ready) .hdr,body:not(.ready) .cookie,body:not(.ready) .bed,body:not(.ready) #layBtn,body:not(.ready) #introMode,body:not(.ready) .p2{opacity:0!important;visibility:hidden}
-body:not(.ready){background:#0b140e}
+body:not(.ready){background:#000}
 body.intro #world,body.intro .hdr{transition:opacity .9s ease}
-body.intro:not(.ready){background:#0b140e}
+body.intro:not(.ready){background:#000}
 </style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -6914,7 +6914,7 @@ const HF={x0:122/495,x1:389/495,y0:126/423,y1:301/423};let FL=null,fmKey="";
 const uiEl=document.querySelector("#world .w-ui");
 function frameLayout(){if(!fw||!cv.clientWidth)return;const vw=cv.clientWidth,vh=cv.clientHeight,asp=(LW/LH)||1.17,hf=HF.y1-HF.y0,wf=HF.x1-HF.x0;
   /* the whole logo stays inside the screen: sticks, frame and title all visible before Enter */
-  const FH=Math.max(200,Math.min(.7*vh,.9*vw/asp)),BW=FH*asp,y=vh*.075,x=(vw-BW)/2,cx=x+(HF.x0+HF.x1)/2*BW,cy=y+(HF.y0+HF.y1)/2*FH;
+  const BW=vw*.97,FH=Math.max(200,vh*.77),y=vh*.025,x=(vw-BW)/2,cx=x+(HF.x0+HF.x1)/2*BW,cy=y+(HF.y0+HF.y1)/2*FH;
   FL={vw,vh,FH,BW,x,y,cx,cy,hw:wf/2*BW,hh:hf/2*FH};
   FL.F=Math.max(Math.max(cx,vw-cx)/FL.hw,Math.max(cy,vh-cy)/FL.hh)*1.06;fmKey="";
   const top=y+FH*.985,fs=Math.max(18,Math.min(FL.hw*.2,(vh-top)*.5));
