@@ -174,3 +174,14 @@ body.logo-wait .hdr .logo{opacity:0}
 
 /* the scene runs full-bleed behind the floating header */
 #world{--hdr:0px;margin-top:-76px}
+
+/* clean entry: before Enter only the willow curtain; the scene fades in as it parts */
+#s2d{transition:opacity 1.3s ease}
+body.intro #s2d{opacity:0!important}
+body.intro .bed,body.intro #layBtn,body.intro #layPanel,body.intro .cookie,body.intro .p2,body.intro #introMode{opacity:0;pointer-events:none;visibility:hidden}
+.mode-g{left:150px}.mode-g b{font-weight:800}
+#wSkip{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:95;font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.8);text-shadow:0 1px 8px rgba(0,0,0,.6);opacity:0;transition:opacity .7s;pointer-events:none}
+body.clip #wSkip{opacity:1}
+body.clip .bed,body.clip #scrub{opacity:0;pointer-events:none}
+.cookie{left:auto;right:16px;bottom:76px}
+body.clip .cookie{display:none}

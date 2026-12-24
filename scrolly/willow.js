@@ -77,7 +77,26 @@ function glideTo(frac,d,done){glideY(sec.getBoundingClientRect().top+scrollY-(pa
 /* Enter is automatic only as far as the first screen: the curtain parts and the line blows in. Everything after is scroll-driven. */
 document.body.classList.add("intro");let introOn=true;const introOut=()=>{if(!introOn)return;introOn=false;document.body.classList.remove("intro")};
 addEventListener("scroll",()=>{if(scrollY>40)introOut()},{passive:true});addEventListener("hashchange",introOut);
-document.getElementById("wEnter").onclick=()=>{introOut();if(!soundOn)setSound(true);glideTo(.078,2800)};
+window.__bgA=1;
+/* intro mode: a timed clip (default) or the scroll-driven reveal; toggled from the pill bottom-left */
+const MK="sgsIntroMode";let mode="clip";try{mode=localStorage.getItem(MK)||"clip"}catch(e){}
+const modeBtn=document.createElement("button");modeBtn.type="button";modeBtn.id="introMode";modeBtn.className="snd-g mode-g";const paintMode=()=>{modeBtn.innerHTML="<b>Intro</b>&nbsp;"+(mode==="clip"?"Clip":"Scroll")};paintMode();
+modeBtn.onclick=()=>{mode=mode==="clip"?"scroll":"clip";try{localStorage.setItem(MK,mode)}catch(e){}paintMode()};document.body.appendChild(modeBtn);
+const skipEl=document.createElement("div");skipEl.id="wSkip";skipEl.textContent="Click to skip";document.body.appendChild(skipEl);
+let locked=false,skipClip=false;
+const stopKey=e=>{if(!locked)return;if(e.type==="keydown"){if(["Escape"," ","Enter"].includes(e.key))skipClip=true;if(["ArrowDown","ArrowUp","PageDown","PageUp","Home","End"," "].includes(e.key))e.preventDefault();return}e.preventDefault()};
+["wheel","touchmove","keydown"].forEach(ev=>addEventListener(ev,stopKey,{passive:false}));addEventListener("pointerdown",()=>{if(locked)skipClip=true});
+function yFor(f){return sec.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(stage).top)||0)+span()*f}
+function playClip(){
+  if(RM){scrollTo({top:yFor(.69),behavior:"instant"});return}
+  locked=true;skipClip=false;document.body.classList.add("clip");root.style.scrollBehavior="auto";cancelAnimationFrame(glide);
+  const D=7200,A1=1500,t0=performance.now();let skipT=0;
+  const pvAt=ms=>{if(ms<A1)return .085*ease(ms/A1);const k=(ms-A1)/(D-A1);return .085+(.69-.085)*(k*k*(3-2*k)*.6+k*.4)};
+  const step=n=>{let ms=n-t0;if(skipClip){if(!skipT)skipT=n;const q=Math.min(1,(n-skipT)/500);ms=ms+(D-ms)*ease(q);if(q>=1)ms=D}
+    scrollTo({top:yFor(pvAt(Math.min(ms,D))),behavior:"instant"});
+    if(ms<D)glide=requestAnimationFrame(step);else{locked=false;document.body.classList.remove("clip");root.style.scrollBehavior=""}};
+  glide=requestAnimationFrame(step)}
+document.getElementById("wEnter").onclick=()=>{introOut();if(!soundOn)setSound(true);if(mode==="clip")playClip();else glideTo(.078,2800)};
 function prog(){return cl(((parseFloat(getComputedStyle(stage).top)||0)-sec.getBoundingClientRect().top)/span())}
 document.addEventListener("sgs:gust",()=>{gustT=performance.now()});let fr=0;
 
@@ -116,7 +135,8 @@ function backdrop(){const o=document.createElement("canvas");o.width=W*dpr;o.hei
   const id=g.getImageData(0,0,o.width,o.height),d=id.data;for(let i=0;i<d.length;i+=4){const n=(r()-.5)*18;d[i]+=n;d[i+1]+=n;d[i+2]+=n}g.putImageData(id,0,0);
   const v=g.createRadialGradient(W/2,H*.5,H*.2,W/2,H*.5,Math.max(W,H)*.75);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(1,10,4,.65)");g.fillStyle=v;g.fillRect(0,0,W,H);return o}
 const motes=Array.from({length:28},()=>({x:Math.random(),y:Math.random(),s:.5+Math.random()*1.6,ph:Math.random()*6}));
-function bg(e,t){if(window.__s2d){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.setTransform(dpr,0,0,dpr,0,0);return}if(!BD||BD.width!==Math.round(W*dpr))BD=backdrop();c.setTransform(1,0,0,1,0,0);c.drawImage(BD,0,0);c.setTransform(dpr,0,0,dpr,0,0);
+function bg(e,t){const ba=window.__bgA==null?1:window.__bgA;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.setTransform(dpr,0,0,dpr,0,0);if(ba<.01)return;c.globalAlpha=ba;bg1(e,t);c.globalAlpha=1}
+function bg1(e,t){if(!BD||BD.width!==Math.round(W*dpr))BD=backdrop();c.setTransform(1,0,0,1,0,0);c.drawImage(BD,0,0);c.setTransform(dpr,0,0,dpr,0,0);
   // the clearing glows warmer as the curtain parts
   const gx=W/2,gy=H*.6,glow=c.createRadialGradient(gx,gy,10,gx,gy,Math.max(W,H)*.6);glow.addColorStop(0,`rgba(255,214,120,${.38+.4*e})`);glow.addColorStop(.35,`rgba(160,210,110,${.12+.14*e})`);glow.addColorStop(1,"rgba(0,0,0,0)");
   c.globalCompositeOperation="screen";c.fillStyle=glow;c.fillRect(0,0,W,H);
@@ -190,8 +210,8 @@ function frame(t){requestAnimationFrame(frame);if(!sec.offsetParent||!W){if(cv.c
     if(vis){chirpT-=dt;if(chirpT<=0){song();chirpT=420+Math.random()*700}}}
   if(r.bottom<0||r.top>innerHeight)return;
   if(((window.__cur||0)>1.6||TIER()>=2)&&(fr++&1))return;
-  p=prog();pv=RM?p:pv+(p-pv)*.13;window.__pv=pv;
-  if((window.__cur||0)>2.2&&pv>.97){if(frozen)return;frozen=true}else frozen=false;const e=ease(cl(pv/.085)),tt=RM?0:t;const wv=1-ease(cl((pv-.1)/.1));cv.style.opacity=wv;if(wv<.01){cv.style.visibility="hidden";ui.style.opacity=0;return}cv.style.visibility="visible";
+  p=prog();pv=RM?p:pv+(p-pv)*.13;window.__pv=pv;if(!introOn&&(window.__bgA==null||window.__bgA>0))window.__bgA=Math.max(0,(window.__bgA==null?1:window.__bgA)-dt*.017);
+  if((window.__cur||0)>2.2&&pv>.97){if(frozen)return;frozen=true}else frozen=false;const e=ease(cl(pv/.085)),tt=RM?0:t;const wv=1-ease(cl((pv-.07)/.06));cv.style.opacity=wv;if(wv<.01){cv.style.visibility="hidden";ui.style.opacity=0;return}cv.style.visibility="visible";
   cv.style.transform=`scale(${1+.32*e}) translateX(${(window.__camx||0)*-.06}px)`;cv.style.transformOrigin="50% 40%";
 
   if(!RM)sim(tt,dt,e);else sim(0,1,e);
