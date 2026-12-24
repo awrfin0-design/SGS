@@ -118,7 +118,7 @@ body.away .scrub,body.nostory .scrub,body.nostory .bed{opacity:0;pointer-events:
 #story .pfull .pdots button.on{background:currentColor;transform:scale(1.35)}
 @media (max-width:700px){#story .ps{flex-basis:calc(100% - 34px)}#story .pf-top{top:18px}#story .pf-top b{display:none}}
 /* willow-branch curtain intro */
-#willow{pointer-events:none;height:250vh}
+#willow{pointer-events:none;height:560vh}
 #world{position:relative;background:#0a160c}
 #world .w-stage{background:radial-gradient(ellipse at 50% 42%,#4a6f48 0%,#1b3a2a 55%,#0b1c14 100%);position:sticky;top:var(--hdr);height:calc(100vh - var(--hdr));margin-bottom:calc(var(--hdr) - 100vh);overflow:hidden}
 #world canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
@@ -162,3 +162,12 @@ body.intro .hdr>*,body.intro #bedT,body.intro #scrub,body.intro .p2{opacity:0;po
 #world .w-kick .k2{display:block;margin-top:.9em;font-size:.32em;letter-spacing:.2em;text-transform:uppercase;font-weight:500;opacity:0;transform:translateY(10px);transition:opacity 1.6s 2.4s,transform 1.6s 2.4s}
 #world .w-kick.blow .k2{opacity:.82;transform:none}
 #story .eyebrow{display:block;margin:0 0 14px;font-size:13px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;opacity:.85}
+
+/* day-to-night meadow intro, then the mark */
+#world .w-kick{display:none}
+#world #wLogo{position:fixed;inset:auto;left:0;top:0;width:512px;height:448px;transform-origin:0 0;max-width:none;z-index:66;pointer-events:none;opacity:0;filter:drop-shadow(0 0 18px rgba(255,236,200,.28))}
+#wMark{position:fixed;left:50%;transform:translateX(-50%);z-index:66;text-align:center;color:#f3efe6;opacity:0;pointer-events:none;text-shadow:0 2px 26px rgba(0,0,0,.7);top:60vh}
+#wMark b{display:block;font:500 clamp(24px,4.2vw,54px)/1 "Cormorant SC","Cinzel","Trajan Pro",Georgia,serif;letter-spacing:.09em;white-space:nowrap;text-transform:uppercase}
+#wMark small{display:block;margin-top:.9em;font:400 clamp(11px,1.5vw,17px)/1 system-ui,sans-serif;letter-spacing:.7em;text-transform:uppercase;padding-left:.7em;opacity:.85}
+body.logo-wait .hdr .logo{opacity:0}
+.hdr .logo{transition:opacity .35s}

@@ -90,7 +90,7 @@ function render(t,slot,time){
     c.globalAlpha=1});
   const hb=document.querySelector(".hdr").getBoundingClientRect().bottom,PIN=cl(1-(stage.getBoundingClientRect().top-hb)/(H*.5));
   // logo: a sycamore tree. Leaves drift in like falling leaves, limbs and trunk rise from below, veins and bark draw; it docks into the header
-  if(st.dock<.985){const d=ease(cl(st.dock)),lx=lerp(st.lx,slot.x,d),ly=lerp(st.ly,slot.y,d),lr=lerp(st.lr,slot.r,d),fa=st.fa,u=lr*.62,vp=cl((fa-.55)/.45);
+  if(0&&st.dock<.985){const d=ease(cl(st.dock)),lx=lerp(st.lx,slot.x,d),ly=lerp(st.ly,slot.y,d),lr=lerp(st.lr,slot.r,d),fa=st.fa,u=lr*.62,vp=cl((fa-.55)/.45);
     TP.forEach((pc,k)=>{const leaf=pc.k==="leaf",sd=(k*137)%360/57.3,away=(1-fa)*(leaf?340+60*Math.sin(time/900+k):0),
       dx=Math.cos(sd)*away,dy=leaf?Math.sin(sd)*away*.6+(1-fa)*Math.sin(time/700+k*2)*30:(1-fa)*2.2,
       rot=leaf?(1-fa)*(k%2?1.9:-1.6)+(1-fa)*Math.sin(time/1100+k)*.5+fa*Math.sin(time/1700+k)*.02:0;

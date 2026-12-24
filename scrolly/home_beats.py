@@ -126,11 +126,20 @@ EDITOR = '''<aside class="bed" id="bed" aria-label="Beat editor">
 </aside>'''
 
 
+def MEADOW():
+    a = HERE / "assets"
+    js = (HERE / "meadow.js").read_text()
+    for k, f in (("__GROUND__", "ground"), ("__SKY__", "sky"), ("__LOGO__", "logo")):
+        js = js.replace(k, (a / f"{f}.b64").read_text().strip())
+    return js
+
+
 def parts():
-    return (overlay(), EDITOR, (HERE / "beats.css").read_text(), (HERE / "tree_data.js").read_text() + "\n" + (HERE / "beats.js").read_text() + "\n" + (HERE / "waltz.js").read_text() + "\n" + (HERE / "willow.js").read_text() + "\n" + (HERE / "stage2d.js").read_text())
+    return (overlay(), EDITOR, (HERE / "beats.css").read_text(), (HERE / "tree_data.js").read_text() + "\n" + (HERE / "beats.js").read_text() + "\n" + (HERE / "waltz.js").read_text() + "\n" + (HERE / "willow.js").read_text() + "\n" + MEADOW())
 
 WILLOW = '''<div id="world">
   <div class="w-stage"><canvas id="s2d" aria-hidden="true"></canvas><canvas id="wcv" aria-hidden="true"></canvas>
     <div class="w-ui"><button type="button" id="wEnter">Enter</button><small>or scroll to part the willows</small></div>
-    <div class="w-kick" id="wKick"></div></div>
+    <div class="w-kick" id="wKick"></div>
+    <canvas id="wLogo" aria-hidden="true"></canvas><div id="wMark" aria-hidden="true"><b>Sycamore Grove</b><small>Stage</small></div></div>
   <section id="willow" aria-label="Intro: willow curtain"></section>'''

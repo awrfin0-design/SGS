@@ -18,15 +18,20 @@ function flower(petal,center){return sprite(26,26,(g,w,h)=>{g.translate(w/2,h/2)
   g.fillStyle="#fff6b0";for(let i=0;i<6;i++){const a=i*1.05;g.beginPath();g.arc(Math.cos(a)*3.6,Math.sin(a)*3.6,.9,0,7);g.fill()}})}
 function petal(col){return sprite(14,10,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,"#fff");gr.addColorStop(1,col);g.fillStyle=gr;
   g.beginPath();g.moveTo(1,h/2);g.bezierCurveTo(w*.3,-2,w,1,w-1,h/2);g.bezierCurveTo(w,h-1,w*.3,h+2,1,h/2);g.fill()})}
-const LEAF=[leaf("#2c4a3a","#4d7356"),leaf("#3f6a34","#8fb26a"),leaf("#4f7c3a","#b4d47e"),leaf("#3a6b52","#6a9c7e"),leaf("#14241a","#2b4430")];
+function leafV(base,hi,lo,blur){const v=[];for(let k=0;k<4;k++){const jit=(k-1.5)*.07;v.push(sprite(52,10,(g,w,h)=>{if(blur)g.filter="blur("+blur+"px)";
+  const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,hi);gr.addColorStop(.5,base);gr.addColorStop(1,lo);g.fillStyle=gr;g.globalAlpha=.92;
+  g.beginPath();g.moveTo(0,h/2);g.bezierCurveTo(w*.18,h*.05,w*.62,-.6,w,h/2+jit*2);g.bezierCurveTo(w*.62,h+.6,w*.2,h*.98,0,h/2);g.fill();g.globalAlpha=1;
+  g.strokeStyle="rgba(235,245,190,"+(.3+jit)+")";g.lineWidth=.55;g.beginPath();g.moveTo(1,h/2);g.lineTo(w-4,h/2+jit);g.stroke();
+  g.strokeStyle="rgba(20,40,12,.22)";g.lineWidth=.4;for(let x=8;x<w-8;x+=6){g.beginPath();g.moveTo(x,h/2);g.lineTo(x+4,h*.14);g.moveTo(x,h/2);g.lineTo(x+4,h*.86);g.stroke()}}))}return v}
+const LEAFV=[leafV("#5c7f30","#b4cf6c","#3a5a24"),leafV("#6a9138","#c6df7a","#44662a"),leafV("#78a040","#d2e88a","#4e7330"),leafV("#4f7a42","#9fc48a","#36583a"),leafV("#2c4a28","#5f8446","#1a2f18",1.1)];
 const FLOW=[flower("rgba(240,196,210,.85)","#a85a78"),flower("rgba(250,244,240,.9)","#c99aa8"),flower("rgba(226,170,190,.85)","#8e4664")];
 const PET=[petal("#e8b6c6"),petal("#f4e8e6"),petal("#d99ab0")];
 
 /* ---------- strands (verlet ropes) ---------- */
-const LAYERS=[{n:292,len:[.6,.95],nodes:12,thin:1,skip:2,scale:.5,stem:"rgba(48,84,62,.55)",li:3,depth:.35,bloom:.028,alpha:.55},
-              {n:270,len:[.68,1],nodes:14,thin:1,scale:.72,stem:"rgba(34,58,44,.85)",li:0,depth:.6,bloom:.04,alpha:.85},
-              {n:213,len:[.76,1.05],nodes:17,scale:.95,stem:"rgba(36,62,34,.95)",li:1,depth:.85,bloom:.065,alpha:1},
-              {n:63,len:[.88,1.15],nodes:20,scale:1.7,stem:"#16261a",li:4,depth:1.15,bloom:.028,alpha:1}];
+const LAYERS=[{n:292,len:[.6,.95],nodes:12,thin:1,skip:2,scale:.5,stem:"rgba(118,128,84,.5)",li:3,depth:.35,bloom:.028,alpha:.55},
+              {n:270,len:[.68,1],nodes:14,thin:1,scale:.72,stem:"rgba(96,98,56,.82)",li:0,depth:.6,bloom:.04,alpha:.85},
+              {n:213,len:[.76,1.05],nodes:17,scale:.95,stem:"rgba(86,82,46,.96)",li:1,depth:.85,bloom:.065,alpha:1},
+              {n:63,len:[.88,1.15],nodes:20,scale:1.7,stem:"#3a3520",li:4,depth:1.15,bloom:.028,alpha:1}];
 let strands=[];
 function build(){strands=LAYERS.map(L=>Array.from({length:L.n},()=>{const x0=R()*1.08-.04,len=L.len[0]+R()*(L.len[1]-L.len[0]);
   const nd=Array.from({length:L.nodes},(_,i)=>({x:x0*W,y:-10+i*(len*H/(L.nodes-1)),px:x0*W,py:-10+i*(len*H/(L.nodes-1))}));
@@ -62,7 +67,7 @@ const kick=document.getElementById("wKick");let kShown=false,glide=0;
 const txt="Something is stirring . . .";kick.setAttribute("aria-label",txt);
 const sub2="";kick.innerHTML=[...txt].map((ch,i)=>`<span class="ch" aria-hidden="true" style="--i:${i};--r:${(Math.sin(i*7.3)*70).toFixed(0)}deg;--y:${(Math.sin(i*2.1)*110).toFixed(0)}px">${ch===" "?"&nbsp;":ch}</span>`).join("")+`<small class="k2">${sub2}</small>`;
 function blow(now){gustT=now;kick.classList.remove("blow");void kick.offsetWidth;kick.classList.add("blow");if(A&&soundOn){windG.gain.setTargetAtTime(.25,A.currentTime,.2);windG.gain.setTargetAtTime(.04,A.currentTime+1.6,.6)}}
-function span(){return Math.max(1,sec.offsetHeight)}
+function span(){return Math.max(1,sec.offsetHeight-innerHeight)}
 let chain=0;const root=document.documentElement;
 function glideY(y1,d,done){const y0=scrollY;if(RM){scrollTo({top:y1,behavior:"instant"});done&&done();return}const t0=performance.now();cancelAnimationFrame(glide);root.style.scrollBehavior="auto";
   const stop=()=>{cancelAnimationFrame(glide);clearTimeout(chain);root.style.scrollBehavior=""};
@@ -72,7 +77,7 @@ function glideTo(frac,d,done){glideY(sec.getBoundingClientRect().top+scrollY-(pa
 /* Enter is automatic only as far as the first screen: the curtain parts and the line blows in. Everything after is scroll-driven. */
 document.body.classList.add("intro");let introOn=true;const introOut=()=>{if(!introOn)return;introOn=false;document.body.classList.remove("intro")};
 addEventListener("scroll",()=>{if(scrollY>40)introOut()},{passive:true});addEventListener("hashchange",introOut);
-document.getElementById("wEnter").onclick=()=>{introOut();if(!soundOn)setSound(true);glideTo(.62,2600)};
+document.getElementById("wEnter").onclick=()=>{introOut();if(!soundOn)setSound(true);glideTo(.078,2800)};
 function prog(){return cl(((parseFloat(getComputedStyle(stage).top)||0)-sec.getBoundingClientRect().top)/span())}
 document.addEventListener("sgs:gust",()=>{gustT=performance.now()});let fr=0;
 
@@ -124,18 +129,18 @@ function bg(e,t){if(window.__s2d){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv
   for(let i=0;i<4;i++){const y=H*(.62+i*.08),x=((t*.00002*(i+1)+i*.3)%1.4-.2)*W,m=c.createRadialGradient(x,y,5,x,y,W*.35);m.addColorStop(0,"rgba(170,215,150,.08)");m.addColorStop(1,"rgba(170,215,150,0)");c.fillStyle=m;c.fillRect(0,0,W,H)}
   motes.forEach(q=>{q.ph+=.01;const x=(q.x+Math.sin(q.ph)*.01)*W,y=((q.y-t*.000012*q.s)%1+1)%1*H,a=.35+.35*Math.sin(t*.002+q.ph*3);c.fillStyle=`rgba(255,226,160,${a})`;c.beginPath();c.arc(x,y,q.s,0,7);c.fill()});
   c.globalCompositeOperation="source-over"}
-function drawStrands(layer,t){const L=layer[0].L,img=LEAF[L.li],lw=img.width*.5*L.scale*(L.depth>.8?1.25:1.1),lh=img.height*.5*L.scale*(L.depth>.8?1.25:1.1);
+function drawStrands(layer,t){const L=layer[0].L,imgs=LEAFV[L.li],img=imgs[0],lw=img.width*.5*L.scale*(L.depth>.8?1.25:1.1),lh=img.height*.5*L.scale*(L.depth>.8?1.25:1.1);
   c.globalAlpha=L.alpha;layer.forEach((s,si)=>{if(TIER()>=1&&L.depth<.9&&(si&1)||TIER()>=2&&L.depth<.4)return;const nd=s.nd,n=nd.length;c.setTransform(dpr,0,0,dpr,0,0);c.strokeStyle=L.stem;c.lineWidth=(L.depth>.8?2.5:1.6)*L.scale;c.beginPath();c.moveTo(nd[0].x,nd[0].y);
     for(let i=1;i<n-1;i++){const mxp=(nd[i].x+nd[i+1].x)/2,myp=(nd[i].y+nd[i+1].y)/2;c.quadraticCurveTo(nd[i].x,nd[i].y,mxp,myp)}c.stroke();
     for(let i=1;i<n;i++){if(L.skip&&i%L.skip)continue;const a=nd[i-1],b=nd[i],ang=Math.atan2(b.y-a.y,b.x-a.x);
       for(let j=(L.li&&!L.thin)?0:1;j<2;j++){const lr=s.lr[i*2+j],side=j?1:-1,tt=j?.35:.8,x=lerp(a.x,b.x,tt),y=lerp(a.y,b.y,tt),an=ang+side*(.42+lr.a)+Math.sin(t*.002+i+s.ph)*.08;
-        const co=Math.cos(an)*dpr,si=Math.sin(an)*dpr,sc=lr.s*(1-i/n*.25);c.setTransform(co*sc,si*sc,-si*sc,co*sc,x*dpr,y*dpr);c.drawImage(img,0,-lh/2,lw,lh)}}
+        const co=Math.cos(an)*dpr,si=Math.sin(an)*dpr,sc=lr.s*(1-i/n*.25);c.setTransform(co*sc,si*sc,-si*sc,co*sc,x*dpr,y*dpr);c.drawImage(imgs[(i+j+si)&3],0,-lh/2,lw,lh)}}
     
     s.blooms.forEach(bl=>{const q=nd[bl.i];if(!q)return;const f=FLOW[bl.k],z=11*bl.s*L.scale;c.setTransform(dpr,0,0,dpr,q.x*dpr+bl.side*4*dpr,q.y*dpr);c.drawImage(f,-z/2,-z/2,z,z)})});
   c.globalAlpha=1;c.setTransform(dpr,0,0,dpr,0,0)}
 const fleaves=Array.from({length:14},()=>({x:Math.random(),y:Math.random(),r:Math.random()*6,ph:Math.random()*6,s:.7+Math.random()*.6,k:Math.floor(Math.random()*3)}));
 function drawLeaves(t,dt){const br=Math.sin(t*.00013)*Math.sin(t*.00007+1.3);fleaves.forEach(q=>{q.ph+=.015*dt;q.x+=(.0004+Math.max(0,br)*.002+Math.sin(q.ph)*.0007+gf*.0018)*dt;q.y+=(.0006+Math.cos(q.ph*.7)*.0004)*dt;q.r+=.02*dt*Math.sin(q.ph);
-  if(q.y>1.05||q.x>1.05){q.x=-.05+Math.random()*.5;q.y=-.05}const img=LEAF[q.k+1],z=q.s*dpr,co=Math.cos(q.r)*z,si=Math.sin(q.r)*z*Math.abs(Math.sin(q.ph))+.15*z;
+  if(q.y>1.05||q.x>1.05){q.x=-.05+Math.random()*.5;q.y=-.05}const img=LEAFV[q.k+1][0],z=q.s*dpr,co=Math.cos(q.r)*z,si=Math.sin(q.r)*z*Math.abs(Math.sin(q.ph))+.15*z;
   c.setTransform(co,si,-si,co,q.x*W*dpr,q.y*H*dpr);c.drawImage(img,-img.width/2,-img.height/2)});c.setTransform(dpr,0,0,dpr,0,0)}
 const midge={x:.3,y:.4};
 function drawMidge(t){const x=W*(.3+.25*Math.sin(t*.00021)+.03*Math.sin(t*.013)),y=H*(.42+.12*Math.sin(t*.00033+2)+.025*Math.sin(t*.017));
@@ -185,11 +190,9 @@ function frame(t){requestAnimationFrame(frame);if(!sec.offsetParent||!W){if(cv.c
   if(r.bottom<0||r.top>innerHeight)return;
   if(((window.__cur||0)>1.6||TIER()>=2)&&(fr++&1))return;
   p=prog();pv=RM?p:pv+(p-pv)*.13;window.__pv=pv;
-  if((window.__cur||0)>2.2&&pv>.97){if(frozen)return;frozen=true}else frozen=false;const e=ease(cl(pv/.55)),tt=RM?0:t;
-  cv.style.transform=`scale(${1+.5*ease(cl(pv/.85))}) translateX(${(window.__camx||0)*-.06}px)`;cv.style.transformOrigin="50% 64%";
-  if(pv>.62&&!kShown){kShown=true;if(RM)kick.classList.add("blow","still");else blow(t)}if(pv<.46&&kShown){kShown=false;kick.classList.remove("blow","still");gustT=-1e9}
+  if((window.__cur||0)>2.2&&pv>.97){if(frozen)return;frozen=true}else frozen=false;const e=ease(cl(pv/.085)),tt=RM?0:t;const wv=1-ease(cl((pv-.1)/.1));cv.style.opacity=wv;if(wv<.01){cv.style.visibility="hidden";ui.style.opacity=0;return}cv.style.visibility="visible";
+  cv.style.transform=`scale(${1+.32*e}) translateX(${(window.__camx||0)*-.06}px)`;cv.style.transformOrigin="50% 40%";
 
-  {const k=ease(cl(((window.__cur||0)-.1)/.42));kick.style.opacity=1-k;kick.style.transform=`translate(-50%,-50%) translateX(${k*46}vw)`;kick.style.filter=k>.02?`blur(${k*9}px)`:"none"}
   if(!RM)sim(tt,dt,e);else sim(0,1,e);
   c.setTransform(dpr,0,0,dpr,0,0);bg(e,tt);
   drawStrands(strands[0],tt);drawStrands(strands[1],tt);
@@ -201,6 +204,6 @@ function frame(t){requestAnimationFrame(frame);if(!sec.offsetParent||!W){if(cv.c
   if(!RM&&TIER()<2)drawFlies(tt,dt);
   drawStrands(strands[3],tt);
   if(!RM)drawPetals(tt,dt,e);
-  ui.style.opacity=1-cl(pv*7);ui.style.transform=`translate(-50%,-50%) translateY(${pv*-60}px)`;
+  ui.style.opacity=1-cl(pv*14);ui.style.transform=`translate(-50%,-50%) translateY(${pv*-60}px)`;
 }
 requestAnimationFrame(frame);})();
