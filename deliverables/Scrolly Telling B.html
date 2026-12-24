@@ -1000,6 +1000,11 @@ body:not(.ready) #world,body:not(.ready) .hdr,body:not(.ready) .cookie,body:not(
 body:not(.ready){background:#000}
 body.intro #world,body.intro .hdr{transition:opacity .9s ease}
 body.intro:not(.ready){background:#000}
+
+#story .h{font-size:58px;text-shadow:0 2px 28px rgba(0,0,0,.28)}
+#story .sub{font-size:22px}
+#story .kick{font-size:56px;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+#world .fw-title{text-align:center}
 </style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -6399,7 +6404,7 @@ let seq=[],N=1,cur=0,W=0,H=0,dpr=1;
 function apply(){
   cfg.order=["teaser",...cfg.order.filter(b=>b!=="teaser")];cfg.hide=cfg.hide.filter(b=>b!=="teaser");
   seq=cfg.order.filter(b=>!cfg.hide.includes(b));if(!seq.length){seq=["teaser"]}
-  N=seq.length;story.style.height=(N*96+40)+"vh";
+  N=seq.length;story.style.height=(N*150+60)+"vh";
   scrub.innerHTML="";seq.forEach((b,i)=>{const d=document.createElement("button");d.title=`${i+1}. ${BEATS[b].n}`;d.setAttribute("aria-label",d.title);d.onclick=()=>go(b);scrub.appendChild(d)});
   blocks.forEach(el=>{el.hidden=!seq.includes(el.dataset.b)});
   save();renderList();
@@ -6421,7 +6426,7 @@ function rr(c,x,y,w,h,r,rt){rt=Math.min(rt,w/2,h);r=Math.min(r,w/2,h/2);c.beginP
 const TP=TREE.pieces.map(q=>({k:q.k,cx:q.cx,cy:q.cy,path:new Path2D(q.d),vein:q.v?new Path2D(q.v):null}));
 function render(t,slot,time){
   const s=Math.min(W/DW,H/DH),ox=(W-DW*s)/2,oy=(H-DH*s)/2,c=cx;
-  const i=Math.min(N-1,Math.floor(t)),f=t-i,st=i>=N-1?mix(S[seq[N-1]],S[seq[N-1]],0):mix(S[seq[i]],S[seq[i+1]],ease(cl((f-.4)/.6))),l=st.l;
+  const i=Math.min(N-1,Math.floor(t)),f=t-i,st=i>=N-1?mix(S[seq[N-1]],S[seq[N-1]],0):mix(S[seq[i]],S[seq[i+1]],ease(cl((f-.58)/.42))),l=st.l;
   c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
   c.setTransform(s*dpr,0,0,s*dpr,ox*dpr,oy*dpr);
   const X0=-ox/s-20,X1=(W-ox)/s+20,Y1=(H-oy)/s+20;
@@ -6656,7 +6661,7 @@ function yFor(f){return sec.getBoundingClientRect().top+scrollY-(parseFloat(getC
 function playClip(){
   if(RM){scrollTo({top:yFor(.69),behavior:"instant"});return}
   locked=true;skipClip=false;document.body.classList.add("clip");root.style.scrollBehavior="auto";cancelAnimationFrame(glide);
-  const D=17000,A1=4200,t0=performance.now();let skipT=0;
+  const D=13500,A1=3600,t0=performance.now();let skipT=0;
   const pvAt=ms=>{if(ms<A1)return .085*ease(ms/A1);const k=Math.min(1,(ms-A1)/(D-A1-1000));return .085+(.69-.085)*(k*k*(3-2*k)*.6+k*.4)};
   const step=n=>{let ms=n-t0;if(skipClip){if(!skipT)skipT=n;const q=Math.min(1,(n-skipT)/500);ms=ms+(D-ms)*ease(q);if(q>=1)ms=D}
     scrollTo({top:yFor(pvAt(Math.min(ms,D))),behavior:"instant"});
@@ -6834,8 +6839,8 @@ const WASH=mk(560,230),WT=mk(80,230);
 /* ---------- time of day ---------- */
 const K=[
  {t:0,  st:[146,164,184],sb:[212,220,228],gl:[255,246,222],ga:.16,sy:140,tint:[255,255,255],br:1,  fog:[214,228,240],fa:.10,star:0,moon:0},
- {t:.24,st:[128,146,184],sb:[246,212,160],gl:[255,208,132],ga:.62,sy:300,tint:[255,234,200],br:.95,fog:[250,216,172],fa:.12,star:0,moon:0},
- {t:.5, st:[70,78,150], sb:[255,128,84], gl:[255,112,66], ga:.9, sy:462,tint:[255,176,140],br:.72,fog:[255,152,122],fa:.16,star:0,moon:0},
+ {t:.24,st:[128,146,184],sb:[236,196,150],gl:[255,200,128],ga:.4,sy:300,tint:[255,230,196],br:.92,fog:[250,216,172],fa:.12,star:0,moon:0},
+ {t:.5, st:[70,78,150], sb:[246,120,84], gl:[255,112,66], ga:.5, sy:462,tint:[255,176,140],br:.7,fog:[255,152,122],fa:.16,star:0,moon:0},
  {t:.72,st:[24,30,86],  sb:[138,74,124],gl:[230,92,112], ga:.38,sy:520,tint:[128,128,198],br:.48,fog:[112,86,142],fa:.18,star:.3,moon:.2},
  {t:1,  st:[4,8,28],    sb:[26,30,78],  gl:[0,0,0],      ga:0,  sy:560,tint:[44,58,120], br:.34,fog:[72,60,132], fa:.20,star:1, moon:1}];
 function kf(T){let i=0;while(i<K.length-2&&T>K[i+1].t)i++;const a=K[i],b=K[i+1],k=sm(cl((T-a.t)/(b.t-a.t))),o={};
@@ -6914,12 +6919,12 @@ const HF={x0:122/495,x1:389/495,y0:126/423,y1:301/423};let FL=null,fmKey="";
 const uiEl=document.querySelector("#world .w-ui");
 function frameLayout(){if(!fw||!cv.clientWidth)return;const vw=cv.clientWidth,vh=cv.clientHeight,asp=(LW/LH)||1.17,hf=HF.y1-HF.y0,wf=HF.x1-HF.x0;
   /* the whole logo stays inside the screen: sticks, frame and title all visible before Enter */
-  const BW=vw*.97,FH=Math.max(200,vh*.77),y=vh*.025,x=(vw-BW)/2,cx=x+(HF.x0+HF.x1)/2*BW,cy=y+(HF.y0+HF.y1)/2*FH;
+  const BW=vw*.97,FH=Math.max(240,vh*.95),y=vh*.025,x=(vw-BW)/2,cx=x+(HF.x0+HF.x1)/2*BW,cy=y+(HF.y0+HF.y1)/2*FH;
   FL={vw,vh,FH,BW,x,y,cx,cy,hw:wf/2*BW,hh:hf/2*FH};
   FL.F=Math.max(Math.max(cx,vw-cx)/FL.hw,Math.max(cy,vh-cy)/FL.hh)*1.06;fmKey="";
-  const top=y+FH*.985,fs=Math.max(18,Math.min(FL.hw*.2,(vh-top)*.5));
+  const fs=Math.max(18,Math.min(FL.hw*.11,FL.hh*.3)),top=cy-fs*1.15;
   const st=fw.style;st.left=x+"px";st.top=y+"px";st.width=BW+"px";st.height=FH+"px";st.transformOrigin=`${cx-x}px ${cy-y}px`;st.setProperty("--tt",(top-y)+"px");st.setProperty("--tf",fs+"px");
-  if(uiEl){uiEl.style.setProperty("--ux",cx+"px");uiEl.style.setProperty("--uy",cy+"px")}}
+  if(uiEl){uiEl.style.setProperty("--ux",cx+"px");uiEl.style.setProperty("--uy",(cy+fs*1.25)+"px")}}
 function frameStep(pv){if(!fw)return;const vw=cv.clientWidth,vh=cv.clientHeight;if(!vw)return;if(!FL||FL.vw!==vw||FL.vh!==vh)frameLayout();if(!FL)return;
   if(pv>.092){if(fw.style.display!=="none"){fw.style.display=fb.style.display="none";cv.style.transform="";window.__zm=1;window.__zo=""}return}
   const k=ss(0,.085,pv),fm=1+(FL.F-1)*k,key=fm.toFixed(4);if(key===fmKey)return;fmKey=key;
@@ -7118,7 +7123,7 @@ function frame(t){requestAnimationFrame(frame);if(!built||!W)return;const r0=wor
   const pv=window.__pv||0,tt=RM?0:t;frameStep(pv);if(document.body.classList.contains("intro")&&pv<.02){lastPv=-1;return}if(Math.abs(pv-lastPv)<.0004){idleT++;if(idleT>20&&(lastDraw++&1))return}else idleT=0;lastPv=pv;
   // timeline
   cv.style.filter=pv<.09?`blur(${(4*(1-ss(0,.085,pv))).toFixed(1)}px) saturate(1.1)`:"none";
-  const T=ss(.07,.62,pv),stageR=stageAlpha(pv),det=1,lights=ss(.52,.66,pv)*(1-ss(.7,.76,pv)),sx=ss(.7,.8,pv),up=ss(.5,.64,T*.0+pv),lg=ss(.78,.9,pv),dk=ss(.92,1,pv);
+  const T=ss(.07,.5,pv),stageR=stageAlpha(pv),det=1,lights=ss(.52,.66,pv)*(1-ss(.7,.76,pv)),sx=ss(.7,.8,pv),up=ss(.5,.64,T*.0+pv),lg=ss(.78,.9,pv),dk=ss(.92,1,pv);
   const k=kf(T),nm=ss(.32,.88,T);window.__sunC=k.gl;window.__nm=nm;window.__br=k.br;window.__fog=k.fog;
   c.setTransform(cv.width/VW*(W/W),0,0,cv.height/VH,0,0);
   const sc=Math.max(cv.width/VW,cv.height/VH),ox=(cv.width-VW*sc)/2,oy=(cv.height-VH*sc)/2;c.setTransform(sc,0,0,sc,ox,oy);

@@ -207,3 +207,8 @@ body:not(.ready) #world,body:not(.ready) .hdr,body:not(.ready) .cookie,body:not(
 body:not(.ready){background:#000}
 body.intro #world,body.intro .hdr{transition:opacity .9s ease}
 body.intro:not(.ready){background:#000}
+
+#story .h{font-size:58px;text-shadow:0 2px 28px rgba(0,0,0,.28)}
+#story .sub{font-size:22px}
+#story .kick{font-size:56px;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+#world .fw-title{text-align:center}

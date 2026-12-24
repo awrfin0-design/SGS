@@ -90,7 +90,7 @@ function yFor(f){return sec.getBoundingClientRect().top+scrollY-(parseFloat(getC
 function playClip(){
   if(RM){scrollTo({top:yFor(.69),behavior:"instant"});return}
   locked=true;skipClip=false;document.body.classList.add("clip");root.style.scrollBehavior="auto";cancelAnimationFrame(glide);
-  const D=17000,A1=4200,t0=performance.now();let skipT=0;
+  const D=13500,A1=3600,t0=performance.now();let skipT=0;
   const pvAt=ms=>{if(ms<A1)return .085*ease(ms/A1);const k=Math.min(1,(ms-A1)/(D-A1-1000));return .085+(.69-.085)*(k*k*(3-2*k)*.6+k*.4)};
   const step=n=>{let ms=n-t0;if(skipClip){if(!skipT)skipT=n;const q=Math.min(1,(n-skipT)/500);ms=ms+(D-ms)*ease(q);if(q>=1)ms=D}
     scrollTo({top:yFor(pvAt(Math.min(ms,D))),behavior:"instant"});

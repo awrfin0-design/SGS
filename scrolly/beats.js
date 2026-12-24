@@ -54,7 +54,7 @@ let seq=[],N=1,cur=0,W=0,H=0,dpr=1;
 function apply(){
   cfg.order=["teaser",...cfg.order.filter(b=>b!=="teaser")];cfg.hide=cfg.hide.filter(b=>b!=="teaser");
   seq=cfg.order.filter(b=>!cfg.hide.includes(b));if(!seq.length){seq=["teaser"]}
-  N=seq.length;story.style.height=(N*96+40)+"vh";
+  N=seq.length;story.style.height=(N*150+60)+"vh";
   scrub.innerHTML="";seq.forEach((b,i)=>{const d=document.createElement("button");d.title=`${i+1}. ${BEATS[b].n}`;d.setAttribute("aria-label",d.title);d.onclick=()=>go(b);scrub.appendChild(d)});
   blocks.forEach(el=>{el.hidden=!seq.includes(el.dataset.b)});
   save();renderList();
@@ -76,7 +76,7 @@ function rr(c,x,y,w,h,r,rt){rt=Math.min(rt,w/2,h);r=Math.min(r,w/2,h/2);c.beginP
 const TP=TREE.pieces.map(q=>({k:q.k,cx:q.cx,cy:q.cy,path:new Path2D(q.d),vein:q.v?new Path2D(q.v):null}));
 function render(t,slot,time){
   const s=Math.min(W/DW,H/DH),ox=(W-DW*s)/2,oy=(H-DH*s)/2,c=cx;
-  const i=Math.min(N-1,Math.floor(t)),f=t-i,st=i>=N-1?mix(S[seq[N-1]],S[seq[N-1]],0):mix(S[seq[i]],S[seq[i+1]],ease(cl((f-.4)/.6))),l=st.l;
+  const i=Math.min(N-1,Math.floor(t)),f=t-i,st=i>=N-1?mix(S[seq[N-1]],S[seq[N-1]],0):mix(S[seq[i]],S[seq[i+1]],ease(cl((f-.58)/.42))),l=st.l;
   c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
   c.setTransform(s*dpr,0,0,s*dpr,ox*dpr,oy*dpr);
   const X0=-ox/s-20,X1=(W-ox)/s+20,Y1=(H-oy)/s+20;
