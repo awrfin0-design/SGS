@@ -195,3 +195,10 @@ body.clip .cookie{display:none}
 .fw-title b{display:block;font:500 calc(var(--fh,520px)*.092)/1 "Cormorant SC","Cinzel","Trajan Pro",Georgia,serif;letter-spacing:.1em;white-space:nowrap;text-transform:uppercase}
 .fw-title small{display:block;margin-top:.8em;font:400 calc(var(--fh,520px)*.026)/1 system-ui,sans-serif;letter-spacing:.7em;text-transform:uppercase;padding-left:.7em;opacity:.8}
 #world .w-ui{top:auto;bottom:3.2vh;transform:translate(-50%,0);z-index:6}
+
+.fw-title{top:var(--tt,100%);margin-top:0}
+.fw-title b{font:500 var(--tf,48px)/1 "Cormorant SC","Cinzel","Trajan Pro",Georgia,serif;letter-spacing:.1em;text-shadow:0 0 18px #000,0 0 6px rgba(0,0,0,.9),0 2px 24px rgba(0,0,0,.8)}
+.fw-title small{font-size:calc(var(--tf,48px)*.3);text-shadow:0 0 12px #000}
+#world .w-ui{top:var(--uy,50%);left:var(--ux,50%);bottom:auto;transform:translate(-50%,-50%)}
+#world .w-ui small{text-shadow:0 0 12px #000,0 1px 10px rgba(0,0,0,.9)}
+#world .w-stage{overflow:hidden}

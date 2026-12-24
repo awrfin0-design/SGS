@@ -225,6 +225,6 @@ function frame(t){requestAnimationFrame(frame);if(!sec.offsetParent||!W){if(cv.c
   if(!RM&&TIER()<2)drawFlies(tt,dt);
   drawStrands(strands[3],tt);
   if(!RM)drawPetals(tt,dt,e);
-  ui.style.opacity=1-cl(pv*14);ui.style.transform=`translate(-50%,0) translateY(${pv*60}px)`;
+  ui.style.opacity=1-cl(pv*14);ui.style.transform=`translate(-50%,-50%) translateY(${pv*-40}px)`;
 }
 requestAnimationFrame(frame);})();
