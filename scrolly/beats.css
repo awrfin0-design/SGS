@@ -202,3 +202,8 @@ body.clip .cookie{display:none}
 #world .w-ui{top:var(--uy,50%);left:var(--ux,50%);bottom:auto;transform:translate(-50%,-50%)}
 #world .w-ui small{text-shadow:0 0 12px #000,0 1px 10px rgba(0,0,0,.9)}
 #world .w-stage{overflow:hidden}
+
+body:not(.ready) #world,body:not(.ready) .hdr,body:not(.ready) .cookie,body:not(.ready) .bed,body:not(.ready) #layBtn,body:not(.ready) #introMode,body:not(.ready) .p2{opacity:0!important;visibility:hidden}
+body:not(.ready){background:#0b140e}
+body.intro #world,body.intro .hdr{transition:opacity .9s ease}
+body.intro:not(.ready){background:#0b140e}
