@@ -2239,8 +2239,14 @@ function seating(a,det,lights,nm,br){if(a<.02)return;if(!CH)buildSeats();
   if(lights>.02){c.globalCompositeOperation="lighter";c.strokeStyle=`rgba(255,120,190,${.4*lights})`;c.lineWidth=1.3;c.beginPath();CH.forEach(row=>row.back.forEach(q=>{c.moveTo(q[0][0],q[0][1]);c.lineTo(q[1][0],q[1][1])}));c.stroke();c.strokeStyle=`rgba(110,140,255,${.22*lights})`;c.beginPath();CH.forEach(row=>row.back.forEach(q=>{c.moveTo(q[1][0],q[1][1]);c.lineTo(q[1][0],q[2][1])}));c.stroke()}
   const al=ss(.4,.7,nm);if(al>.02){c.globalCompositeOperation="lighter";c.globalAlpha=a*al*.85;CH.forEach(row=>row.aisle.forEach(p=>{const z=Math.max(6,p[2]*.07);c.drawImage(GL.amber,p[0]-z,p[1]-z,z*2,z*2)}))}
   c.restore()}
+/* stage opacity: the invisibility milestones (93, 80, 60, 40, 20, 0 %) are only markers on a continuous curve.
+   A monotone cubic runs through them, so the opacity changes every frame and never holds a flat step. */
 const SK=[[.07,0],[.085,.07],[.29,.2],[.34,.4],[.45,.6],[.52,.8],[.6,1]];
-function stageAlpha(pv){if(pv<=SK[0][0])return 0;for(let i=1;i<SK.length;i++){if(pv<=SK[i][0]){const a=SK[i-1],b=SK[i],k=(pv-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*k*k*(3-2*k)}}return 1}
+const SKm=(()=>{const n=SK.length,d=[],m=[];for(let i=0;i<n-1;i++)d.push((SK[i+1][1]-SK[i][1])/(SK[i+1][0]-SK[i][0]));
+  m[0]=d[0];m[n-1]=d[n-2];for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:2/(1/d[i-1]+1/d[i]);return m})();
+function stageAlpha(pv){if(pv<=SK[0][0])return 0;if(pv>=SK[SK.length-1][0])return 1;
+  for(let i=1;i<SK.length;i++)if(pv<=SK[i][0]){const x0=SK[i-1][0],x1=SK[i][0],h=x1-x0,t=(pv-x0)/h,t2=t*t,t3=t2*t;
+    return Math.max(0,Math.min(1,(2*t3-3*t2+1)*SK[i-1][1]+(t3-2*t2+t)*h*SKm[i-1]+(-2*t3+3*t2)*SK[i][1]+(t3-t2)*h*SKm[i]))}return 1}
 let LY=null,lyc=null;
 function stage(t,r,det,lights,sx,T){const a=r*(1-sx);if(a<.01)return;
   if(a>.995){stageDraw(t,1,det,lights,0,T);return}
