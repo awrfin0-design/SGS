@@ -131,6 +131,8 @@ def MEADOW():
     js = (HERE / "meadow.js").read_text()
     for k, f in (("__GROUND__", "ground"), ("__SKY__", "sky"), ("__LOGO__", "logo")):
         js = js.replace(k, (a / f"{f}.b64").read_text().strip())
+    for f in a.glob("tex_*.b64"):
+        js = js.replace("__TEX_" + f.stem[4:] + "__", f.read_text().strip())
     return js
 
 
