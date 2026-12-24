@@ -90,8 +90,8 @@ function yFor(f){return sec.getBoundingClientRect().top+scrollY-(parseFloat(getC
 function playClip(){
   if(RM){scrollTo({top:yFor(.69),behavior:"instant"});return}
   locked=true;skipClip=false;document.body.classList.add("clip");root.style.scrollBehavior="auto";cancelAnimationFrame(glide);
-  const D=7200,A1=1500,t0=performance.now();let skipT=0;
-  const pvAt=ms=>{if(ms<A1)return .085*ease(ms/A1);const k=(ms-A1)/(D-A1);return .085+(.69-.085)*(k*k*(3-2*k)*.6+k*.4)};
+  const D=17000,A1=4200,t0=performance.now();let skipT=0;
+  const pvAt=ms=>{if(ms<A1)return .085*ease(ms/A1);const k=Math.min(1,(ms-A1)/(D-A1-1000));return .085+(.69-.085)*(k*k*(3-2*k)*.6+k*.4)};
   const step=n=>{let ms=n-t0;if(skipClip){if(!skipT)skipT=n;const q=Math.min(1,(n-skipT)/500);ms=ms+(D-ms)*ease(q);if(q>=1)ms=D}
     scrollTo({top:yFor(pvAt(Math.min(ms,D))),behavior:"instant"});
     if(ms<D)glide=requestAnimationFrame(step);else{locked=false;document.body.classList.remove("clip");root.style.scrollBehavior=""}};
@@ -212,7 +212,7 @@ function frame(t){requestAnimationFrame(frame);if(!sec.offsetParent||!W){if(cv.c
   if(((window.__cur||0)>1.6||TIER()>=2)&&(fr++&1))return;
   p=prog();pv=RM?p:pv+(p-pv)*.13;window.__pv=pv;if(!introOn&&(window.__bgA==null||window.__bgA>0))window.__bgA=Math.max(0,(window.__bgA==null?1:window.__bgA)-dt*.017);
   if((window.__cur||0)>2.2&&pv>.97){if(frozen)return;frozen=true}else frozen=false;const e=ease(cl(pv/.085)),tt=RM?0:t;const wv=1-ease(cl((pv-.07)/.06));cv.style.opacity=wv;if(wv<.01){cv.style.visibility="hidden";ui.style.opacity=0;return}cv.style.visibility="visible";
-  cv.style.transform=`scale(${1+.32*e}) translateX(${(window.__camx||0)*-.06}px)`;cv.style.transformOrigin="50% 40%";
+  cv.style.transform=`scale(${(1+.32*e)*(window.__zm||1)}) translateX(${(window.__camx||0)*-.06}px)`;cv.style.transformOrigin=window.__zo||"50% 40%";
 
   if(!RM)sim(tt,dt,e);else sim(0,1,e);
   c.setTransform(dpr,0,0,dpr,0,0);bg(e,tt);
@@ -225,6 +225,6 @@ function frame(t){requestAnimationFrame(frame);if(!sec.offsetParent||!W){if(cv.c
   if(!RM&&TIER()<2)drawFlies(tt,dt);
   drawStrands(strands[3],tt);
   if(!RM)drawPetals(tt,dt,e);
-  ui.style.opacity=1-cl(pv*14);ui.style.transform=`translate(-50%,-50%) translateY(${pv*-60}px)`;
+  ui.style.opacity=1-cl(pv*14);ui.style.transform=`translate(-50%,0) translateY(${pv*60}px)`;
 }
 requestAnimationFrame(frame);})();

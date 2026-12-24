@@ -129,7 +129,7 @@ EDITOR = '''<aside class="bed" id="bed" aria-label="Beat editor">
 def MEADOW():
     a = HERE / "assets"
     js = (HERE / "meadow.js").read_text()
-    for k, f in (("__GROUND__", "ground"), ("__SKY__", "sky"), ("__LOGO__", "logo")):
+    for k, f in (("__GROUND__", "ground"), ("__SKY__", "sky"), ("__LOGO__", "logo"), ("__LOGOBIG__", "logo_big")):
         js = js.replace(k, (a / f"{f}.b64").read_text().strip())
     for f in a.glob("tex_*.b64"):
         js = js.replace("__TEX_" + f.stem[4:] + "__", f.read_text().strip())
@@ -141,6 +141,7 @@ def parts():
 
 WILLOW = '''<div id="world">
   <div class="w-stage"><canvas id="s2d" aria-hidden="true"></canvas><canvas id="wcv" aria-hidden="true"></canvas>
+    <div id="wFrameBg" aria-hidden="true"></div><div id="wFrame" aria-hidden="true"><img id="wFrameImg" alt="" draggable="false"><div class="fw-title"><b>Sycamore Grove</b><small>Stage</small></div></div>
     <div class="w-ui"><button type="button" id="wEnter">Enter</button><small>or scroll to part the willows</small></div>
     <div class="w-kick" id="wKick"></div>
     <canvas id="wLogo" aria-hidden="true"></canvas><div id="wMark" aria-hidden="true"><b>Sycamore Grove</b><small>Stage</small></div></div>
