@@ -68,7 +68,9 @@ function go(b){const k=seq.indexOf(b);if(k<0)return;const hdr=stage.getBoundingC
 ov.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(a){e.preventDefault();go(a.dataset.go)}});
 
 /* ================= drawing ================= */
-const gry=v=>{v=Math.round(cl(v)*255);return`rgb(${v},${v},${v})`};
+/* grey values map onto a night palette: deep indigo glass for dark panels, warm cream for light ones */
+const gry=v=>{v=cl(v);const A=[26,30,66],B=[118,98,148],C=[252,243,226],t=v<.5?v*2:(v-.5)*2,a=v<.5?A:B,b=v<.5?B:C;
+  return`rgb(${Math.round(a[0]+(b[0]-a[0])*t)},${Math.round(a[1]+(b[1]-a[1])*t)},${Math.round(a[2]+(b[2]-a[2])*t)})`};
 const sky=l=>lerp(.05,.93,l);
 function rr(c,x,y,w,h,r,rt){rt=Math.min(rt,w/2,h);r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+rt,y);c.lineTo(x+w-rt,y);c.arcTo(x+w,y,x+w,y+rt,rt);c.lineTo(x+w,y+h-r);c.arcTo(x+w,y+h,x+w-r,y+h,r);c.lineTo(x+r,y+h);c.arcTo(x,y+h,x,y+h-r,r);c.lineTo(x,y+rt);c.arcTo(x,y,x+rt,y,rt);c.closePath()}
 

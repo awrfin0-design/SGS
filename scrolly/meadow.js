@@ -63,7 +63,8 @@ function treePaint(w,h,sd,mode,pal,far){seed=sd;const o=mk(w,h),g=o.getContext("
   const NC=far?14:30;for(let ci=0;ci<NC;ci++){const a=rnd()*6.283,rr=Math.sqrt(rnd()),ccx=cx+Math.cos(a)*rr*w*.4,ccy=h*.29+Math.sin(a)*rr*h*.2,R=w*(far?.13:.095)*(.8+rnd()*.7),vy=1-(ccy/h);
     const body=mode==="day"?`hsl(${92+rnd()*26},${22+rnd()*9}%,${9+vy*11}%)`:mode==="night"?`hsl(${222+rnd()*18},${26+rnd()*12}%,${3.5+vy*5}%)`:`rgb(${lerp(pal[1][0],pal[0][0],cl(ccy/(h*.5)))*.38|0},${lerp(pal[1][1],pal[0][1],cl(ccy/(h*.5)))*.34|0},${lerp(pal[1][2],pal[0][2],cl(ccy/(h*.5)))*.42|0})`;
     g.fillStyle=body;g.beginPath();g.ellipse(ccx,ccy,R*1.25,R*.95,rnd()*.6-.3,0,6.283);g.fill();
-    const nd=far?10:Math.round(R*R/5.5);for(let d=0;d<nd;d++){const da=rnd()*6.283,dr=Math.sqrt(rnd())*R*1.15,dx=Math.cos(da)*dr,dy=Math.sin(da)*dr*.8,lit=cl(.5-(dx+dy)/(R*2.3)),lr=(far?3:2.2)+rnd()*(far?5:3.4);let col;
+    const nd=far?12:Math.round(R*R/3.4);if(!far){g.strokeStyle=trunkCol[0];g.lineWidth=1;g.beginPath();for(let q=0;q<7;q++){const qa=rnd()*6.283,ql=R*(.5+rnd()*.7);g.moveTo(ccx,ccy);g.quadraticCurveTo(ccx+Math.cos(qa)*ql*.5,ccy+Math.sin(qa)*ql*.4,ccx+Math.cos(qa)*ql,ccy+Math.sin(qa)*ql*.8)}g.stroke()}
+    for(let d=0;d<nd;d++){const da=rnd()*6.283,dr=(d%5===0?1.12+rnd()*.28:Math.sqrt(rnd()))*R*1.15,dx=Math.cos(da)*dr,dy=Math.sin(da)*dr*.8,lit=cl(.5-(dx+dy)/(R*2.3)),lr=(far?3:1.5)+rnd()*(far?5:2.6);let col;
       if(mode==="day")col=`hsl(${70+rnd()*52},${24+rnd()*16}%,${12+lit*30+rnd()*8}%)`;
       else if(mode==="night")col=`hsl(${214+rnd()*30},${24+rnd()*20}%,${4+lit*7+rnd()*3}%)`;
       else{const t=cl((ccy+dy-h*.05)/(h*.5)),cf=.5+lit*.75+rnd()*.3;col=`rgb(${Math.min(255,lerp(pal[1][0],pal[0][0],t)*cf)|0},${Math.min(255,lerp(pal[1][1],pal[0][1],t)*cf*.9)|0},${Math.min(255,lerp(pal[1][2],pal[0][2],t)*cf)|0})`}
@@ -350,7 +351,7 @@ function frame(t){requestAnimationFrame(frame);if(!built||!W)return;const r0=wor
   if(nm>.25){c.save();c.globalCompositeOperation="lighter";flies.forEach(f=>{f.ph+=.012;f.x+=Math.cos(f.ph*.7)*.35;f.y+=Math.sin(f.ph*.9)*.22;if(f.x<0)f.x=VW;if(f.x>VW)f.x=0;c.globalAlpha=(.15+.85*Math.max(0,Math.sin(f.ph*1.3)))*ss(.25,.6,nm);const z=26*f.s;c.drawImage(GL[f.k],f.x-z/2,f.y-z/2,z,z)});c.restore()}
   ambient(tt,nm,k.br,lights,sx);
   // the day closes: after the stage leaves, the meadow settles into deep night so the mark can read
-  if(sx>.001){c.fillStyle=`rgba(4,6,18,${sx*.62})`;c.fillRect(-300,-300,VW+600,VH+600)}
+  if(sx>.001){c.fillStyle=`rgba(4,6,18,${sx*.4})`;c.fillRect(-300,-300,VW+600,VH+600)}
   // bloom: a cheap soft glow from the brightest parts of the frame
   if(!window.__tier&&(lights>.05||k.ga>.3)){if(!(blN++%5)){BLc.filter="brightness(.7) contrast(1.9) blur(1.5px)";BLc.drawImage(cv,0,0,cv.width,cv.height,0,0,BL.width,BL.height);BLc.filter="none"}c.save();c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation="lighter";c.globalAlpha=.5;c.imageSmoothingQuality="high";c.drawImage(BL,0,0,cv.width,cv.height);c.restore()}
   // logo
