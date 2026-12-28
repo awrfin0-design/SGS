@@ -22,3 +22,6 @@ Blue notes are the annotation layer; toggle them with **Annotations** in the top
 - `Scrolly Telling/`: the same pages, with the canvas scrollytelling homepage (`index.html`) and `storyboard.html`, plus a zip.
 Nav: Home · Plan · Explore · East Goshen (replaces About). Red (Phase 1) pages are live. Yellow (February) and green (post-launch) pages are built but locked in the menus.
 The 3D amphitheater prototype is on the East Goshen › About page.
+
+## Version C: 3D prairie intro
+`deliverables/Scrolly Telling C - 3D.html` is version B with a real-time three.js intro (`scrolly/grove3d/`): willow curtain, prairie by day, sunset, stage reveal. Build steps are at the top of `bundle_3d.py`. Add `?review` to the address to show the Beats, Edit layout and Review tools buttons. Browsers without WebGL get the 2D scene.

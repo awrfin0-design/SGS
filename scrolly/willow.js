@@ -214,6 +214,8 @@ function frame(t){requestAnimationFrame(frame);if(!sec.offsetParent||!W){if(cv.c
   if((window.__cur||0)>2.2&&pv>.97){if(frozen)return;frozen=true}else frozen=false;const e=ease(cl(pv/.085)),tt=RM?0:t;const wv=1-ease(cl((pv-.07)/.06));cv.style.opacity=wv;if(wv<.01){cv.style.visibility="hidden";ui.style.opacity=0;return}cv.style.visibility="visible";
   cv.style.transform=`scale(${(1+.32*e)*(window.__zm||1)}) translateX(${(window.__camx||0)*-.06}px)`;cv.style.transformOrigin=window.__zo||"50% 40%";
 
+  /* the 3D prairie (scrolly/grove3d) draws its own willow: only the title and Enter button are needed from here */
+  if(window.__grove3d){ui.style.opacity=1-cl(pv*14);ui.style.transform=`translate(-50%,-50%) translateY(${pv*-40}px)`;return}
   if(!RM)sim(tt,dt,e);else sim(0,1,e);
   c.setTransform(dpr,0,0,dpr,0,0);bg(e,tt);
   drawStrands(strands[0],tt);drawStrands(strands[1],tt);
