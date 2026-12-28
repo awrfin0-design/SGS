@@ -243,7 +243,7 @@ export function boot(canvas, small) {
   /* ---------- time of day ---------- */
   const KEYS = [ // T, ambient sky, ambient ground, sun, fog, fog density, sky mix, sky brightness, stars
     [0, "#aebccb", "#4a5338", [1.35, 1.26, 1.06], "#a9b9c6", .0017, 0, .95, 0], [.3, "#b9a59c", "#54472f", [2.3, 1.3, .55], "#d2a883", .0024, .8, 1.05, 0],
-    [.52, "#a87f9c", "#4a3440", [1.5, .5, .24], "#8d5a6c", .0026, 1, .7, 0], [.78, "#4a5596", "#1c1d3c", [.30, .16, .26], "#2b2f60", .0036, 1, .2, .45], [1, "#1a2350", "#0a0c1c", [.03, .04, .09], "#070918", .0050, 1, .006, 1]].map((k) => [k[0], C(k[1]), C(k[2]), new THREE.Vector3(...k[3]), C(k[4]), ...k.slice(5)]);
+    [.52, "#a87f9c", "#4a3440", [1.5, .5, .24], "#8d5a6c", .0026, 1, .7, 0], [.78, "#7683cc", "#2f3160", [.42, .24, .36], "#3d437f", .0032, 1, .36, .4], [1, "#2c3a7c", "#12152e", [.05, .06, .14], "#0b0e24", .0046, 1, .016, 1]].map((k) => [k[0], C(k[1]), C(k[2]), new THREE.Vector3(...k[3]), C(k[4]), ...k.slice(5)]);
   const tod = (t) => { let i = 0; while (i < KEYS.length - 2 && t > KEYS[i + 1][0]) i++; const a = KEYS[i], b = KEYS[i + 1], k = ss(a[0], b[0], t); U.uAT.value.lerpColors(a[1], b[1], k); U.uAB.value.lerpColors(a[2], b[2], k); const s = U.uSunCol.value; s.setRGB(lerp(a[3].x, b[3].x, k), lerp(a[3].y, b[3].y, k), lerp(a[3].z, b[3].z, k)); U.uFog.value.lerpColors(a[4], b[4], k); U.uFogD.value = lerp(a[5], b[5], k); skyU.uMix.value = lerp(a[6], b[6], k); skyU.uSkyB.value = lerp(a[7], b[7], k); skyU.uStar.value = lerp(a[8], b[8], k); };
 
   let W = 0, H = 0, pr = Math.min(small ? 1.5 : 1.75, devicePixelRatio || 1);
@@ -252,13 +252,13 @@ export function boot(canvas, small) {
   const draw = (pv, cur, time) => {
     if (canvas.clientWidth !== W || canvas.clientHeight !== H) size(); if (!W) return;
     U.uTime.value = time; vel = vel * .9 + (pv - lpv) * 30; lpv = pv; const open = ss(0, .1, pv);
-    const t = ss(.13, .56, pv), night = ss(.66, .98, t); tod(t); U.uSunDir.value.set(lerp(-.55, .5, ss(0, .3, t)), lerp(.7, .2, ss(0, .4, t)), lerp(.5, -.8, ss(0, .3, t))).normalize(); U.uNight.value = night;
+    const t = ss(.13, .64, pv), night = ss(.66, .98, t); tod(t); U.uSunDir.value.set(lerp(-.55, .5, ss(0, .3, t)), lerp(.7, .2, ss(0, .4, t)), lerp(.5, -.8, ss(0, .3, t))).normalize(); U.uNight.value = night;
     // camera: the photo's vantage, then down the field to the stage framing
     const k = ss(.05, .52, pv), por = cl((1.15 - W / H) / .6);
     cam.fov = lerp(lerp(44, 58, por), lerp(45, 60, por), k); pos.set(lerp(-31, 0, k) + Math.sin(time * .11) * .12, lerp(1.75, 1.7, k) + Math.sin(time * .17) * .03, lerp(104, 45, k) - ss(.52, .74, pv) * 2.5); pos.y += gh(pos.x, pos.z);
     look.set(pos.x * lerp(.96, 0, k) + lerp(3, 0, k), pos.y + lerp(lerp(.6, -1.2, por), lerp(6.4, 5.2, por), k), pos.z - 48); cam.position.copy(pos); cam.lookAt(look); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); U.uCam.value.copy(pos);
     // stage materialises out of the mist, then the rig comes up head by head
-    const rev = ss(.29, .47, pv), on = ss(.46, .60, pv), after = lerp(1, .3, ss(.735, .8, pv)); stU.uRev.value = rev; stage.visible = rev > .002; ground.material.uniforms.uSt.value = rev;
+    const rev = ss(.27, .43, pv), on = ss(.40, .60, pv), after = lerp(lerp(1, .58, ss(.735, .8, pv)), 1, ss(.88, .97, pv)) * lerp(1, .5, ss(.5, .85, cur)); stU.uRev.value = rev; stage.visible = rev > .002; ground.material.uniforms.uSt.value = rev;
     const lv = (o) => ss(o, o + .3, on); stU.uOn.value = lv(.1); FLOODS.forEach(([, , , , c, p], i) => { const q3 = lv(.3 + (i % 5) * .08) * p * 1.5; U.uLC.value[i].set(c.r * q3, c.g * q3, c.b * q3); }); { const q3 = lv(.15) * 5.2; U.uLC.value[NL - 1].set(.95 * q3, .16 * q3, .85 * q3); }
     beams.forEach((b) => { const u = b.material.uniforms; u.uP.value = b.material.userData.pow * lv(b.material.userData.on); b.visible = u.uP.value > .002; if (b.visible && b.userData.sway) { look.copy(b.userData.d); look.x += Math.sin(time * .5 + b.userData.ph) * b.userData.sway; b.quaternion.setFromUnitVectors(V3(0, -1, 0), look.normalize()); } });
     glows.forEach((g) => { const u = g.userData, v = lv(u.on) * u.pow; g.visible = v > .002; g.material.color.copy(u.col).multiplyScalar(v); });
@@ -267,7 +267,7 @@ export function boot(canvas, small) {
     ptU.uPx.value = H * pr * 1.1; ptU.uFly.value = night * .9; ptU.uPet.value = (1 - ss(.16, .3, pv)) * open;
     wil.visible = pv < .125; wil.position.copy(pos); wil.quaternion.copy(cam.quaternion); wU.uOpen.value = open; wU.uVel.value = cl(vel, -1, 1); wU.uAsp.value = W / H; wU.uFade.value = 1 - ss(.095, .122, pv);
     bloom.strength = lerp(.12, .42, lv(.1)); bloom.threshold = lerp(1.2, .72, night); renderer.toneMappingExposure = lerp(.98, 1.05, night);
-    grade.uniforms.uT.value = time % 7; grade.uniforms.uDim.value = after * (cur > 0 ? 1 : 1); grade.uniforms.uN.value = night; renderer.info.reset(); comp.render();
+    grade.uniforms.uT.value = time % 7; grade.uniforms.uDim.value = after; grade.uniforms.uN.value = night; renderer.info.reset(); comp.render();
   };
   // quality governor: lower resolution, then grass, until the frame rate holds
   let acc = 0, nf = 0, lvl = 0; const govern = (dt) => { if (dt > .25) return; acc += dt; if (++nf < 50) return; const ms = acc / nf * 1000; acc = nf = 0; if (ms > 24 && lvl < 5) { lvl++; if (lvl === 3) { G1.geometry.instanceCount *= .6; G2.geometry.instanceCount *= .5; } else { pr = Math.max(.7, pr * .82); W = 0; } } };
@@ -278,11 +278,11 @@ export function boot(canvas, small) {
 function start() {
   const world = document.getElementById("world"), flat = document.getElementById("s2d"); if (!world || !flat) return;
   const cv = document.createElement("canvas"); cv.id = "s3d"; cv.setAttribute("aria-hidden", "true"); flat.after(cv);
-  let S; try { S = boot(cv, Math.min(innerWidth, innerHeight) < 600); } catch (e) { cv.remove(); return; } // no WebGL: the 2D meadow stays
+  let S; try { S = boot(cv, Math.min(innerWidth, innerHeight) < 600); } catch (e) { cv.remove(); document.documentElement.classList.remove("g3"); return; } // no WebGL: the 2D meadow stays
   S.ready.then(() => { let last = performance.now(), n = 0; const t0 = last; window.__grove = S;
     const f = (now) => { requestAnimationFrame(f); if (document.hidden) { last = now; return; } const r = world.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) { last = now; return; }
       const cur = window.__cur || 0, pv = window.__pv || 0; if (cur > .5 && n++ & 1) return; // half rate behind the content
       S.draw(pv, cur, RM ? 4 : 4 + (now - t0) / 1000); if (cur <= .5) S.govern((now - last) / 1000); last = now; if (!window.__grove3d) { window.__grove3d = true; document.body.classList.add("grove3d"); } };
-    requestAnimationFrame(f); }).catch(() => cv.remove());
+    requestAnimationFrame(f); }).catch(() => { cv.remove(); document.documentElement.classList.remove("g3"); });
 }
 if (!window.__groveManual) start(); else window.__groveBoot = boot;

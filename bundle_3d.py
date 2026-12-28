@@ -15,11 +15,16 @@ src, grove, out = map(Path, sys.argv[1:4])
 font = base64.b64encode((Path(__file__).parent / "scrolly/grove3d/assets/wordmark.ttf").read_bytes()).decode()
 html, js = src.read_text(), grove.read_text().replace("</script", "<\\/script")
 assert "__grove3d" in html, "rebuild version B first: its scripts predate the 3D hooks"
-css = f"""<style>
+css = f"""<script>try{{if(document.createElement("canvas").getContext("webgl2"))document.documentElement.classList.add("g3")}}catch(e){{}}</script>
+<style>
 @font-face{{font-family:"Cormorant SC";font-weight:500;src:url(data:font/ttf;base64,{font}) format("truetype")}}
 #world #s3d{{opacity:0;transition:opacity .9s ease}}
 body.grove3d #world #s3d{{opacity:1}}
-body.grove3d #wcv,body.grove3d #s2d{{opacity:0!important}}
+/* html.g3 is set before first paint when WebGL2 exists, so the 2D willow never flashes before the 3D one */
+html.g3 #wcv,html.g3 #s2d{{opacity:0!important}}
+html.g3 #world .w-stage{{background:radial-gradient(ellipse at 50% 48%,#93a765 0%,#4d7636 45%,#1c4a1c 100%)}}
+html.g3 body:not(.ready){{background:#356128}}
+body .hdr .logo{{transition:none!important}}
 body.logo-wait .hdr::before,body.intro .hdr::before{{opacity:0}}
 .hdr::before{{transition:opacity .6s ease}}
 @media (max-width:600px){{.cookie .row h2,.cookie .row .ico{{display:none!important}}.cookie .btns{{flex-wrap:nowrap}}body:not(.intro):has(.cookie:not([hidden])) .snd-g{{bottom:92px}}}}
