@@ -25,3 +25,5 @@ The 3D amphitheater prototype is on the East Goshen › About page.
 
 ## Version C: 3D prairie intro
 `deliverables/Scrolly Telling C - 3D.html` is version B with a real-time three.js intro (`scrolly/grove3d/`): willow curtain, prairie by day, sunset, stage reveal. Build steps are at the top of `bundle_3d.py`. Add `?review` to the address to show the Beats, Edit layout and Review tools buttons. Browsers without WebGL get the 2D scene.
+
+After the stage is fully lit the theatre fades to a ghost, the logo draws and docks, and ink bleeds the forest into a light page where the 3D scene continues inside a framed picture. Each homepage beat has a camera position (`ST`) and picture frame (`WIN`) in `scrolly/grove3d/main.js`; its text and styles are in `scrolly/grove3d/beats3d.py`. Headings use Cormorant Garamond (SIL OFL).

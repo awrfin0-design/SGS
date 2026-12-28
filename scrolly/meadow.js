@@ -318,7 +318,7 @@ function logoStep(lg,dk){const pv=window.__pv||0;
     const vw=innerWidth,vh=innerHeight,Lw=Math.min(vw*.4,430),Lh=Lw*LH/LW,cxs=vw/2,cys=vh*.42,hd=document.querySelector(".hdr .logo"),hr=hd?hd.getBoundingClientRect():{left:24,top:10,width:56,height:49};
     const x0=cxs-Lw/2,y0=cys-Lh/2,e=dk,x=lerp(x0,hr.left+hr.width/2-(hr.width*1.02)/2,e),y=lerp(y0,hr.top+hr.height/2-(hr.width*1.02*LH/LW)/2,e),w=lerp(Lw,hr.width*1.02,e);
     lc.style.transform=`translate(${x}px,${y}px) scale(${w/LW})`;lc.style.opacity=lg>.002&&dk<.995?1:0;
-    if(mark){const mo=ss(.84,.92,pv)*(1-ss(.92,.96,pv));mark.style.opacity=mo;mark.style.top=(cys+Lh/2+14)+"px"}
+    if(mark){const mo=window.__grove3d?ss(.87,.915,pv)*(1-ss(.925,.955,pv)):ss(.84,.92,pv)*(1-ss(.92,.96,pv));mark.style.opacity=mo;mark.style.top=(cys+Lh/2+14)+"px"}
     document.body.classList.toggle("logo-wait",dk<.995)}
 }
 function frame(t){requestAnimationFrame(frame);if(!built||!W)return;const r0=world.getBoundingClientRect();if(r0.bottom<0||r0.top>innerHeight)return;
@@ -327,7 +327,7 @@ function frame(t){requestAnimationFrame(frame);if(!built||!W)return;const r0=wor
   // timeline
   cv.style.filter=pv<.09?`blur(${(4*(1-ss(0,.085,pv))).toFixed(1)}px) saturate(1.1)`:"none";
   const T=ss(.07,.5,pv),stageR=stageAlpha(pv),det=1,lights=ss(.52,.66,pv)*(1-ss(.62,.7,pv)),sx=ss(.66,.75,pv),up=ss(.5,.64,T*.0+pv),lg=ss(.72,.85,pv),dk=ss(.88,.96,pv);
-  if(window.__grove3d){logoStep(lg,dk);return} // the 3D prairie replaces this scene; the logo still draws here
+  if(window.__grove3d){logoStep(ss(.79,.885,pv),ss(.925,.985,pv));return} // the 3D prairie replaces this scene; the logo still draws here
   const k=kf(T),nm=ss(.32,.88,T);window.__sunC=k.gl;window.__nm=nm;window.__br=k.br;window.__fog=k.fog;
   c.setTransform(cv.width/VW*(W/W),0,0,cv.height/VH,0,0);
   const sc=Math.max(cv.width/VW,cv.height/VH),ox=(cv.width-VW*sc)/2,oy=(cv.height-VH*sc)/2;c.setTransform(sc,0,0,sc,ox,oy);

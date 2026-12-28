@@ -8,13 +8,20 @@
 
 If WebGL is missing the 2D meadow keeps working. Review tools are hidden unless the address ends in ?review.
 """
-import base64, sys
+import base64, re, sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent / "scrolly/grove3d"))
+import beats3d
 
 src, grove, out = map(Path, sys.argv[1:4])
 font = base64.b64encode((Path(__file__).parent / "scrolly/grove3d/assets/wordmark.ttf").read_bytes()).decode()
 html, js = src.read_text(), grove.read_text().replace("</script", "<\\/script")
 assert "__grove3d" in html, "rebuild version B first: its scripts predate the 3D hooks"
+start, end = html.index('<div class="pfull b"'), html.index('<aside class="scrub"')
+end = html.rindex("</div>\n  </div>\n</section>", start, end) + len("</div>")
+html = html[:start] + beats3d.overlay() + html[end:]
+serif = base64.b64encode((Path(__file__).parent / "scrolly/grove3d/assets/serif.woff2").read_bytes()).decode()
 css = f"""<script>try{{if(document.createElement("canvas").getContext("webgl2"))document.documentElement.classList.add("g3")}}catch(e){{}}</script>
 <style>
 @font-face{{font-family:"Cormorant SC";font-weight:500;src:url(data:font/ttf;base64,{font}) format("truetype")}}
@@ -30,9 +37,9 @@ body.logo-wait .hdr::before,body.intro .hdr::before{{opacity:0}}
 @media (max-width:600px){{.cookie .row h2,.cookie .row .ico{{display:none!important}}.cookie .btns{{flex-wrap:nowrap}}body:not(.intro):has(.cookie:not([hidden])) .snd-g{{bottom:92px}}}}
 #wFrame .fw-title small{{opacity:1!important;font-weight:600!important;color:#fff!important;text-shadow:0 0 14px #0b1c08,0 0 5px #0b1c08!important}}
 body:not(.review) :is(#layBtn,.bed,#introMode,.p2){{display:none!important}}
-</style>
 """
+css += beats3d.CSS.replace("__SERIF__", serif) + "</style>\n"
 head, tail = html.rsplit("</body>", 1)
-html = head + '<script>if(/[?&]review/.test(location.search))document.body.classList.add("review")</script>\n<script>' + js + "</script>\n</body>" + tail
+html = head + "<script>" + beats3d.JS + "</script>" + '<script>if(/[?&]review/.test(location.search))document.body.classList.add("review")</script>\n<script>' + js + "</script>\n</body>" + tail
 out.write_text(html.replace("</head>", css + "</head>", 1))
 print(out, out.stat().st_size // 1024, "KB")

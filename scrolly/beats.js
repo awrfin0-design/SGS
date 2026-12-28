@@ -78,12 +78,12 @@ function rr(c,x,y,w,h,r,rt){rt=Math.min(rt,w/2,h);r=Math.min(r,w/2,h/2);c.beginP
 const TP=TREE.pieces.map(q=>({k:q.k,cx:q.cx,cy:q.cy,path:new Path2D(q.d),vein:q.v?new Path2D(q.v):null}));
 function render(t,slot,time){
   const s=Math.min(W/DW,H/DH),ox=(W-DW*s)/2,oy=(H-DH*s)/2,c=cx;
-  const i=Math.min(N-1,Math.floor(t)),f=t-i,st=i>=N-1?mix(S[seq[N-1]],S[seq[N-1]],0):mix(S[seq[i]],S[seq[i+1]],ease(cl((f-.58)/.42))),l=st.l;
+  const i=Math.min(N-1,Math.floor(t)),f=t-i;window.__beat=[seq[i],seq[Math.min(N-1,i+1)],f];const st=i>=N-1?mix(S[seq[N-1]],S[seq[N-1]],0):mix(S[seq[i]],S[seq[i+1]],ease(cl((f-.58)/.42))),l=st.l;
   c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
   c.setTransform(s*dpr,0,0,s*dpr,ox*dpr,oy*dpr);
   const X0=-ox/s-20,X1=(W-ox)/s+20,Y1=(H-oy)/s+20;
   // panels (the cutouts)
-  st.p.forEach(p=>{if(p.a<.01)return;c.globalAlpha=p.a;const x=p.x-p.w/2,y=p.y-p.h/2;
+  if(!window.__grove3d)st.p.forEach(p=>{if(p.a<.01)return;c.globalAlpha=p.a;const x=p.x-p.w/2,y=p.y-p.h/2;
     c.fillStyle=gry(p.g);c.strokeStyle=gry(p.g<.5?p.g+.25:p.g-.25);c.lineWidth=1.5;rr(c,x,y,p.w,p.h,p.r,Math.max(p.r,p.arch*p.w/2));c.fill();c.stroke();
     if(p.notch>.01){c.save();c.globalCompositeOperation="destination-out";c.fillStyle="#000";[x,x+p.w].forEach(nx=>{c.beginPath();c.arc(nx,p.y,22*p.notch,0,7);c.fill()});c.restore();
       c.setLineDash([7,7]);c.strokeStyle=gry(p.g-.3);c.globalAlpha=p.a*p.notch;c.beginPath();c.moveTo(x+p.w-150,y+14);c.lineTo(x+p.w-150,y+p.h-14);c.stroke();c.setLineDash([])}
@@ -175,7 +175,7 @@ function frame(time){
   slotEl&&slotEl.classList.toggle("docked",o.st.dock>.98);
   const sb=story.getBoundingClientRect();document.body.classList.toggle("away",sb.bottom<innerHeight*.6||sb.top>innerHeight*.3);
   blocks.forEach(el=>{const k=seq.indexOf(el.dataset.b);if(k<0)return;let v=cur<k?cl((cur-(k-.22))/.22):cl(1-(cur-(k+.42))/.2);if(k===N-1&&cur>=k)v=1;if(k===0&&cur<=0)v=1;
-    wr(el,"opacity",v<.004?"0":v>.996?"1":v.toFixed(3));wr(el,"transform",(el.classList.contains("c")?"translate(-50%,-50%) ":"")+`translateY(${((1-v)*22).toFixed(1)}px)`);if(v<.004){return}el.classList.toggle("on",v>.6);const bh=el.querySelector("[data-blow]");if(bh)bh.classList.toggle("blow",v>.2)});
+    wr(el,"opacity",v<.004?"0":v>.996?"1":v.toFixed(3));wr(el,"transform",(el.classList.contains("c")?"translate(-50%,-50%) ":"")+`translateY(${((1-v)*22).toFixed(1)}px)`);el.classList.toggle("on",v>.6);if(v<.004)return;const bh=el.querySelector("[data-blow]");if(bh)bh.classList.toggle("blow",v>.2)});
   const bi=Math.min(N-1,Math.round(cur));if(bi!==lastBi){lastBi=bi;[...scrub.children].forEach((d,i)=>d.classList.toggle("cur",i===bi));
     [...bedL.children].forEach(li=>li.classList.toggle("now",li.dataset.b===seq[bi]))}
 }
