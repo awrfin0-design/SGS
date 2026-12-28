@@ -123,16 +123,10 @@ function frameLayout(){if(!fw||!cv.clientWidth)return;const vw=cv.clientWidth,vh
   const fs=Math.max(18,Math.min(FL.hw*.11,FL.hh*.3)),top=cy-fs*1.15;
   const st=fw.style;st.left=x+"px";st.top=y+"px";st.width=BW+"px";st.height=FH+"px";st.transformOrigin=`${cx-x}px ${cy-y}px`;st.setProperty("--tt",(top-y)+"px");st.setProperty("--tf",fs+"px");
   if(uiEl){uiEl.style.setProperty("--ux",cx+"px");uiEl.style.setProperty("--uy",(cy+fs*1.25)+"px")}}
-function frameStep(pv){if(!fw)return;const vw=cv.clientWidth,vh=cv.clientHeight;if(!vw)return;if(!FL||FL.vw!==vw||FL.vh!==vh)frameLayout();if(!FL)return;
-  if(pv>.092){if(fw.style.display!=="none"){fw.style.display=fb.style.display="none";cv.style.transform="";window.__zm=1;window.__zo=""}return}
-  const k=ss(0,.085,pv),fm=1+(FL.F-1)*k,key=fm.toFixed(4);if(key===fmKey)return;fmKey=key;
-  fw.style.display=fb.style.display="";const{cx,cy,hw,hh}=FL;
-  const z=Math.min(1,Math.max(Math.min(hh*fm,cy)/cy,Math.min(hh*fm,vh-cy)/(vh-cy),Math.min(hw*fm,cx)/cx,Math.min(hw*fm,vw-cx)/(vw-cx)));
-  window.__zm=z;window.__zo=cx+"px "+cy+"px";fw.style.transform=`scale(${fm})`;
-  const pad=3*fm*FL.BW/LW,x0=cx-hw*fm-pad,x1=cx+hw*fm+pad,y0=cy-hh*fm-pad,y1=cy+hh*fm+pad;
-  fb.style.clipPath=`polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,${x0}px ${y0}px,${x0}px ${y1}px,${x1}px ${y1}px,${x1}px ${y0}px,${x0}px ${y0}px)`;
-  cv.style.transformOrigin=window.__zo;cv.style.transform=z<.999?`scale(${z})`:""}
-
+function frameStep(pv){if(!fw)return;
+  /* no logo frame any more: the willow curtain fills the screen and only the title sits over it */
+  if(pv>.092){if(fw.style.display!=="none"){fw.style.display="none";if(fb)fb.style.display="none";cv.style.transform="";window.__zm=1;window.__zo=""}return}
+  fw.style.display="";const o=(1-ss(0,.05,pv)).toFixed(3);if(fw.style.opacity!==o)fw.style.opacity=o;window.__zm=1;window.__zo=""}
 
 /* ambient life: pollen and dust by day, seed fluff, drifting leaves, then dust in the beams and moths round the lights at night */
 const MOTE=Array.from({length:120},()=>({x:rnd()*VW,y:100+rnd()*600,z:.3+rnd()*.7,ph:rnd()*6.28,sp:.15+rnd()*.4}));
