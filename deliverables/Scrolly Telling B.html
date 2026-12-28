@@ -911,7 +911,7 @@ body.away .scrub,body.nostory .scrub,body.nostory .bed{opacity:0;pointer-events:
 #story .pfull .pdots button.on{background:currentColor;transform:scale(1.35)}
 @media (max-width:700px){#story .ps{flex-basis:calc(100% - 34px)}#story .pf-top{top:18px}#story .pf-top b{display:none}}
 /* willow-branch curtain intro */
-#willow{pointer-events:none;height:560vh}
+#willow{pointer-events:none;height:500vh}
 #world{position:relative;background:#0a160c}
 #world .w-stage{background:radial-gradient(ellipse at 50% 42%,#4a6f48 0%,#1b3a2a 55%,#0b1c14 100%);position:sticky;top:var(--hdr);height:calc(100vh - var(--hdr));margin-bottom:calc(var(--hdr) - 100vh);overflow:hidden}
 #world canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
@@ -1014,6 +1014,15 @@ body.intro:not(.ready){background:#000}
 #wFrame .fw-title small{font-size:clamp(11px,1.1vw,18px)!important;letter-spacing:.7em;color:#e8e4d4}
 #world .w-ui{top:60%!important;left:50%!important}
 #wFrame .fw-title{left:0!important;right:0!important;width:100%!important;transform:none!important;margin:0!important;text-align:center!important}
+
+/* slim cookie bar so it never covers the beats */
+.cookie{left:50%!important;right:auto!important;bottom:10px!important;transform:translateX(-50%);width:min(560px,94vw)!important;padding:8px 14px!important;display:flex!important;align-items:center;gap:12px!important;border-radius:999px!important;animation:none!important}
+.cookie p,.cookie small,.cookie .ck-t{display:none!important}
+body.at-end .bed,body.at-end #layBtn{opacity:0;pointer-events:none}
+/* the docked logo's empty opening gets a willow fill */
+.hdr .logo,.ftr .logo{position:relative}
+.hdr .logo{position:absolute}
+.hdr .logo::before,.ftr .logo::before{content:"";position:absolute;left:27%;top:33%;width:49%;height:35%;background:repeating-linear-gradient(90deg,#335f26 0 2px,#4f8a36 2px 4px,#2c5522 4px 6px);box-shadow:inset 0 0 6px rgba(0,0,0,.45)}
 </style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -1178,7 +1187,7 @@ body.intro:not(.ready){background:#000}
     <p class="ok" hidden role="status">You’re on the list.</p>
   </div>
 
-  <div class="b c" data-b="explore" style="left:620px;top:80px;text-align:center"><h2 class="h">Explore</h2></div>
+  <div class="b c" data-b="explore" style="left:620px;top:104px;text-align:center"><h2 class="h" style="font-size:44px">Explore</h2></div>
   <div class="b" data-b="explore" id="xgrid" style="left:0;top:0;width:1240px;height:860px"><a class="xt" data-i="0" href="#performances" style="left:85px;top:185px"><span class="tn">Performances</span></a><a class="xt" data-i="1" href="#dining" style="left:305px;top:185px"><span class="tn">Food &amp; Beverage</span></a><a class="xt" data-i="2" href="#get-involved" style="left:525px;top:185px"><span class="tn">Get Involved</span></a><a class="xt" data-i="3" href="#vision-mission" style="left:745px;top:185px"><span class="tn">Vision &amp; Mission</span></a><a class="xt" data-i="4" href="#team" style="left:965px;top:185px"><span class="tn">Our Team</span></a><a class="xt" data-i="5" href="#partners" style="left:195px;top:475px"><span class="tn">Partners &amp; Supporters</span></a><a class="xt" data-i="6" href="#east-goshen" style="left:415px;top:475px"><span class="tn">East Goshen</span></a><a class="xt" data-i="7" href="#gallery" style="left:635px;top:475px"><span class="tn">Gallery of Photos &amp; Videos</span></a><a class="xt" data-i="8" href="#press" style="left:855px;top:475px"><span class="tn">Press</span></a></div>
 
   <div class="b c" data-b="social" style="left:620px;top:130px;text-align:center"><h2 class="h">Follow along</h2>
@@ -6847,8 +6856,8 @@ const WASH=mk(560,230),WT=mk(80,230);
 
 /* ---------- time of day ---------- */
 const K=[
- {t:0,  st:[146,164,184],sb:[212,220,228],gl:[255,246,222],ga:.16,sy:140,tint:[255,255,255],br:1,  fog:[214,228,240],fa:.10,star:0,moon:0},
- {t:.24,st:[128,146,184],sb:[236,196,150],gl:[255,200,128],ga:.4,sy:300,tint:[255,230,196],br:.92,fog:[250,216,172],fa:.12,star:0,moon:0},
+ {t:0,  st:[88,146,214],sb:[186,212,236],gl:[255,246,222],ga:.16,sy:140,tint:[255,255,255],br:1,  fog:[214,228,240],fa:.10,star:0,moon:0},
+ {t:.24,st:[104,140,200],sb:[236,196,150],gl:[255,200,128],ga:.4,sy:300,tint:[255,230,196],br:.92,fog:[250,216,172],fa:.12,star:0,moon:0},
  {t:.5, st:[70,78,150], sb:[246,120,84], gl:[255,112,66], ga:.5, sy:462,tint:[255,176,140],br:.7,fog:[255,152,122],fa:.16,star:0,moon:0},
  {t:.72,st:[24,30,86],  sb:[138,74,124],gl:[230,92,112], ga:.38,sy:520,tint:[128,128,198],br:.48,fog:[112,86,142],fa:.18,star:.3,moon:.2},
  {t:1,  st:[4,8,28],    sb:[26,30,78],  gl:[0,0,0],      ga:0,  sy:560,tint:[44,58,120], br:.34,fog:[72,60,132], fa:.20,star:1, moon:1}];
@@ -6921,6 +6930,7 @@ function drawLogo(lg){if(!LA||Math.abs(lg-lastLg)<.002)return;lastLg=lg;const g=
 
 /* ---------- the logo as a frame: the curtain is seen through its opening; Enter pushes in until the opening is the screen ---------- */
 if(!location.hash||location.hash==="#index"||location.hash==="#")document.body.classList.add("logo-wait");
+{const ft=document.querySelector(".ftr");if(ft&&"IntersectionObserver"in window)new IntersectionObserver(e=>document.body.classList.toggle("at-end",e[0].isIntersecting),{threshold:.12}).observe(ft)}
 if(history.scrollRestoration)history.scrollRestoration="manual";
 const fb=document.getElementById("wFrameBg"),fw=document.getElementById("wFrame"),fim=document.getElementById("wFrameImg");
 if(fim&&window.__logoURL){fim.src=window.__logoURL;const go=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add("ready")));(fim.decode?fim.decode():Promise.resolve()).then(go,go);setTimeout(go,3500)}else document.body.classList.add("ready");
@@ -7126,7 +7136,7 @@ function frame(t){requestAnimationFrame(frame);if(!built||!W)return;const r0=wor
   const pv=window.__pv||0,tt=RM?0:t;frameStep(pv);if(document.body.classList.contains("intro")&&pv<.02){lastPv=-1;return}if(Math.abs(pv-lastPv)<.0004){idleT++;if(idleT>20&&(lastDraw++&1))return}else idleT=0;lastPv=pv;
   // timeline
   cv.style.filter=pv<.09?`blur(${(4*(1-ss(0,.085,pv))).toFixed(1)}px) saturate(1.1)`:"none";
-  const T=ss(.07,.5,pv),stageR=stageAlpha(pv),det=1,lights=ss(.52,.66,pv)*(1-ss(.7,.76,pv)),sx=ss(.7,.8,pv),up=ss(.5,.64,T*.0+pv),lg=ss(.78,.9,pv),dk=ss(.92,1,pv);
+  const T=ss(.07,.5,pv),stageR=stageAlpha(pv),det=1,lights=ss(.52,.66,pv)*(1-ss(.62,.7,pv)),sx=ss(.66,.75,pv),up=ss(.5,.64,T*.0+pv),lg=ss(.72,.85,pv),dk=ss(.88,.96,pv);
   const k=kf(T),nm=ss(.32,.88,T);window.__sunC=k.gl;window.__nm=nm;window.__br=k.br;window.__fog=k.fog;
   c.setTransform(cv.width/VW*(W/W),0,0,cv.height/VH,0,0);
   const sc=Math.max(cv.width/VW,cv.height/VH),ox=(cv.width-VW*sc)/2,oy=(cv.height-VH*sc)/2;c.setTransform(sc,0,0,sc,ox,oy);

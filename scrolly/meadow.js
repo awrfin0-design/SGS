@@ -36,8 +36,8 @@ const WASH=mk(560,230),WT=mk(80,230);
 
 /* ---------- time of day ---------- */
 const K=[
- {t:0,  st:[146,164,184],sb:[212,220,228],gl:[255,246,222],ga:.16,sy:140,tint:[255,255,255],br:1,  fog:[214,228,240],fa:.10,star:0,moon:0},
- {t:.24,st:[128,146,184],sb:[236,196,150],gl:[255,200,128],ga:.4,sy:300,tint:[255,230,196],br:.92,fog:[250,216,172],fa:.12,star:0,moon:0},
+ {t:0,  st:[88,146,214],sb:[186,212,236],gl:[255,246,222],ga:.16,sy:140,tint:[255,255,255],br:1,  fog:[214,228,240],fa:.10,star:0,moon:0},
+ {t:.24,st:[104,140,200],sb:[236,196,150],gl:[255,200,128],ga:.4,sy:300,tint:[255,230,196],br:.92,fog:[250,216,172],fa:.12,star:0,moon:0},
  {t:.5, st:[70,78,150], sb:[246,120,84], gl:[255,112,66], ga:.5, sy:462,tint:[255,176,140],br:.7,fog:[255,152,122],fa:.16,star:0,moon:0},
  {t:.72,st:[24,30,86],  sb:[138,74,124],gl:[230,92,112], ga:.38,sy:520,tint:[128,128,198],br:.48,fog:[112,86,142],fa:.18,star:.3,moon:.2},
  {t:1,  st:[4,8,28],    sb:[26,30,78],  gl:[0,0,0],      ga:0,  sy:560,tint:[44,58,120], br:.34,fog:[72,60,132], fa:.20,star:1, moon:1}];
@@ -110,6 +110,7 @@ function drawLogo(lg){if(!LA||Math.abs(lg-lastLg)<.002)return;lastLg=lg;const g=
 
 /* ---------- the logo as a frame: the curtain is seen through its opening; Enter pushes in until the opening is the screen ---------- */
 if(!location.hash||location.hash==="#index"||location.hash==="#")document.body.classList.add("logo-wait");
+{const ft=document.querySelector(".ftr");if(ft&&"IntersectionObserver"in window)new IntersectionObserver(e=>document.body.classList.toggle("at-end",e[0].isIntersecting),{threshold:.12}).observe(ft)}
 if(history.scrollRestoration)history.scrollRestoration="manual";
 const fb=document.getElementById("wFrameBg"),fw=document.getElementById("wFrame"),fim=document.getElementById("wFrameImg");
 if(fim&&window.__logoURL){fim.src=window.__logoURL;const go=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add("ready")));(fim.decode?fim.decode():Promise.resolve()).then(go,go);setTimeout(go,3500)}else document.body.classList.add("ready");
@@ -315,7 +316,7 @@ function frame(t){requestAnimationFrame(frame);if(!built||!W)return;const r0=wor
   const pv=window.__pv||0,tt=RM?0:t;frameStep(pv);if(document.body.classList.contains("intro")&&pv<.02){lastPv=-1;return}if(Math.abs(pv-lastPv)<.0004){idleT++;if(idleT>20&&(lastDraw++&1))return}else idleT=0;lastPv=pv;
   // timeline
   cv.style.filter=pv<.09?`blur(${(4*(1-ss(0,.085,pv))).toFixed(1)}px) saturate(1.1)`:"none";
-  const T=ss(.07,.5,pv),stageR=stageAlpha(pv),det=1,lights=ss(.52,.66,pv)*(1-ss(.7,.76,pv)),sx=ss(.7,.8,pv),up=ss(.5,.64,T*.0+pv),lg=ss(.78,.9,pv),dk=ss(.92,1,pv);
+  const T=ss(.07,.5,pv),stageR=stageAlpha(pv),det=1,lights=ss(.52,.66,pv)*(1-ss(.62,.7,pv)),sx=ss(.66,.75,pv),up=ss(.5,.64,T*.0+pv),lg=ss(.72,.85,pv),dk=ss(.88,.96,pv);
   const k=kf(T),nm=ss(.32,.88,T);window.__sunC=k.gl;window.__nm=nm;window.__br=k.br;window.__fog=k.fog;
   c.setTransform(cv.width/VW*(W/W),0,0,cv.height/VH,0,0);
   const sc=Math.max(cv.width/VW,cv.height/VH),ox=(cv.width-VW*sc)/2,oy=(cv.height-VH*sc)/2;c.setTransform(sc,0,0,sc,ox,oy);

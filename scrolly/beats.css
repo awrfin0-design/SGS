@@ -118,7 +118,7 @@ body.away .scrub,body.nostory .scrub,body.nostory .bed{opacity:0;pointer-events:
 #story .pfull .pdots button.on{background:currentColor;transform:scale(1.35)}
 @media (max-width:700px){#story .ps{flex-basis:calc(100% - 34px)}#story .pf-top{top:18px}#story .pf-top b{display:none}}
 /* willow-branch curtain intro */
-#willow{pointer-events:none;height:560vh}
+#willow{pointer-events:none;height:500vh}
 #world{position:relative;background:#0a160c}
 #world .w-stage{background:radial-gradient(ellipse at 50% 42%,#4a6f48 0%,#1b3a2a 55%,#0b1c14 100%);position:sticky;top:var(--hdr);height:calc(100vh - var(--hdr));margin-bottom:calc(var(--hdr) - 100vh);overflow:hidden}
 #world canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
@@ -221,3 +221,12 @@ body.intro:not(.ready){background:#000}
 #wFrame .fw-title small{font-size:clamp(11px,1.1vw,18px)!important;letter-spacing:.7em;color:#e8e4d4}
 #world .w-ui{top:60%!important;left:50%!important}
 #wFrame .fw-title{left:0!important;right:0!important;width:100%!important;transform:none!important;margin:0!important;text-align:center!important}
+
+/* slim cookie bar so it never covers the beats */
+.cookie{left:50%!important;right:auto!important;bottom:10px!important;transform:translateX(-50%);width:min(560px,94vw)!important;padding:8px 14px!important;display:flex!important;align-items:center;gap:12px!important;border-radius:999px!important;animation:none!important}
+.cookie p,.cookie small,.cookie .ck-t{display:none!important}
+body.at-end .bed,body.at-end #layBtn{opacity:0;pointer-events:none}
+/* the docked logo's empty opening gets a willow fill */
+.hdr .logo,.ftr .logo{position:relative}
+.hdr .logo{position:absolute}
+.hdr .logo::before,.ftr .logo::before{content:"";position:absolute;left:27%;top:33%;width:49%;height:35%;background:repeating-linear-gradient(90deg,#335f26 0 2px,#4f8a36 2px 4px,#2c5522 4px 6px);box-shadow:inset 0 0 6px rgba(0,0,0,.45)}

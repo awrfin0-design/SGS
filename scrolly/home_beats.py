@@ -107,7 +107,7 @@ def overlay():
     <p class="ok" hidden role="status">You’re on the list.</p>
   </div>
 
-  <div class="b c" data-b="explore" style="left:620px;top:80px;text-align:center"><h2 class="h">Explore</h2></div>
+  <div class="b c" data-b="explore" style="left:620px;top:104px;text-align:center"><h2 class="h" style="font-size:44px">Explore</h2></div>
   <div class="b" data-b="explore" id="xgrid" style="left:0;top:0;width:1240px;height:860px">{"".join(tile(i, t) for i, t in enumerate(EXPLORE))}</div>
 
   <div class="b c" data-b="social" style="left:620px;top:130px;text-align:center"><h2 class="h">Follow along</h2>
